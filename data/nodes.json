@@ -159,7 +159,7 @@
     {
       "id": "M.01",
       "title": "Memory",
-      "description": "Mental Performance capability module M.01: Memory. Published with the Part A — Knowledge / Part B — Action architecture: two posters, four HTML publications (abstract and detailed article per part) and a forthcoming educational video.",
+      "description": "Mental Performance capability module M.01: Memory. Published with the Part A — Knowledge / Part B — Action architecture: two posters, four HTML publications (abstract and detailed article per part) and a published educational video (YouTube, audiovisual production by MuseBot).",
       "node_type": "capability_module",
       "parent_node": "MENTAL",
       "canonical_url": "https://jalam1001.github.io/human-vitality-healthspan/mental/m-01-memory/",
@@ -202,7 +202,17 @@
       "research_references": [],
       "evidence_assessments": [],
       "associated_media_and_applications": [
-        "A.01"
+        "A.01",
+        {
+          "id": "M.01.VIDEO",
+          "type": "video",
+          "title": "Human Memory — Understanding, Preserving and Improving Memory Throughout Life",
+          "status": "published",
+          "url": "https://youtu.be/h8t27PH4uwI",
+          "embed_url": "https://www.youtube-nocookie.com/embed/h8t27PH4uwI",
+          "page": "https://jalam1001.github.io/human-vitality-healthspan/mental/m-01-memory/#educational-video",
+          "production_credit": "MuseBot (audiovisual production)"
+        }
       ],
       "sequence": 1,
       "architecture": "part_a_knowledge__part_b_action",
@@ -256,11 +266,14 @@
         {
           "id": "M.01.VIDEO",
           "title": "Educational video — Integrating knowledge and action",
-          "url": null,
+          "url": "https://jalam1001.github.io/human-vitality-healthspan/mental/m-01-memory/#educational-video",
           "part": "A+B",
           "level": "video",
-          "status": "forthcoming",
-          "host": "YouTube"
+          "status": "published",
+          "host": "YouTube",
+          "youtube_url": "https://youtu.be/h8t27PH4uwI",
+          "embed_url": "https://www.youtube-nocookie.com/embed/h8t27PH4uwI",
+          "production_credit": "MuseBot (audiovisual production)"
         }
       ]
     },

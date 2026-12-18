@@ -79,7 +79,8 @@ def poster_html(part, prefix="../../"):
 
 def crossnav(current):
     items = [("index.html","M.01 Memory overview"),("theory-abstract.html","Part A · Abstract"),("theory.html","Part A · Detailed Theory"),
-             ("action-abstract.html","Part B · Abstract"),("action.html","Part B · Detailed Action Guide")]
+             ("action-abstract.html","Part B · Abstract"),("action.html","Part B · Detailed Action Guide"),
+             ("#educational-video" if current=="index.html" else "./#educational-video","Educational video")]
     lis = "".join(f'<li><a href="{f}"{" aria-current=\"page\"" if f==current else ""}>{E(l)}</a></li>' for f,l in items)
     return f'<nav class="m01-nav" aria-label="M.01 Memory publications"><ul>{lis}</ul></nav>'
 
@@ -146,8 +147,12 @@ def build_landing():
       '<ul class="m01-links"><li><a class="btn-link" href="action-abstract.html">Abstract — Assessing, Preserving and Improving Memory</a></li>'
       '<li><a class="btn-link" href="action.html">Detailed Action Guide — Assessing, Preserving and Improving Memory</a></li></ul></section>',
       '</div>',
-      '<section class="m01-video" aria-labelledby="video"><h2 id="video">Educational Video — Integrating Knowledge and Action</h2>'
-      '<div class="video-slot" data-video-status="forthcoming"><p><strong>Forthcoming.</strong> An educational video integrating the theoretical and practical aspects of memory will be published on YouTube and linked here.</p></div></section>',
+      '<section class="m01-video" id="educational-video" aria-labelledby="video"><h2 id="video">Educational Video — Integrating Knowledge and Action</h2>'
+      '<p>This educational video integrates both branches of M.01 — Memory: the scientific understanding of memory (Part A — Knowledge) and its practical assessment, preservation and improvement (Part B — Action).</p>'
+      '<div class="video-embed" data-video-status="published">'
+      '<iframe src="https://www.youtube-nocookie.com/embed/h8t27PH4uwI" title="Human Memory — Understanding, Preserving and Improving Memory (Educational Video)" '
+      'allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen loading="lazy"></iframe></div>'
+      '<p class="video-meta"><a class="ext" href="https://youtu.be/h8t27PH4uwI" target="_blank" rel="noopener noreferrer">Watch on YouTube (opens in a new tab)</a> · Audiovisual production: MuseBot.</p></section>',
       '<section aria-labelledby="apps"><h2 id="apps">Memory applications</h2><ul class="related-list">'
       '<li><a class="ext" rel="noopener" href="https://jalam1001.github.io/memory-in-old-age/"><span class="node-id">A.01</span>Memory in Old Age</a> — existing interactive memory website by Javed Alam (independent project).</li></ul></section>',
       '<section aria-labelledby="related-knowledge"><h2 id="related-knowledge">Related knowledge</h2>'

@@ -2,7 +2,17 @@
 
 All notable changes to Human Vitality are documented here.
 
-## [0.2.0] — 2026-12-18
+## [0.2.1] — 2026-12-18
+
+M.01 Memory educational video integration.
+
+### Added
+- Embedded the MuseBot-produced educational video (YouTube `h8t27PH4uwI`) in place of the "Forthcoming" video placeholder on the M.01 Memory overview page, in a responsive 16:9 privacy-enhanced (`youtube-nocookie.com`) iframe with standard controls and fullscreen; no autoplay; no video file stored in the repository.
+- Optional "Watch on YouTube" link and MuseBot audiovisual production credit beneath the player; stable anchor `#educational-video`.
+- "Educational video" item in the M.01 publication navigation on the overview and all four Part A / Part B pages, linking to `#educational-video`.
+- M.01 metadata: video publication and associated media marked published with YouTube URL, embed URL and MuseBot credit; Knowledge Map detail panel links to the video section.
+
+ — 2026-12-18
 
 M.01 Memory integration and knowledge architecture update.
 
