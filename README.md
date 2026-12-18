@@ -92,3 +92,12 @@ Only canonical, substantive pages are listed in `sitemap.xml`. Placeholder pages
 ## Disclaimer
 
 Human Vitality is an educational and research resource, not a substitute for individualized medical diagnosis or treatment.
+
+
+## M.01 Memory — published (v0.2.0)
+
+- [M.01 Memory overview](https://jalam1001.github.io/human-vitality-healthspan/mental/m-01-memory/)
+- Part A — Knowledge: [Understanding Memory — Abstract](https://jalam1001.github.io/human-vitality-healthspan/mental/m-01-memory/theory-abstract.html) · [Detailed Theory](https://jalam1001.github.io/human-vitality-healthspan/mental/m-01-memory/theory.html)
+- Part B — Action: [Assessing, Preserving and Improving Memory — Abstract](https://jalam1001.github.io/human-vitality-healthspan/mental/m-01-memory/action-abstract.html) · [Detailed Action Guide](https://jalam1001.github.io/human-vitality-healthspan/mental/m-01-memory/action.html)
+
+Performance modules now follow a standard Part A — Knowledge / Part B — Action architecture (4 HTML publications, 2 posters and 1 educational video per module). See [ARCHITECTURE.md](ARCHITECTURE.md).

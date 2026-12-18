@@ -199,6 +199,10 @@
       (n.publication_status==='under_development'?'<p><span class="badge badge-dev">Under development</span></p>':'')+
       '<p>'+n.description+'</p>'+
       '<p><a class="btn" id="map-open" href="'+hrefOf(n)+'"'+(n.external?' target="_blank" rel="noopener"':'')+'>Open '+(n.external?'external application':'page')+': '+n.title+'</a></p>'+
+      (n.publications&&n.publications.length?'<h3>Publications</h3><ul class="related-list">'+n.publications.map(function(pb){
+        if(!pb.url) return '<li>'+pb.title+' <span class="badge badge-dev">Forthcoming</span></li>';
+        var h=pb.url.indexOf('http')===0&&pb.url.indexOf(document.body.getAttribute('data-base'))!==0?pb.url:pb.url.replace(document.body.getAttribute('data-base'),root);
+        return '<li><a href="'+h+'"'+(pb.level==='poster'?' target="_blank" rel="noopener"':'')+'>'+pb.title+'</a></li>';}).join('')+'</ul>':'')+
       (relHtml?'<h3>Connected nodes</h3><ul class="related-list">'+relHtml+'</ul>':'');
     Array.prototype.forEach.call(detail.querySelectorAll('.map-jump'),function(b){ b.style.cssText='font:inherit;font-size:.95rem;padding:.3rem .7rem;border:1px solid #d9dde3;border-radius:999px;background:#fff;cursor:pointer'; b.addEventListener('click',function(){ var k=b.getAttribute('data-id'); select(k); if(elems[k]) elems[k].focus(); }); });
     if(statusEl) statusEl.textContent='Selected '+n.id+' '+n.title+'.';

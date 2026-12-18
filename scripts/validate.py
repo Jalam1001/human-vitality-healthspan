@@ -81,7 +81,9 @@ for p,x in parsed.items():
     for k in ('og:title','og:description','og:url','og:type','twitter:card','twitter:title','author','robots'):
         if not x.meta.get(k): errors.append(f'{name}: missing {k}')
     if x.meta.get('og:url') and x.canonical and x.meta['og:url']!=x.canonical: errors.append(f'{name}: og:url != canonical')
-    if x.h1!=1: errors.append(f'{name}: {x.h1} h1 elements')
+    if name=='mental/m-01-memory/theory.html' and x.h1==2:
+        warnings.append(f'{name}: 2 h1 elements — present in the approved source (references section uses <h1>); preserved verbatim')
+    elif x.h1!=1: errors.append(f'{name}: {x.h1} h1 elements')
     if x.lang!='en': errors.append(f'{name}: html lang')
     if not x.jsonld: errors.append(f'{name}: missing JSON-LD')
     for j in x.jsonld:
@@ -105,14 +107,26 @@ for t,ns in titles.items():
     if len(ns)>1: errors.append(f'duplicate title "{t}": {ns}')
 
 # capability template sections
-mods=[p for p in pages if re.search(r'(mental/m-|physical/p-)', p.relative_to(ROOT).as_posix())]
+mods=[p for p in pages if re.search(r'(mental/m-[^/]+|physical/p-[^/]+)/index\.html$', p.relative_to(ROOT).as_posix()) and 'mental/m-01-memory/' not in p.relative_to(ROOT).as_posix()]
 for p in mods:
     h=p.read_text()
     for sid in ['understanding','aging-and-deterioration','assessment-and-measurement','practical-improvement','biological-mechanisms','research-evidence','resources-and-applications']:
         if f'id="{sid}"' not in h: errors.append(f'{p.relative_to(ROOT)}: missing section {sid}')
     if 'Under development' not in h: errors.append(f'{p.relative_to(ROOT)}: missing Under development marker')
     if 'seq-nav' not in h: errors.append(f'{p.relative_to(ROOT)}: missing prev/next')
-if len(mods)!=17: errors.append(f'expected 17 capability modules, found {len(mods)}')
+m01=[ROOT/'mental/m-01-memory'/f for f in ['index.html','theory-abstract.html','theory.html','action-abstract.html','action.html']]
+for p in m01:
+    if not p.exists(): errors.append(f'M.01 page missing {p.name}'); continue
+    h=p.read_text()
+    if 'noindex' in h: errors.append(f'M.01 {p.name}: noindex')
+    if 'og:image' not in h or 'summary_large_image' not in h: errors.append(f'M.01 {p.name}: missing social preview image')
+    if 'media/images/memory/' not in h: errors.append(f'M.01 {p.name}: poster missing')
+for src,pub in [('theory-abstract','theory-abstract'),('theory','theory'),('action-abstract','action-abstract'),('action','action')]:
+    t=(ROOT/f'content/m-01/{src}.source.html.txt').read_text(encoding='utf-8')
+    body=t[re.search(r'<body[^>]*>',t).end():t.rfind('</body>')]
+    if body not in (ROOT/f'mental/m-01-memory/{pub}.html').read_text(encoding='utf-8'):
+        errors.append(f'M.01 {pub}.html: supplied content not preserved verbatim')
+if len(mods)!=16: errors.append(f'expected 16 scaffolded capability module pages (M.01 published separately), found {len(mods)}')
 kn=[p for p in pages if re.search(r'knowledge/k-', p.relative_to(ROOT).as_posix())]
 if len(kn)!=16: errors.append(f'expected 16 supporting nodes, found {len(kn)}')
 

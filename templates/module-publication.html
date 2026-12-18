@@ -1,0 +1,12 @@
+<!--
+Template: Module publication page (theory-abstract.html, theory.html, action-abstract.html, action.html), v0.2.0
+Order on page: module cross-navigation bar -> corresponding poster (clickable to enlarge) ->
+publication navigation (abstract <-> detailed article, Knowledge <-> Action) -> approved content verbatim
+inside <div class="hv-publication"> (supplied styles scoped under .hv-publication) -> repeated navigation.
+Social preview image: the corresponding poster. See templates/module-publication-architecture.md.
+-->
+<nav class="m01-nav" aria-label="{{ID}} publications"><!-- overview, A abstract, A detail, B abstract, B detail --></nav>
+<figure class="hv-poster"><a href="../../media/images/{{SLUG}}/{{POSTER}}" target="_blank" rel="noopener"><img src="../../media/images/{{SLUG}}/{{POSTER}}" width="{{W}}" height="{{H}}" alt="{{POSTER_ALT}}"></a>
+  <figcaption>{{POSTER_LABEL}} · Tap or click the poster to enlarge it</figcaption></figure>
+<nav class="m01-pubnav" aria-label="Publication navigation"><!-- Abstract · Detailed article · other Part · overview --></nav>
+<div class="hv-publication">{{APPROVED_SOURCE_BODY_VERBATIM}}</div>

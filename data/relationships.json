@@ -1093,6 +1093,78 @@
       "evidence_qualifier": "structural",
       "note": "Applications infrastructure.",
       "origin": "architecture"
+    },
+    {
+      "id": "R.120",
+      "source": "K.02",
+      "target": "M.01",
+      "type": "is_associated_with",
+      "evidence_qualifier": "contextual_topic_link",
+      "note": "Contextual navigation link added in v0.2.0 (M.01 integration).",
+      "origin": "editorial"
+    },
+    {
+      "id": "R.121",
+      "source": "K.03",
+      "target": "M.01",
+      "type": "is_associated_with",
+      "evidence_qualifier": "contextual_topic_link",
+      "note": "Contextual navigation link added in v0.2.0 (M.01 integration).",
+      "origin": "editorial"
+    },
+    {
+      "id": "R.122",
+      "source": "K.08",
+      "target": "M.01",
+      "type": "is_associated_with",
+      "evidence_qualifier": "contextual_topic_link",
+      "note": "Contextual navigation link added in v0.2.0 (M.01 integration).",
+      "origin": "editorial"
+    },
+    {
+      "id": "R.123",
+      "source": "M.08",
+      "target": "M.01",
+      "type": "is_associated_with",
+      "evidence_qualifier": "contextual_topic_link",
+      "note": "Contextual navigation link added in v0.2.0 (M.01 integration).",
+      "origin": "editorial"
+    },
+    {
+      "id": "R.124",
+      "source": "M.01.A1",
+      "target": "M.01",
+      "type": "is_component_of",
+      "evidence_qualifier": "structural",
+      "note": "Publication (representation) of capability module M.01.",
+      "origin": "architecture"
+    },
+    {
+      "id": "R.125",
+      "source": "M.01.A2",
+      "target": "M.01",
+      "type": "is_component_of",
+      "evidence_qualifier": "structural",
+      "note": "Publication (representation) of capability module M.01.",
+      "origin": "architecture"
+    },
+    {
+      "id": "R.126",
+      "source": "M.01.B1",
+      "target": "M.01",
+      "type": "is_component_of",
+      "evidence_qualifier": "structural",
+      "note": "Publication (representation) of capability module M.01.",
+      "origin": "architecture"
+    },
+    {
+      "id": "R.127",
+      "source": "M.01.B2",
+      "target": "M.01",
+      "type": "is_component_of",
+      "evidence_qualifier": "structural",
+      "note": "Publication (representation) of capability module M.01.",
+      "origin": "architecture"
     }
   ]
 }

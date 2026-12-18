@@ -96,3 +96,24 @@ Mobile-first responsive CSS, system font stack, WCAG AA contrast, visible focus 
 ## 11. Deployment
 
 GitHub Pages serves the `main` branch, root folder. `.nojekyll` disables Jekyll processing. Push to `main` to deploy.
+
+
+## v0.2.0 — Standardized module publication architecture
+
+From v0.2.0 each performance module is organized into two complementary parts, each with three depths
+(visual poster, concise abstract, detailed article), plus one educational video:
+
+- **Part A — Knowledge**: Poster 1, Abstract (`theory-abstract.html`), Detailed Theory (`theory.html`).
+- **Part B — Action**: Poster 2, Abstract (`action-abstract.html`), Detailed Action Guide (`action.html`).
+- **Educational video**: YouTube-hosted, linked from the module landing page (a "forthcoming" slot until available).
+
+The module landing page keeps its canonical URL (`<branch>/<id>-<slug>/`) and links to all four publications.
+Per module: 4 HTML publications, 2 posters, 1 video; projected across 17 modules: 68 / 34 / 17
+(excluding supporting knowledge nodes and applications). Supporting knowledge nodes may keep simpler structures.
+
+M.01 — Memory is the first published module. Its approved sources are stored verbatim in `content/m-01/`
+(`*.source.html.txt`), posters once in `media/images/memory/`, and `scripts/build_m01.py` (invoked by
+`scripts/build.py`; M.01 is listed in `CUSTOM_MODULES`) wraps them in the site shell with scoped styles.
+In metadata, M.01 remains the single conceptual Knowledge Map node (`publications` lists its representations);
+the four publications are `module_publication` nodes with `parent_node: "M.01"`, indexed by Search, the Master
+Index and `sitemap.xml` but not drawn as separate map nodes. See `templates/module-publication-architecture.md`.

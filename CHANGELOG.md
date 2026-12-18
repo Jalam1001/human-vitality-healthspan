@@ -2,6 +2,21 @@
 
 All notable changes to Human Vitality are documented here.
 
+## [0.2.0] — 2026-12-18
+
+M.01 Memory integration and knowledge architecture update.
+
+### Added
+- M.01 Memory published at its existing canonical URL `/mental/m-01-memory/`: landing page linking Part A — Knowledge (Poster 1, Abstract, Detailed Theory), Part B — Action (Poster 2, Abstract, Detailed Action Guide), a forthcoming educational video slot (YouTube), related knowledge nodes and Memory in Old Age.
+- Four approved publications integrated verbatim: `theory-abstract.html`, `theory.html`, `action-abstract.html`, `action.html`, with posters, M.01 cross-navigation and Knowledge ↔ Action links; supplied styles scoped under `.hv-publication`; interactive calculator, progress visualizations and action checklist preserved.
+- Posters stored once in `media/images/memory/`; approved sources stored verbatim in `content/m-01/`; generator `scripts/build_m01.py` called from `scripts/build.py`.
+- Metadata: M.01 published and indexable with `publications`; four `module_publication` nodes; contextual links from K.02, K.03, K.08 and M.08 to M.01. Knowledge Map detail panel lists a module's publications.
+- SEO: M.01 pages indexable and in `sitemap.xml`; poster social preview images (`summary_large_image`).
+- Templates and documentation for the standardized Part A / Part B architecture.
+
+### Fixed
+- Knowledge Map top-level pill labels now render white on dark fills.
+
 ## [0.1.0] — 2026-12-18
 
 Initial release: knowledge architecture and navigational infrastructure.

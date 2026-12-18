@@ -6,7 +6,7 @@
   var list=document.getElementById('search-results');
   var status=document.getElementById('search-status');
   var data=null;
-  var TYPE_LABEL={root:'Home',primary_branch:'Primary branch',supporting_collection:'Supporting knowledge',capability_module:'Capability module',supporting_knowledge:'Supporting knowledge node',research_collection:'Research',application_collection:'Applications',application:'Existing application (external)',navigation:'Navigation'};
+  var TYPE_LABEL={root:'Home',primary_branch:'Primary branch',supporting_collection:'Supporting knowledge',capability_module:'Capability module',supporting_knowledge:'Supporting knowledge node',research_collection:'Research',application_collection:'Applications',application:'Existing application (external)',navigation:'Navigation',module_publication:'Module publication'};
   function norm(s){return (s||'').toString().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[–—-]/g,' ');}
   function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
   function href(n){ if(n.external) return n.canonical_url; var base=document.body.getAttribute('data-base'); return n.canonical_url.replace(base, root); }

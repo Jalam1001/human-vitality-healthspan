@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "project": "human-vitality-healthspan",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "base_url": "https://jalam1001.github.io/human-vitality-healthspan/",
   "generated_note": "Source of truth for pages, navigation, master index, search, knowledge map and sitemap.",
   "nodes": [
@@ -159,19 +159,23 @@
     {
       "id": "M.01",
       "title": "Memory",
-      "description": "Mental Performance capability module M.01: Memory. Scaffolded with the standard seven-section template; content under development.",
+      "description": "Mental Performance capability module M.01: Memory. Published with the Part A — Knowledge / Part B — Action architecture: two posters, four HTML publications (abstract and detailed article per part) and a forthcoming educational video.",
       "node_type": "capability_module",
       "parent_node": "MENTAL",
       "canonical_url": "https://jalam1001.github.io/human-vitality-healthspan/mental/m-01-memory/",
-      "publication_status": "under_development",
-      "indexable": false,
+      "publication_status": "published",
+      "indexable": true,
       "created_date": "2026-12-18",
       "last_updated_date": "2026-12-18",
       "keywords": [
         "memory",
         "cognitive health",
         "working memory",
-        "long-term memory"
+        "long-term memory",
+        "memory abstract",
+        "understanding memory",
+        "improving memory",
+        "memory action guide"
       ],
       "tags": [
         "mental",
@@ -184,7 +188,11 @@
         "K.01",
         "K.09",
         "M.05",
-        "A.01"
+        "A.01",
+        "K.02",
+        "K.03",
+        "K.08",
+        "M.08"
       ],
       "relationship_types": [
         "is_component_of",
@@ -196,7 +204,65 @@
       "associated_media_and_applications": [
         "A.01"
       ],
-      "sequence": 1
+      "sequence": 1,
+      "architecture": "part_a_knowledge__part_b_action",
+      "publications": [
+        {
+          "id": "M.01.A1",
+          "title": "Understanding Memory — Abstract",
+          "url": "https://jalam1001.github.io/human-vitality-healthspan/mental/m-01-memory/theory-abstract.html",
+          "part": "A",
+          "level": "abstract",
+          "poster": "https://jalam1001.github.io/human-vitality-healthspan/media/images/memory/understanding-memory.png"
+        },
+        {
+          "id": "M.01.A2",
+          "title": "Understanding Memory — Detailed Theory",
+          "url": "https://jalam1001.github.io/human-vitality-healthspan/mental/m-01-memory/theory.html",
+          "part": "A",
+          "level": "detailed",
+          "poster": "https://jalam1001.github.io/human-vitality-healthspan/media/images/memory/understanding-memory.png"
+        },
+        {
+          "id": "M.01.B1",
+          "title": "Assessing, Preserving and Improving Memory — Abstract",
+          "url": "https://jalam1001.github.io/human-vitality-healthspan/mental/m-01-memory/action-abstract.html",
+          "part": "B",
+          "level": "abstract",
+          "poster": "https://jalam1001.github.io/human-vitality-healthspan/media/images/memory/improving-memory.png"
+        },
+        {
+          "id": "M.01.B2",
+          "title": "Assessing, Preserving and Improving Memory — Detailed Action Guide",
+          "url": "https://jalam1001.github.io/human-vitality-healthspan/mental/m-01-memory/action.html",
+          "part": "B",
+          "level": "detailed",
+          "poster": "https://jalam1001.github.io/human-vitality-healthspan/media/images/memory/improving-memory.png"
+        },
+        {
+          "id": "M.01.POSTER.A",
+          "title": "Poster 1 — Understanding Memory",
+          "url": "https://jalam1001.github.io/human-vitality-healthspan/media/images/memory/understanding-memory.png",
+          "part": "A",
+          "level": "poster"
+        },
+        {
+          "id": "M.01.POSTER.B",
+          "title": "Poster 2 — Preserving and Improving Memory",
+          "url": "https://jalam1001.github.io/human-vitality-healthspan/media/images/memory/improving-memory.png",
+          "part": "B",
+          "level": "poster"
+        },
+        {
+          "id": "M.01.VIDEO",
+          "title": "Educational video — Integrating knowledge and action",
+          "url": null,
+          "part": "A+B",
+          "level": "video",
+          "status": "forthcoming",
+          "host": "YouTube"
+        }
+      ]
     },
     {
       "id": "M.02",
@@ -460,7 +526,8 @@
         "K.15",
         "K.02",
         "P.09",
-        "A.01"
+        "A.01",
+        "M.01"
       ],
       "relationship_types": [
         "is_component_of",
@@ -886,7 +953,8 @@
         "K.03",
         "K.06",
         "M.08",
-        "P.09"
+        "P.09",
+        "M.01"
       ],
       "relationship_types": [
         "is_component_of",
@@ -922,7 +990,8 @@
         "K.02",
         "K.04",
         "P.03",
-        "P.09"
+        "P.09",
+        "M.01"
       ],
       "relationship_types": [
         "is_component_of",
@@ -1105,7 +1174,8 @@
         "P.01",
         "P.03",
         "P.07",
-        "P.09"
+        "P.09",
+        "M.01"
       ],
       "relationship_types": [
         "is_component_of",
@@ -1708,6 +1778,158 @@
       "research_references": [],
       "evidence_assessments": [],
       "associated_media_and_applications": []
+    },
+    {
+      "id": "M.01.A1",
+      "title": "Understanding Memory — Abstract",
+      "description": "Part A — Knowledge. Concise abstract of Understanding Memory: memory as interconnected encoding, storage, consolidation and retrieval processes, its biological foundations and its role in human vitality.",
+      "node_type": "module_publication",
+      "parent_node": "M.01",
+      "canonical_url": "https://jalam1001.github.io/human-vitality-healthspan/mental/m-01-memory/theory-abstract.html",
+      "publication_status": "published",
+      "indexable": true,
+      "created_date": "2026-12-18",
+      "last_updated_date": "2026-12-18",
+      "keywords": [
+        "memory",
+        "M.01",
+        "Part A Knowledge",
+        "abstract"
+      ],
+      "tags": [
+        "mental",
+        "memory publication",
+        "part A"
+      ],
+      "related_nodes": [
+        "M.01"
+      ],
+      "relationship_types": [
+        "is_component_of"
+      ],
+      "research_references": [],
+      "evidence_assessments": [],
+      "associated_media_and_applications": [
+        "A.01"
+      ],
+      "og_image": "https://jalam1001.github.io/human-vitality-healthspan/media/images/memory/understanding-memory.png",
+      "part": "A",
+      "publication_level": "abstract",
+      "author": "Javed Alam"
+    },
+    {
+      "id": "M.01.A2",
+      "title": "Understanding Memory — Detailed Theory",
+      "description": "Part A — Knowledge. Detailed theory of memory: forms of memory, neuroanatomy, neuroplasticity, mitochondria and biological energy, the body as a living complex dynamic system, sleep, aging, forgetting, evidence and references.",
+      "node_type": "module_publication",
+      "parent_node": "M.01",
+      "canonical_url": "https://jalam1001.github.io/human-vitality-healthspan/mental/m-01-memory/theory.html",
+      "publication_status": "published",
+      "indexable": true,
+      "created_date": "2026-12-18",
+      "last_updated_date": "2026-12-18",
+      "keywords": [
+        "memory",
+        "M.01",
+        "Part A Knowledge",
+        "detailed"
+      ],
+      "tags": [
+        "mental",
+        "memory publication",
+        "part A"
+      ],
+      "related_nodes": [
+        "M.01"
+      ],
+      "relationship_types": [
+        "is_component_of"
+      ],
+      "research_references": [],
+      "evidence_assessments": [],
+      "associated_media_and_applications": [
+        "A.01"
+      ],
+      "og_image": "https://jalam1001.github.io/human-vitality-healthspan/media/images/memory/understanding-memory.png",
+      "part": "A",
+      "publication_level": "detailed",
+      "author": "Javed Alam"
+    },
+    {
+      "id": "M.01.B1",
+      "title": "Assessing, Preserving and Improving Memory — Abstract",
+      "description": "Part B — Action. Concise abstract of the practical guide to assessing, preserving and improving memory through assessment, biological and cognitive interventions and progress monitoring.",
+      "node_type": "module_publication",
+      "parent_node": "M.01",
+      "canonical_url": "https://jalam1001.github.io/human-vitality-healthspan/mental/m-01-memory/action-abstract.html",
+      "publication_status": "published",
+      "indexable": true,
+      "created_date": "2026-12-18",
+      "last_updated_date": "2026-12-18",
+      "keywords": [
+        "memory",
+        "M.01",
+        "Part B Action",
+        "abstract"
+      ],
+      "tags": [
+        "mental",
+        "memory publication",
+        "part B"
+      ],
+      "related_nodes": [
+        "M.01"
+      ],
+      "relationship_types": [
+        "is_component_of"
+      ],
+      "research_references": [],
+      "evidence_assessments": [],
+      "associated_media_and_applications": [
+        "A.01"
+      ],
+      "og_image": "https://jalam1001.github.io/human-vitality-healthspan/media/images/memory/improving-memory.png",
+      "part": "B",
+      "publication_level": "abstract",
+      "author": "Javed Alam"
+    },
+    {
+      "id": "M.01.B2",
+      "title": "Assessing, Preserving and Improving Memory — Detailed Action Guide",
+      "description": "Part B — Action. Detailed action guide: memory assessment, personal baseline, memory performance calculator, biological and cognitive interventions, memory applications, progress tracking and the practical action checklist.",
+      "node_type": "module_publication",
+      "parent_node": "M.01",
+      "canonical_url": "https://jalam1001.github.io/human-vitality-healthspan/mental/m-01-memory/action.html",
+      "publication_status": "published",
+      "indexable": true,
+      "created_date": "2026-12-18",
+      "last_updated_date": "2026-12-18",
+      "keywords": [
+        "memory",
+        "M.01",
+        "Part B Action",
+        "detailed"
+      ],
+      "tags": [
+        "mental",
+        "memory publication",
+        "part B"
+      ],
+      "related_nodes": [
+        "M.01"
+      ],
+      "relationship_types": [
+        "is_component_of"
+      ],
+      "research_references": [],
+      "evidence_assessments": [],
+      "associated_media_and_applications": [
+        "A.01"
+      ],
+      "og_image": "https://jalam1001.github.io/human-vitality-healthspan/media/images/memory/improving-memory.png",
+      "part": "B",
+      "publication_level": "detailed",
+      "author": "Javed Alam"
     }
   ]
 }

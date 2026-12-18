@@ -57,3 +57,17 @@ Automatic: `python3 scripts/build.py` regenerates branch pages, node pages, the 
 - `validate.py` passes with 0 broken links.
 - The sitemap equals the set of pages without `noindex`.
 - CHANGELOG.md updated; tag `vX.Y.Z`; create a GitHub release.
+
+
+## Publishing a module with the Part A / Part B architecture (v0.2.0)
+
+1. Store the approved sources verbatim in `content/<slug>/` as `theory-abstract.source.html.txt`, `theory.source.html.txt`,
+   `action-abstract.source.html.txt`, `action.source.html.txt`, and the two posters once in `media/images/<slug>/`.
+2. Add a generator modelled on `scripts/build_m01.py` (wrap sources in the site shell; scope supplied styles under
+   `.hv-publication`; add poster, cross-navigation, canonical, `og:image`) and add the module id to `CUSTOM_MODULES` in `scripts/build.py`.
+3. In `data/nodes.json` set the module to `publication_status: "published"`, `indexable: true`, and add its `publications` list;
+   add four `module_publication` nodes (`parent_node` = module id, `indexable: true`, `og_image` = corresponding poster).
+   Add `is_component_of` relationships in `data/relationships.json`.
+4. Run `python3 scripts/build.py && python3 scripts/build_static_pages.py && python3 scripts/validate.py`.
+   Validation checks that each M.01 publication still contains its approved source body verbatim.
+5. Keep the video slot as "forthcoming" until the YouTube video exists. Do not generate PDFs or speculative content.
