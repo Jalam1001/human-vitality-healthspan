@@ -1,0 +1,41 @@
+<!--
+Template: Research paper summary (R.nnn)
+Save as research/r-nnn-<short-slug>/index.html. Add a node to data/nodes.json with node_type "research_summary",
+parent_node "RESEARCH", and list this ID in the supported node's "research_references"; add a relationship of type
+"is_supported_by_research". Keep noindex until the summary is complete.
+Assess evidence PER OUTCOME; distinguish laboratory findings, biomarker changes and human functional outcomes.
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ID}} {{SHORT_TITLE}} — Research Summary | Human Vitality</title>
+<meta name="description" content="{{PLAIN_LANGUAGE_SUMMARY_ONE_SENTENCE}}">
+<meta name="author" content="Javed Alam">
+<meta name="robots" content="noindex, follow">
+<link rel="canonical" href="https://jalam1001.github.io/human-vitality-healthspan/research/{{ID_SLUG}}-{{SLUG}}/">
+</head>
+<body>
+<main id="main">
+<article class="content">
+  <h1><span class="node-id">{{ID}}</span>{{PAPER_TITLE}}</h1>
+  <dl>
+    <dt>Authors</dt><dd>{{AUTHORS}}</dd>
+    <dt>Year / Journal</dt><dd>{{YEAR}}, {{JOURNAL}}</dd>
+    <dt>DOI / PMID / URL</dt><dd><a href="{{DOI_URL}}" rel="noopener">{{DOI}}</a></dd>
+    <dt>Study type</dt><dd>{{e.g. randomized controlled trial, cohort, meta-analysis, animal, in vitro}}</dd>
+    <dt>Population / model</dt><dd>{{PARTICIPANTS_OR_MODEL}}</dd>
+    <dt>Local PDF</dt><dd><a href="../../media/documents/{{FILE}}.pdf">{{FILE}}.pdf</a> (only if redistribution is permitted)</dd>
+  </dl>
+  <h2 id="summary">Plain-language summary</h2><p>{{SUMMARY}}</p>
+  <h2 id="outcomes">Outcomes and evidence assessment</h2>
+  <div class="table-wrap"><table><thead><tr><th>Outcome</th><th>Finding type (laboratory / biomarker / human functional)</th><th>Evidence tier</th><th>Notes</th></tr></thead>
+  <tbody><tr><td>{{OUTCOME}}</td><td>{{TYPE}}</td><td>{{TIER}}</td><td>{{NOTES}}</td></tr></tbody></table></div>
+  <h2 id="limitations">Limitations and uncertainties</h2><p>{{LIMITATIONS}}</p>
+  <h2 id="safety">Safety notes</h2><p>{{SAFETY}}</p>
+  <h2 id="related">Related nodes</h2><ul><li><a href="{{RELATIVE_URL}}">{{RELATED_ID}} {{RELATED_TITLE}}</a></li></ul>
+</article>
+</main>
+</body>
+</html>

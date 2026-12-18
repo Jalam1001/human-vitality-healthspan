@@ -1,0 +1,22 @@
+{
+  "id": "K.17",
+  "title": "Example Supporting Topic",
+  "description": "One-sentence description.",
+  "node_type": "supporting_knowledge",
+  "parent_node": "KNOWLEDGE",
+  "canonical_url": "https://jalam1001.github.io/human-vitality-healthspan/knowledge/k-17-example-supporting-topic/",
+  "publication_status": "under_development",
+  "indexable": false,
+  "created_date": "YYYY-MM-DD",
+  "last_updated_date": "YYYY-MM-DD",
+  "keywords": ["example"],
+  "tags": ["supporting", "knowledge node"],
+  "related_nodes": [],
+  "relationship_types": [],
+  "research_references": [],
+  "evidence_assessments": [
+    {"outcome": "example outcome", "tier": "preliminary", "finding_type": "biomarker", "notes": ""}
+  ],
+  "associated_media_and_applications": [],
+  "sequence": 17
+}

@@ -1,0 +1,50 @@
+<!--
+Template: Capability module (Mental M.xx or Physical P.xx)
+Easiest path: add the node to data/nodes.json and let scripts/build.py generate the page with the shared
+header, breadcrumbs, footer, SEO metadata and seven-section structure automatically.
+For a hand-authored page, copy this file to mental/<id>-<slug>/index.html or physical/<id>-<slug>/index.html
+and add the shared chrome (see ARCHITECTURE.md). Replace every {{PLACEHOLDER}}.
+Keep "Under development" markers on sections without reviewed content.
+Keep <meta name="robots" content="noindex, follow"> until the page has substantive reviewed content,
+then set "indexable": true in data/nodes.json so the sitemap includes it.
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ID}} {{TITLE}} — {{BRANCH_TITLE}} | Human Vitality</title>
+<meta name="description" content="{{DESCRIPTION}}">
+<meta name="author" content="Javed Alam">
+<meta name="robots" content="noindex, follow">
+<link rel="canonical" href="https://jalam1001.github.io/human-vitality-healthspan/{{BRANCH}}/{{ID_SLUG}}-{{SLUG}}/">
+</head>
+<body class="branch-{{BRANCH}}">
+<main id="main">
+<article class="content">
+  <p class="eyebrow">{{BRANCH_TITLE}} · Capability module</p>
+  <h1><span class="node-id">{{ID}}</span>{{TITLE}}</h1>
+  <p class="meta-line">By Javed Alam · Created <time datetime="{{CREATED}}">{{CREATED}}</time> · Last updated <time datetime="{{UPDATED}}">{{UPDATED}}</time></p>
+
+  <section><h2 id="understanding">1. Understanding the capability</h2>
+    <p>{{Definition, importance and functional characteristics.}}</p></section>
+  <section><h2 id="aging-and-deterioration">2. Aging and deterioration</h2>
+    <p>{{Age-related changes, problems and contributing factors.}}</p></section>
+  <section><h2 id="assessment-and-measurement">3. Assessment and measurement</h2>
+    <p>{{Objective measurements, tests and functional baselines.}}</p></section>
+  <section><h2 id="practical-improvement">4. Practical improvement</h2>
+    <p>{{Actionable interventions and strategies.}}</p>
+    <p><strong>Safety:</strong> {{Safety considerations and contraindications.}}</p></section>
+  <section><h2 id="biological-mechanisms">5. Biological mechanisms</h2>
+    <p>{{Physiological explanations; link canonical supporting knowledge nodes, e.g. K.01.}}</p></section>
+  <section><h2 id="research-evidence">6. Research evidence</h2>
+    <p>{{Studies, evidence tier per outcome, uncertainties, limitations and safety.}}</p></section>
+  <section><h2 id="resources-and-applications">7. Resources and applications</h2>
+    <ul><li>{{Paper, article, illustration, video, calculator, application or external resource}}</li></ul></section>
+
+  <h2 id="related-knowledge">Related knowledge</h2>
+  <ul class="related-list"><li><a href="{{RELATIVE_URL}}"><span class="node-id">{{RELATED_ID}}</span>{{RELATED_TITLE}}</a></li></ul>
+</article>
+</main>
+</body>
+</html>

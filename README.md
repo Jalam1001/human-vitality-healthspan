@@ -1,0 +1,92 @@
+# Human Vitality — Health, Healthy Aging and Human Performance
+
+*Intellectual title: The Science and Practice of Human Vitality*
+
+An open, evidence-oriented, continuously expanding health knowledge system focused on mental performance, physical performance, healthy aging, vitality and healthspan.
+
+- **Live website:** https://jalam1001.github.io/human-vitality-healthspan/
+- **Repository:** https://github.com/Jalam1001/human-vitality-healthspan
+- **Project owner:** Javed Alam
+- **Current version:** 0.1.0 — knowledge architecture and navigational infrastructure
+
+## Purpose
+
+This project builds an extensible hypermedia knowledge system rather than a conventional linear electronic book. The knowledge network is the primary intellectual work; the website is its navigable representation. Version 0.1.0 establishes the conceptual architecture, knowledge structure, navigation system and publishing infrastructure. Comprehensive content population is deliberately outside this release, and unpopulated sections are clearly marked **Under development**.
+
+Governing philosophy: *organize around human objectives, explain through biology, recommend through scientific evidence and evaluate through measurable performance.*
+
+## Structure
+
+The front page presents exactly two primary subject entry points:
+
+| Branch | Modules |
+|---|---|
+| **Mental Performance** | M.01 Memory · M.02 Attention and Concentration · M.03 Cognitive Processing Speed · M.04 Reasoning and Executive Function · M.05 Learning and Neuroplasticity · M.06 Emotional and Psychological Well-being · M.07 Sensory and Perceptual Performance · M.08 Cognitive Aging and Neurological Decline |
+| **Physical Performance** | P.01 Muscular Strength · P.02 Muscular Power · P.03 Muscle, Bone and Body Composition · P.04 Endurance and Cardiorespiratory Fitness · P.05 Mobility, Flexibility and Joint Function · P.06 Balance, Coordination and Reaction · P.07 Metabolic Performance and Energy Regulation · P.08 Recovery, Repair and Adaptive Capacity · P.09 Physical Aging and Functional Independence |
+
+**Shared Supporting Knowledge** (supporting infrastructure, not a primary branch): K.01 Mitochondrial Biology and Bioenergetics · K.02 Complex Biological Systems · K.03 Interorgan and Intercellular Crosstalk · K.04 Muscle–Bone Crosstalk · K.05 Metabolism and Metabolic Flexibility · K.06 Homeostasis and Biological Regulation · K.07 Hormesis and Adaptive Stress · K.08 Nutrition and Fasting · K.09 Exercise and Physical Activity · K.10 Light and Photobiomodulation · K.11 Water and Hydration · K.12 Sound, Music and Mechanical Vibration · K.13 Heat and Cold Exposure · K.14 Respiration and Environmental Influences · K.15 Sleep, Recovery and Regeneration · K.16 Adaptogens and Traditional Health Practices.
+
+Each supporting topic has one canonical page and is linked contextually from relevant modules (and back).
+
+Navigation tools: [Master Index](https://jalam1001.github.io/human-vitality-healthspan/navigation/), [Knowledge Map](https://jalam1001.github.io/human-vitality-healthspan/navigation/knowledge-map.html), [Search](https://jalam1001.github.io/human-vitality-healthspan/navigation/search.html), [Evidence Framework](https://jalam1001.github.io/human-vitality-healthspan/navigation/evidence-framework.html).
+
+## Repository layout
+
+```
+human-vitality-healthspan/
+├── index.html                 Front page
+├── 404.html
+├── mental/                    Mental Performance branch + M.01–M.08 (generated)
+├── physical/                  Physical Performance branch + P.01–P.09 (generated)
+├── knowledge/                 Shared Supporting Knowledge + K.01–K.16 (generated)
+├── research/                  Research library (infrastructure)
+├── applications/              Applications and resources (links existing apps)
+├── media/{images,audio,documents}/
+├── data/nodes.json            Source of truth: node metadata
+├── data/relationships.json    Source of truth: typed, evidence-qualified relationships
+├── navigation/                Master index (generated), knowledge map, search, evidence framework
+├── templates/                 Capability, supporting node, research summary, multimedia, application templates
+├── assets/{css,js}/           Stylesheet and vanilla JS (search, knowledge map, menu)
+├── scripts/                   build.py, build_static_pages.py, validate.py, seed_data.py
+├── sitemap.xml, robots.txt
+└── README.md, ARCHITECTURE.md, CONTRIBUTING.md, CHANGELOG.md
+```
+
+Technology: pure static HTML, CSS and vanilla JavaScript. No backend, database, build toolchain, external fonts or CDN dependencies. Hosted on GitHub Pages from `main` / root.
+
+## Build and validate
+
+Requires only Python 3 (standard library).
+
+```bash
+python3 scripts/build.py               # regenerate branch, module, knowledge, master index pages and sitemap.xml
+python3 scripts/build_static_pages.py  # re-apply shared header/footer to hand-authored pages
+python3 scripts/validate.py            # check links, fragments, metadata, SEO, noindex/sitemap consistency
+python3 -m http.server 8000            # preview at http://localhost:8000/
+```
+
+## Adding content
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for step-by-step instructions for human authors and AI agents, and [ARCHITECTURE.md](ARCHITECTURE.md) for design details.
+
+## Search engine submission (not yet performed)
+
+The site has **not** been submitted to Google Search Console or Bing Webmaster Tools, and indexing has not been verified. When the owner decides to submit:
+
+**Google Search Console**
+1. Sign in at https://search.google.com/search-console with the owner's Google account.
+2. Add a property. Choose **URL prefix** and enter `https://jalam1001.github.io/human-vitality-healthspan/` (the Domain option requires DNS control of github.io, which is not available).
+3. Verify ownership with the **HTML tag** method: Google provides a `<meta name="google-site-verification" ...>` tag; add it to the `<head>` of `index.html` (via `home()` in `scripts/build_static_pages.py`, or extend the page template), rebuild, commit, wait for deployment, then click Verify. Alternatively upload the provided HTML verification file to the repository root.
+4. Open **Sitemaps**, enter `sitemap.xml`, and submit.
+5. Use **URL Inspection** on the home page and request indexing if desired.
+
+**Bing Webmaster Tools**
+1. Sign in at https://www.bing.com/webmasters.
+2. Either import the verified site from Google Search Console, or add `https://jalam1001.github.io/human-vitality-healthspan/` manually and verify (meta tag `msvalidate.01`, XML file, or Google Search Console import).
+3. Under **Sitemaps**, submit `https://jalam1001.github.io/human-vitality-healthspan/sitemap.xml`.
+
+Only canonical, substantive pages are listed in `sitemap.xml`. Placeholder pages carry `noindex, follow` until they contain reviewed content.
+
+## Disclaimer
+
+Human Vitality is an educational and research resource, not a substitute for individualized medical diagnosis or treatment.

@@ -1,0 +1,30 @@
+<!--
+Template: Interactive application entry (A.nn)
+Existing applications should be linked and reused rather than recreated.
+1. Add an entry to data/nodes.json (see templates/node-metadata.json for the field list):
+{
+  "id": "A.06", "title": "...", "description": "...", "node_type": "application", "parent_node": "APPLICATIONS",
+  "canonical_url": "https://...", "external": true, "repository_url": "https://github.com/Jalam1001/...",
+  "resource_kind": "calculator | memory game | cognitive assessment | interactive application | ...",
+  "publication_status": "published_external", "indexable": false,
+  "created_date": "YYYY-MM-DD", "last_updated_date": "YYYY-MM-DD",
+  "keywords": [], "tags": ["applications"], "related_nodes": ["M.01"], "relationship_types": ["has_practical_resource"],
+  "research_references": [], "evidence_assessments": [], "associated_media_and_applications": []
+}
+2. Add a relationship {"source": "A.06", "target": "M.01", "type": "has_practical_resource",
+   "evidence_qualifier": "existing_resource_link", "note": "...", "origin": "existing_application"} to data/relationships.json.
+3. Add "A.06" to the target node's "associated_media_and_applications".
+4. Add the card below to applications/index.html, then run scripts/build.py and scripts/validate.py.
+Local applications can live in applications/<slug>/ and be embedded with an iframe if lightweight.
+-->
+
+<!-- Card for applications/index.html -->
+<li class="card">
+  <h3><a class="ext" rel="noopener" href="{{APPLICATION_URL}}"><span class="node-id">{{ID}}</span>{{TITLE}}</a></h3>
+  <p>{{DESCRIPTION}}</p>
+  <p>Type: {{RESOURCE_KIND}} · <a href="{{REPOSITORY_URL}}" rel="noopener">Repository</a></p>
+  <p>Relevant to: <a href="{{RELATIVE_URL}}"><span class="node-id">{{RELATED_ID}}</span>{{RELATED_TITLE}}</a></p>
+</li>
+
+<!-- Optional local embed -->
+<iframe src="{{RELATIVE}}applications/{{SLUG}}/" title="{{TITLE}}" loading="lazy" width="100%" height="600"></iframe>

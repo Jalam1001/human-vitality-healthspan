@@ -1,0 +1,1713 @@
+{
+  "schema_version": "1.0",
+  "project": "human-vitality-healthspan",
+  "version": "0.1.0",
+  "base_url": "https://jalam1001.github.io/human-vitality-healthspan/",
+  "generated_note": "Source of truth for pages, navigation, master index, search, knowledge map and sitemap.",
+  "nodes": [
+    {
+      "id": "HV.00",
+      "title": "Human Vitality — Health, Healthy Aging and Human Performance",
+      "description": "Entry point of the Human Vitality knowledge system.",
+      "node_type": "root",
+      "parent_node": null,
+      "canonical_url": "https://jalam1001.github.io/human-vitality-healthspan/",
+      "publication_status": "published",
+      "indexable": true,
+      "created_date": "2026-12-18",
+      "last_updated_date": "2026-12-18",
+      "keywords": [
+        "human vitality",
+        "healthy aging",
+        "healthspan",
+        "mental performance",
+        "physical performance"
+      ],
+      "tags": [
+        "home"
+      ],
+      "related_nodes": [
+        "MENTAL",
+        "PHYSICAL",
+        "KNOWLEDGE",
+        "RESEARCH",
+        "APPLICATIONS"
+      ],
+      "relationship_types": [
+        "is_component_of"
+      ],
+      "research_references": [],
+      "evidence_assessments": [],
+      "associated_media_and_applications": []
+    },
+    {
+      "id": "MENTAL",
+      "title": "Mental Performance",
+      "description": "Primary branch: mental capabilities that support cognition, emotion, perception and cognitive health across the lifespan.",
+      "node_type": "primary_branch",
+      "parent_node": "HV.00",
+      "canonical_url": "https://jalam1001.github.io/human-vitality-healthspan/mental/",
+      "publication_status": "published",
+      "indexable": true,
+      "created_date": "2026-12-18",
+      "last_updated_date": "2026-12-18",
+      "keywords": [
+        "mental performance",
+        "cognitive health",
+        "memory"
+      ],
+      "tags": [
+        "mental"
+      ],
+      "related_nodes": [
+        "HV.00",
+        "M.01",
+        "M.02",
+        "M.03",
+        "M.04",
+        "M.05",
+        "M.06",
+        "M.07",
+        "M.08"
+      ],
+      "relationship_types": [
+        "is_component_of"
+      ],
+      "research_references": [],
+      "evidence_assessments": [],
+      "associated_media_and_applications": []
+    },
+    {
+      "id": "PHYSICAL",
+      "title": "Physical Performance",
+      "description": "Primary branch: physical capabilities that support strength, endurance, mobility, metabolism, recovery and functional independence.",
+      "node_type": "primary_branch",
+      "parent_node": "HV.00",
+      "canonical_url": "https://jalam1001.github.io/human-vitality-healthspan/physical/",
+      "publication_status": "published",
+      "indexable": true,
+      "created_date": "2026-12-18",
+      "last_updated_date": "2026-12-18",
+      "keywords": [
+        "physical performance",
+        "muscle strength",
+        "functional independence"
+      ],
+      "tags": [
+        "physical"
+      ],
+      "related_nodes": [
+        "HV.00",
+        "P.01",
+        "P.02",
+        "P.03",
+        "P.04",
+        "P.05",
+        "P.06",
+        "P.07",
+        "P.08",
+        "P.09"
+      ],
+      "relationship_types": [
+        "is_component_of"
+      ],
+      "research_references": [],
+      "evidence_assessments": [],
+      "associated_media_and_applications": []
+    },
+    {
+      "id": "KNOWLEDGE",
+      "title": "Shared Supporting Knowledge",
+      "description": "Supporting infrastructure: canonical biological, environmental and practice topics linked from the performance modules wherever relevant.",
+      "node_type": "supporting_collection",
+      "parent_node": "HV.00",
+      "canonical_url": "https://jalam1001.github.io/human-vitality-healthspan/knowledge/",
+      "publication_status": "published",
+      "indexable": true,
+      "created_date": "2026-12-18",
+      "last_updated_date": "2026-12-18",
+      "keywords": [
+        "mitochondrial health",
+        "metabolic health",
+        "systems biology"
+      ],
+      "tags": [
+        "supporting"
+      ],
+      "related_nodes": [
+        "HV.00",
+        "K.01",
+        "K.02",
+        "K.05",
+        "K.08",
+        "K.09",
+        "K.10",
+        "K.11",
+        "K.12",
+        "K.13",
+        "K.14",
+        "K.15",
+        "K.16"
+      ],
+      "relationship_types": [
+        "is_component_of"
+      ],
+      "research_references": [],
+      "evidence_assessments": [],
+      "associated_media_and_applications": []
+    },
+    {
+      "id": "M.01",
+      "title": "Memory",
+      "description": "Mental Performance capability module M.01: Memory. Scaffolded with the standard seven-section template; content under development.",
+      "node_type": "capability_module",
+      "parent_node": "MENTAL",
+      "canonical_url": "https://jalam1001.github.io/human-vitality-healthspan/mental/m-01-memory/",
+      "publication_status": "under_development",
+      "indexable": false,
+      "created_date": "2026-12-18",
+      "last_updated_date": "2026-12-18",
+      "keywords": [
+        "memory",
+        "cognitive health",
+        "working memory",
+        "long-term memory"
+      ],
+      "tags": [
+        "mental",
+        "capability module"
+      ],
+      "related_nodes": [
+        "MENTAL",
+        "K.15",
+        "K.05",
+        "K.01",
+        "K.09",
+        "M.05",
+        "A.01"
+      ],
+      "relationship_types": [
+        "is_component_of",
+        "is_associated_with",
+        "has_practical_resource"
+      ],
+      "research_references": [],
+      "evidence_assessments": [],
+      "associated_media_and_applications": [
+        "A.01"
+      ],
+      "sequence": 1
+    },
+    {
+      "id": "M.02",
+      "title": "Attention and Concentration",
+      "description": "Mental Performance capability module M.02: Attention and Concentration. Scaffolded with the standard seven-section template; content under development.",
+      "node_type": "capability_module",
+      "parent_node": "MENTAL",
+      "canonical_url": "https://jalam1001.github.io/human-vitality-healthspan/mental/m-02-attention-and-concentration/",
+      "publication_status": "under_development",
+      "indexable": false,
+      "created_date": "2026-12-18",
+      "last_updated_date": "2026-12-18",
+      "keywords": [
+        "attention",
+        "concentration",
+        "focus",
+        "cognitive health"
+      ],
+      "tags": [
+        "mental",
+        "capability module"
+      ],
+      "related_nodes": [
+        "MENTAL",
+        "K.15",
+        "K.14",
+        "K.10",
+        "M.03",
+        "A.02"
+      ],
+      "relationship_types": [
+        "is_component_of",
+        "is_associated_with",
+        "has_practical_resource"
+      ],
+      "research_references": [],
+      "evidence_assessments": [],
+      "associated_media_and_applications": [
+        "A.02"
+      ],
+      "sequence": 2
+    },
+    {
+      "id": "M.03",
+      "title": "Cognitive Processing Speed",
+      "description": "Mental Performance capability module M.03: Cognitive Processing Speed. Scaffolded with the standard seven-section template; content under development.",
+      "node_type": "capability_module",
+      "parent_node": "MENTAL",
+      "canonical_url": "https://jalam1001.github.io/human-vitality-healthspan/mental/m-03-cognitive-processing-speed/",
+      "publication_status": "under_development",
+      "indexable": false,
+      "created_date": "2026-12-18",
+      "last_updated_date": "2026-12-18",
+      "keywords": [
+        "processing speed",
+        "reaction time",
+        "cognitive health"
+      ],
+      "tags": [
+        "mental",
+        "capability module"
+      ],
+      "related_nodes": [
+        "MENTAL",
+        "K.15",
+        "K.09",
+        "K.01",
+        "M.02"
+      ],
+      "relationship_types": [
+        "is_component_of",
+        "is_associated_with"
+      ],
+      "research_references": [],
+      "evidence_assessments": [],
+      "associated_media_and_applications": [],
+      "sequence": 3
+    },
+    {
+      "id": "M.04",
+      "title": "Reasoning and Executive Function",
+      "description": "Mental Performance capability module M.04: Reasoning and Executive Function. Scaffolded with the standard seven-section template; content under development.",
+      "node_type": "capability_module",
+      "parent_node": "MENTAL",
+      "canonical_url": "https://jalam1001.github.io/human-vitality-healthspan/mental/m-04-reasoning-and-executive-function/",
+      "publication_status": "under_development",
+      "indexable": false,
+      "created_date": "2026-12-18",
+      "last_updated_date": "2026-12-18",
+      "keywords": [
+        "reasoning",
+        "executive function",
+        "decision making",
+        "cognitive health"
+      ],
+      "tags": [
+        "mental",
+        "capability module"
+      ],
+      "related_nodes": [
+        "MENTAL",
+        "K.15",
+        "K.06",
+        "K.09"
+      ],
+      "relationship_types": [
+        "is_component_of",
+        "is_associated_with"
+      ],
+      "research_references": [],
+      "evidence_assessments": [],
+      "associated_media_and_applications": [],
+      "sequence": 4
+    },
+    {
+      "id": "M.05",
+      "title": "Learning and Neuroplasticity",
+      "description": "Mental Performance capability module M.05: Learning and Neuroplasticity. Scaffolded with the standard seven-section template; content under development.",
+      "node_type": "capability_module",
+      "parent_node": "MENTAL",
+      "canonical_url": "https://jalam1001.github.io/human-vitality-healthspan/mental/m-05-learning-and-neuroplasticity/",
+      "publication_status": "under_development",
+      "indexable": false,
+      "created_date": "2026-12-18",
+      "last_updated_date": "2026-12-18",
+      "keywords": [
+        "learning",
+        "neuroplasticity",
+        "skill acquisition",
+        "cognitive health"
+      ],
+      "tags": [
+        "mental",
+        "capability module"
+      ],
+      "related_nodes": [
+        "MENTAL",
+        "K.09",
+        "K.15",
+        "K.07",
+        "M.01"
+      ],
+      "relationship_types": [
+        "is_component_of",
+        "is_associated_with"
+      ],
+      "research_references": [],
+      "evidence_assessments": [],
+      "associated_media_and_applications": [],
+      "sequence": 5
+    },
+    {
+      "id": "M.06",
+      "title": "Emotional and Psychological Well-being",
+      "description": "Mental Performance capability module M.06: Emotional and Psychological Well-being. Scaffolded with the standard seven-section template; content under development.",
+      "node_type": "capability_module",
+      "parent_node": "MENTAL",
+      "canonical_url": "https://jalam1001.github.io/human-vitality-healthspan/mental/m-06-emotional-and-psychological-well-being/",
+      "publication_status": "under_development",
+      "indexable": false,
+      "created_date": "2026-12-18",
+      "last_updated_date": "2026-12-18",
+      "keywords": [
+        "emotional well-being",
+        "psychological well-being",
+        "mental health",
+        "stress"
+      ],
+      "tags": [
+        "mental",
+        "capability module"
+      ],
+      "related_nodes": [
+        "MENTAL",
+        "K.15",
+        "K.14",
+        "K.09",
+        "K.10",
+        "K.12",
+        "K.16",
+        "A.04"
+      ],
+      "relationship_types": [
+        "is_component_of",
+        "is_associated_with",
+        "has_practical_resource"
+      ],
+      "research_references": [],
+      "evidence_assessments": [],
+      "associated_media_and_applications": [
+        "A.04"
+      ],
+      "sequence": 6
+    },
+    {
+      "id": "M.07",
+      "title": "Sensory and Perceptual Performance",
+      "description": "Mental Performance capability module M.07: Sensory and Perceptual Performance. Scaffolded with the standard seven-section template; content under development.",
+      "node_type": "capability_module",
+      "parent_node": "MENTAL",
+      "canonical_url": "https://jalam1001.github.io/human-vitality-healthspan/mental/m-07-sensory-and-perceptual-performance/",
+      "publication_status": "under_development",
+      "indexable": false,
+      "created_date": "2026-12-18",
+      "last_updated_date": "2026-12-18",
+      "keywords": [
+        "sensory performance",
+        "perception",
+        "vision",
+        "hearing"
+      ],
+      "tags": [
+        "mental",
+        "capability module"
+      ],
+      "related_nodes": [
+        "MENTAL",
+        "K.10",
+        "K.12",
+        "K.01",
+        "A.02"
+      ],
+      "relationship_types": [
+        "is_component_of",
+        "is_associated_with",
+        "has_practical_resource"
+      ],
+      "research_references": [],
+      "evidence_assessments": [],
+      "associated_media_and_applications": [
+        "A.02"
+      ],
+      "sequence": 7
+    },
+    {
+      "id": "M.08",
+      "title": "Cognitive Aging and Neurological Decline",
+      "description": "Mental Performance capability module M.08: Cognitive Aging and Neurological Decline. Scaffolded with the standard seven-section template; content under development.",
+      "node_type": "capability_module",
+      "parent_node": "MENTAL",
+      "canonical_url": "https://jalam1001.github.io/human-vitality-healthspan/mental/m-08-cognitive-aging-and-neurological-decline/",
+      "publication_status": "under_development",
+      "indexable": false,
+      "created_date": "2026-12-18",
+      "last_updated_date": "2026-12-18",
+      "keywords": [
+        "cognitive aging",
+        "neurological decline",
+        "healthy aging",
+        "dementia prevention"
+      ],
+      "tags": [
+        "mental",
+        "capability module"
+      ],
+      "related_nodes": [
+        "MENTAL",
+        "K.01",
+        "K.05",
+        "K.09",
+        "K.15",
+        "K.02",
+        "P.09",
+        "A.01"
+      ],
+      "relationship_types": [
+        "is_component_of",
+        "is_associated_with",
+        "has_practical_resource"
+      ],
+      "research_references": [],
+      "evidence_assessments": [],
+      "associated_media_and_applications": [
+        "A.01"
+      ],
+      "sequence": 8
+    },
+    {
+      "id": "P.01",
+      "title": "Muscular Strength",
+      "description": "Physical Performance capability module P.01: Muscular Strength. Scaffolded with the standard seven-section template; content under development.",
+      "node_type": "capability_module",
+      "parent_node": "PHYSICAL",
+      "canonical_url": "https://jalam1001.github.io/human-vitality-healthspan/physical/p-01-muscular-strength/",
+      "publication_status": "under_development",
+      "indexable": false,
+      "created_date": "2026-12-18",
+      "last_updated_date": "2026-12-18",
+      "keywords": [
+        "muscle strength",
+        "grip strength",
+        "resistance training"
+      ],
+      "tags": [
+        "physical",
+        "capability module"
+      ],
+      "related_nodes": [
+        "PHYSICAL",
+        "K.09",
+        "K.04",
+        "K.08",
+        "P.03",
+        "P.02"
+      ],
+      "relationship_types": [
+        "is_component_of",
+        "is_associated_with"
+      ],
+      "research_references": [],
+      "evidence_assessments": [],
+      "associated_media_and_applications": [],
+      "sequence": 1
+    },
+    {
+      "id": "P.02",
+      "title": "Muscular Power",
+      "description": "Physical Performance capability module P.02: Muscular Power. Scaffolded with the standard seven-section template; content under development.",
+      "node_type": "capability_module",
+      "parent_node": "PHYSICAL",
+      "canonical_url": "https://jalam1001.github.io/human-vitality-healthspan/physical/p-02-muscular-power/",
+      "publication_status": "under_development",
+      "indexable": false,
+      "created_date": "2026-12-18",
+      "last_updated_date": "2026-12-18",
+      "keywords": [
+        "muscle power",
+        "rate of force development",
+        "explosive strength"
+      ],
+      "tags": [
+        "physical",
+        "capability module"
+      ],
+      "related_nodes": [
+        "PHYSICAL",
+        "K.09",
+        "K.04",
+        "K.01",
+        "P.01"
+      ],
+      "relationship_types": [
+        "is_component_of",
+        "is_associated_with"
+      ],
+      "research_references": [],
+      "evidence_assessments": [],
+      "associated_media_and_applications": [],
+      "sequence": 2
+    },
+    {
+      "id": "P.03",
+      "title": "Muscle, Bone and Body Composition",
+      "description": "Physical Performance capability module P.03: Muscle, Bone and Body Composition. Scaffolded with the standard seven-section template; content under development.",
+      "node_type": "capability_module",
+      "parent_node": "PHYSICAL",
+      "canonical_url": "https://jalam1001.github.io/human-vitality-healthspan/physical/p-03-muscle-bone-and-body-composition/",
+      "publication_status": "under_development",
+      "indexable": false,
+      "created_date": "2026-12-18",
+      "last_updated_date": "2026-12-18",
+      "keywords": [
+        "muscle mass",
+        "bone health",
+        "body composition",
+        "sarcopenia",
+        "osteoporosis"
+      ],
+      "tags": [
+        "physical",
+        "capability module"
+      ],
+      "related_nodes": [
+        "PHYSICAL",
+        "K.04",
+        "K.08",
+        "K.09",
+        "K.03",
+        "P.01"
+      ],
+      "relationship_types": [
+        "is_component_of",
+        "is_associated_with"
+      ],
+      "research_references": [],
+      "evidence_assessments": [],
+      "associated_media_and_applications": [],
+      "sequence": 3
+    },
+    {
+      "id": "P.04",
+      "title": "Endurance and Cardiorespiratory Fitness",
+      "description": "Physical Performance capability module P.04: Endurance and Cardiorespiratory Fitness. Scaffolded with the standard seven-section template; content under development.",
+      "node_type": "capability_module",
+      "parent_node": "PHYSICAL",
+      "canonical_url": "https://jalam1001.github.io/human-vitality-healthspan/physical/p-04-endurance-and-cardiorespiratory-fitness/",
+      "publication_status": "under_development",
+      "indexable": false,
+      "created_date": "2026-12-18",
+      "last_updated_date": "2026-12-18",
+      "keywords": [
+        "endurance",
+        "cardiorespiratory fitness",
+        "VO2 max",
+        "aerobic capacity"
+      ],
+      "tags": [
+        "physical",
+        "capability module"
+      ],
+      "related_nodes": [
+        "PHYSICAL",
+        "K.01",
+        "K.09",
+        "K.05",
+        "K.14",
+        "P.08"
+      ],
+      "relationship_types": [
+        "is_component_of",
+        "is_associated_with"
+      ],
+      "research_references": [],
+      "evidence_assessments": [],
+      "associated_media_and_applications": [],
+      "sequence": 4
+    },
+    {
+      "id": "P.05",
+      "title": "Mobility, Flexibility and Joint Function",
+      "description": "Physical Performance capability module P.05: Mobility, Flexibility and Joint Function. Scaffolded with the standard seven-section template; content under development.",
+      "node_type": "capability_module",
+      "parent_node": "PHYSICAL",
+      "canonical_url": "https://jalam1001.github.io/human-vitality-healthspan/physical/p-05-mobility-flexibility-and-joint-function/",
+      "publication_status": "under_development",
+      "indexable": false,
+      "created_date": "2026-12-18",
+      "last_updated_date": "2026-12-18",
+      "keywords": [
+        "mobility",
+        "flexibility",
+        "joint function",
+        "range of motion"
+      ],
+      "tags": [
+        "physical",
+        "capability module"
+      ],
+      "related_nodes": [
+        "PHYSICAL",
+        "K.09",
+        "K.04",
+        "K.12",
+        "P.06"
+      ],
+      "relationship_types": [
+        "is_component_of",
+        "is_associated_with"
+      ],
+      "research_references": [],
+      "evidence_assessments": [],
+      "associated_media_and_applications": [],
+      "sequence": 5
+    },
+    {
+      "id": "P.06",
+      "title": "Balance, Coordination and Reaction",
+      "description": "Physical Performance capability module P.06: Balance, Coordination and Reaction. Scaffolded with the standard seven-section template; content under development.",
+      "node_type": "capability_module",
+      "parent_node": "PHYSICAL",
+      "canonical_url": "https://jalam1001.github.io/human-vitality-healthspan/physical/p-06-balance-coordination-and-reaction/",
+      "publication_status": "under_development",
+      "indexable": false,
+      "created_date": "2026-12-18",
+      "last_updated_date": "2026-12-18",
+      "keywords": [
+        "balance",
+        "coordination",
+        "reaction",
+        "falls prevention"
+      ],
+      "tags": [
+        "physical",
+        "capability module"
+      ],
+      "related_nodes": [
+        "PHYSICAL",
+        "K.09",
+        "K.14",
+        "P.05"
+      ],
+      "relationship_types": [
+        "is_component_of",
+        "is_associated_with"
+      ],
+      "research_references": [],
+      "evidence_assessments": [],
+      "associated_media_and_applications": [],
+      "sequence": 6
+    },
+    {
+      "id": "P.07",
+      "title": "Metabolic Performance and Energy Regulation",
+      "description": "Physical Performance capability module P.07: Metabolic Performance and Energy Regulation. Scaffolded with the standard seven-section template; content under development.",
+      "node_type": "capability_module",
+      "parent_node": "PHYSICAL",
+      "canonical_url": "https://jalam1001.github.io/human-vitality-healthspan/physical/p-07-metabolic-performance-and-energy-regulation/",
+      "publication_status": "under_development",
+      "indexable": false,
+      "created_date": "2026-12-18",
+      "last_updated_date": "2026-12-18",
+      "keywords": [
+        "metabolic health",
+        "energy regulation",
+        "glucose regulation",
+        "metabolic flexibility"
+      ],
+      "tags": [
+        "physical",
+        "capability module"
+      ],
+      "related_nodes": [
+        "PHYSICAL",
+        "K.05",
+        "K.01",
+        "K.08",
+        "K.06",
+        "K.11",
+        "K.15"
+      ],
+      "relationship_types": [
+        "is_component_of",
+        "is_associated_with"
+      ],
+      "research_references": [],
+      "evidence_assessments": [],
+      "associated_media_and_applications": [],
+      "sequence": 7
+    },
+    {
+      "id": "P.08",
+      "title": "Recovery, Repair and Adaptive Capacity",
+      "description": "Physical Performance capability module P.08: Recovery, Repair and Adaptive Capacity. Scaffolded with the standard seven-section template; content under development.",
+      "node_type": "capability_module",
+      "parent_node": "PHYSICAL",
+      "canonical_url": "https://jalam1001.github.io/human-vitality-healthspan/physical/p-08-recovery-repair-and-adaptive-capacity/",
+      "publication_status": "under_development",
+      "indexable": false,
+      "created_date": "2026-12-18",
+      "last_updated_date": "2026-12-18",
+      "keywords": [
+        "recovery",
+        "tissue repair",
+        "adaptive capacity",
+        "resilience"
+      ],
+      "tags": [
+        "physical",
+        "capability module"
+      ],
+      "related_nodes": [
+        "PHYSICAL",
+        "K.15",
+        "K.07",
+        "K.06",
+        "K.13",
+        "K.01",
+        "K.11",
+        "P.04"
+      ],
+      "relationship_types": [
+        "is_component_of",
+        "is_associated_with"
+      ],
+      "research_references": [],
+      "evidence_assessments": [],
+      "associated_media_and_applications": [],
+      "sequence": 8
+    },
+    {
+      "id": "P.09",
+      "title": "Physical Aging and Functional Independence",
+      "description": "Physical Performance capability module P.09: Physical Aging and Functional Independence. Scaffolded with the standard seven-section template; content under development.",
+      "node_type": "capability_module",
+      "parent_node": "PHYSICAL",
+      "canonical_url": "https://jalam1001.github.io/human-vitality-healthspan/physical/p-09-physical-aging-and-functional-independence/",
+      "publication_status": "under_development",
+      "indexable": false,
+      "created_date": "2026-12-18",
+      "last_updated_date": "2026-12-18",
+      "keywords": [
+        "physical aging",
+        "functional independence",
+        "frailty",
+        "healthy aging"
+      ],
+      "tags": [
+        "physical",
+        "capability module"
+      ],
+      "related_nodes": [
+        "PHYSICAL",
+        "K.09",
+        "K.04",
+        "K.08",
+        "K.02",
+        "K.03",
+        "M.08"
+      ],
+      "relationship_types": [
+        "is_component_of",
+        "is_associated_with"
+      ],
+      "research_references": [],
+      "evidence_assessments": [],
+      "associated_media_and_applications": [],
+      "sequence": 9
+    },
+    {
+      "id": "K.01",
+      "title": "Mitochondrial Biology and Bioenergetics",
+      "description": "Shared supporting knowledge node K.01: Mitochondrial Biology and Bioenergetics. Canonical location for this topic; content under development.",
+      "node_type": "supporting_knowledge",
+      "parent_node": "KNOWLEDGE",
+      "canonical_url": "https://jalam1001.github.io/human-vitality-healthspan/knowledge/k-01-mitochondrial-biology-and-bioenergetics/",
+      "publication_status": "under_development",
+      "indexable": false,
+      "created_date": "2026-12-18",
+      "last_updated_date": "2026-12-18",
+      "keywords": [
+        "mitochondrial health",
+        "bioenergetics",
+        "cellular energy",
+        "ATP"
+      ],
+      "tags": [
+        "supporting",
+        "knowledge node"
+      ],
+      "related_nodes": [
+        "KNOWLEDGE",
+        "M.01",
+        "M.03",
+        "M.07",
+        "M.08",
+        "P.02",
+        "P.04",
+        "P.07",
+        "P.08",
+        "A.03"
+      ],
+      "relationship_types": [
+        "is_component_of",
+        "is_associated_with",
+        "has_practical_resource"
+      ],
+      "research_references": [],
+      "evidence_assessments": [],
+      "associated_media_and_applications": [
+        "A.03"
+      ],
+      "sequence": 1
+    },
+    {
+      "id": "K.02",
+      "title": "Complex Biological Systems",
+      "description": "Shared supporting knowledge node K.02: Complex Biological Systems. Canonical location for this topic; content under development.",
+      "node_type": "supporting_knowledge",
+      "parent_node": "KNOWLEDGE",
+      "canonical_url": "https://jalam1001.github.io/human-vitality-healthspan/knowledge/k-02-complex-biological-systems/",
+      "publication_status": "under_development",
+      "indexable": false,
+      "created_date": "2026-12-18",
+      "last_updated_date": "2026-12-18",
+      "keywords": [
+        "complex systems",
+        "systems biology",
+        "dynamic systems",
+        "networks"
+      ],
+      "tags": [
+        "supporting",
+        "knowledge node"
+      ],
+      "related_nodes": [
+        "KNOWLEDGE",
+        "K.03",
+        "K.06",
+        "M.08",
+        "P.09"
+      ],
+      "relationship_types": [
+        "is_component_of",
+        "is_associated_with"
+      ],
+      "research_references": [],
+      "evidence_assessments": [],
+      "associated_media_and_applications": [],
+      "sequence": 2
+    },
+    {
+      "id": "K.03",
+      "title": "Interorgan and Intercellular Crosstalk",
+      "description": "Shared supporting knowledge node K.03: Interorgan and Intercellular Crosstalk. Canonical location for this topic; content under development.",
+      "node_type": "supporting_knowledge",
+      "parent_node": "K.02",
+      "canonical_url": "https://jalam1001.github.io/human-vitality-healthspan/knowledge/k-03-interorgan-and-intercellular-crosstalk/",
+      "publication_status": "under_development",
+      "indexable": false,
+      "created_date": "2026-12-18",
+      "last_updated_date": "2026-12-18",
+      "keywords": [
+        "interorgan crosstalk",
+        "intercellular communication",
+        "signaling",
+        "cytokines"
+      ],
+      "tags": [
+        "supporting",
+        "knowledge node"
+      ],
+      "related_nodes": [
+        "K.02",
+        "K.04",
+        "P.03",
+        "P.09"
+      ],
+      "relationship_types": [
+        "is_component_of",
+        "is_associated_with"
+      ],
+      "research_references": [],
+      "evidence_assessments": [],
+      "associated_media_and_applications": [],
+      "sequence": 3
+    },
+    {
+      "id": "K.04",
+      "title": "Muscle–Bone Crosstalk",
+      "description": "Shared supporting knowledge node K.04: Muscle–Bone Crosstalk. Canonical location for this topic; content under development.",
+      "node_type": "supporting_knowledge",
+      "parent_node": "K.03",
+      "canonical_url": "https://jalam1001.github.io/human-vitality-healthspan/knowledge/k-04-muscle-bone-crosstalk/",
+      "publication_status": "under_development",
+      "indexable": false,
+      "created_date": "2026-12-18",
+      "last_updated_date": "2026-12-18",
+      "keywords": [
+        "muscle-bone crosstalk",
+        "myokines",
+        "osteokines",
+        "bone health"
+      ],
+      "tags": [
+        "supporting",
+        "knowledge node"
+      ],
+      "related_nodes": [
+        "K.03",
+        "P.01",
+        "P.02",
+        "P.03",
+        "P.05",
+        "P.09"
+      ],
+      "relationship_types": [
+        "is_component_of",
+        "is_associated_with"
+      ],
+      "research_references": [],
+      "evidence_assessments": [],
+      "associated_media_and_applications": [],
+      "sequence": 4
+    },
+    {
+      "id": "K.05",
+      "title": "Metabolism and Metabolic Flexibility",
+      "description": "Shared supporting knowledge node K.05: Metabolism and Metabolic Flexibility. Canonical location for this topic; content under development.",
+      "node_type": "supporting_knowledge",
+      "parent_node": "KNOWLEDGE",
+      "canonical_url": "https://jalam1001.github.io/human-vitality-healthspan/knowledge/k-05-metabolism-and-metabolic-flexibility/",
+      "publication_status": "under_development",
+      "indexable": false,
+      "created_date": "2026-12-18",
+      "last_updated_date": "2026-12-18",
+      "keywords": [
+        "metabolism",
+        "metabolic flexibility",
+        "metabolic health",
+        "fuel switching"
+      ],
+      "tags": [
+        "supporting",
+        "knowledge node"
+      ],
+      "related_nodes": [
+        "KNOWLEDGE",
+        "M.01",
+        "M.08",
+        "P.04",
+        "P.07"
+      ],
+      "relationship_types": [
+        "is_component_of",
+        "is_associated_with"
+      ],
+      "research_references": [],
+      "evidence_assessments": [],
+      "associated_media_and_applications": [],
+      "sequence": 5
+    },
+    {
+      "id": "K.06",
+      "title": "Homeostasis and Biological Regulation",
+      "description": "Shared supporting knowledge node K.06: Homeostasis and Biological Regulation. Canonical location for this topic; content under development.",
+      "node_type": "supporting_knowledge",
+      "parent_node": "K.02",
+      "canonical_url": "https://jalam1001.github.io/human-vitality-healthspan/knowledge/k-06-homeostasis-and-biological-regulation/",
+      "publication_status": "under_development",
+      "indexable": false,
+      "created_date": "2026-12-18",
+      "last_updated_date": "2026-12-18",
+      "keywords": [
+        "homeostasis",
+        "biological regulation",
+        "feedback",
+        "allostasis"
+      ],
+      "tags": [
+        "supporting",
+        "knowledge node"
+      ],
+      "related_nodes": [
+        "K.02",
+        "K.07",
+        "M.04",
+        "P.07",
+        "P.08"
+      ],
+      "relationship_types": [
+        "is_component_of",
+        "is_associated_with"
+      ],
+      "research_references": [],
+      "evidence_assessments": [],
+      "associated_media_and_applications": [],
+      "sequence": 6
+    },
+    {
+      "id": "K.07",
+      "title": "Hormesis and Adaptive Stress",
+      "description": "Shared supporting knowledge node K.07: Hormesis and Adaptive Stress. Canonical location for this topic; content under development.",
+      "node_type": "supporting_knowledge",
+      "parent_node": "K.06",
+      "canonical_url": "https://jalam1001.github.io/human-vitality-healthspan/knowledge/k-07-hormesis-and-adaptive-stress/",
+      "publication_status": "under_development",
+      "indexable": false,
+      "created_date": "2026-12-18",
+      "last_updated_date": "2026-12-18",
+      "keywords": [
+        "hormesis",
+        "adaptive stress",
+        "stress response"
+      ],
+      "tags": [
+        "supporting",
+        "knowledge node"
+      ],
+      "related_nodes": [
+        "K.06",
+        "M.05",
+        "P.08"
+      ],
+      "relationship_types": [
+        "is_component_of",
+        "is_associated_with"
+      ],
+      "research_references": [],
+      "evidence_assessments": [],
+      "associated_media_and_applications": [],
+      "sequence": 7
+    },
+    {
+      "id": "K.08",
+      "title": "Nutrition and Fasting",
+      "description": "Shared supporting knowledge node K.08: Nutrition and Fasting. Canonical location for this topic; content under development.",
+      "node_type": "supporting_knowledge",
+      "parent_node": "KNOWLEDGE",
+      "canonical_url": "https://jalam1001.github.io/human-vitality-healthspan/knowledge/k-08-nutrition-and-fasting/",
+      "publication_status": "under_development",
+      "indexable": false,
+      "created_date": "2026-12-18",
+      "last_updated_date": "2026-12-18",
+      "keywords": [
+        "nutrition",
+        "fasting",
+        "diet",
+        "protein"
+      ],
+      "tags": [
+        "supporting",
+        "knowledge node"
+      ],
+      "related_nodes": [
+        "KNOWLEDGE",
+        "P.01",
+        "P.03",
+        "P.07",
+        "P.09"
+      ],
+      "relationship_types": [
+        "is_component_of",
+        "is_associated_with"
+      ],
+      "research_references": [],
+      "evidence_assessments": [],
+      "associated_media_and_applications": [],
+      "sequence": 8
+    },
+    {
+      "id": "K.09",
+      "title": "Exercise and Physical Activity",
+      "description": "Shared supporting knowledge node K.09: Exercise and Physical Activity. Canonical location for this topic; content under development.",
+      "node_type": "supporting_knowledge",
+      "parent_node": "KNOWLEDGE",
+      "canonical_url": "https://jalam1001.github.io/human-vitality-healthspan/knowledge/k-09-exercise-and-physical-activity/",
+      "publication_status": "under_development",
+      "indexable": false,
+      "created_date": "2026-12-18",
+      "last_updated_date": "2026-12-18",
+      "keywords": [
+        "exercise",
+        "physical activity",
+        "training",
+        "movement"
+      ],
+      "tags": [
+        "supporting",
+        "knowledge node"
+      ],
+      "related_nodes": [
+        "KNOWLEDGE",
+        "M.01",
+        "M.03",
+        "M.04",
+        "M.05",
+        "M.06",
+        "M.08",
+        "P.01",
+        "P.02",
+        "P.03",
+        "P.04",
+        "P.05",
+        "P.06",
+        "P.09"
+      ],
+      "relationship_types": [
+        "is_component_of",
+        "is_associated_with"
+      ],
+      "research_references": [],
+      "evidence_assessments": [],
+      "associated_media_and_applications": [],
+      "sequence": 9
+    },
+    {
+      "id": "K.10",
+      "title": "Light and Photobiomodulation",
+      "description": "Shared supporting knowledge node K.10: Light and Photobiomodulation. Canonical location for this topic; content under development.",
+      "node_type": "supporting_knowledge",
+      "parent_node": "KNOWLEDGE",
+      "canonical_url": "https://jalam1001.github.io/human-vitality-healthspan/knowledge/k-10-light-and-photobiomodulation/",
+      "publication_status": "under_development",
+      "indexable": false,
+      "created_date": "2026-12-18",
+      "last_updated_date": "2026-12-18",
+      "keywords": [
+        "light",
+        "photobiomodulation",
+        "circadian light",
+        "sunlight"
+      ],
+      "tags": [
+        "supporting",
+        "knowledge node"
+      ],
+      "related_nodes": [
+        "KNOWLEDGE",
+        "M.02",
+        "M.06",
+        "M.07"
+      ],
+      "relationship_types": [
+        "is_component_of",
+        "is_associated_with"
+      ],
+      "research_references": [],
+      "evidence_assessments": [],
+      "associated_media_and_applications": [],
+      "sequence": 10
+    },
+    {
+      "id": "K.11",
+      "title": "Water and Hydration",
+      "description": "Shared supporting knowledge node K.11: Water and Hydration. Canonical location for this topic; content under development.",
+      "node_type": "supporting_knowledge",
+      "parent_node": "KNOWLEDGE",
+      "canonical_url": "https://jalam1001.github.io/human-vitality-healthspan/knowledge/k-11-water-and-hydration/",
+      "publication_status": "under_development",
+      "indexable": false,
+      "created_date": "2026-12-18",
+      "last_updated_date": "2026-12-18",
+      "keywords": [
+        "water",
+        "hydration",
+        "fluid balance"
+      ],
+      "tags": [
+        "supporting",
+        "knowledge node"
+      ],
+      "related_nodes": [
+        "KNOWLEDGE",
+        "P.07",
+        "P.08"
+      ],
+      "relationship_types": [
+        "is_component_of",
+        "is_associated_with"
+      ],
+      "research_references": [],
+      "evidence_assessments": [],
+      "associated_media_and_applications": [],
+      "sequence": 11
+    },
+    {
+      "id": "K.12",
+      "title": "Sound, Music and Mechanical Vibration",
+      "description": "Shared supporting knowledge node K.12: Sound, Music and Mechanical Vibration. Canonical location for this topic; content under development.",
+      "node_type": "supporting_knowledge",
+      "parent_node": "KNOWLEDGE",
+      "canonical_url": "https://jalam1001.github.io/human-vitality-healthspan/knowledge/k-12-sound-music-and-mechanical-vibration/",
+      "publication_status": "under_development",
+      "indexable": false,
+      "created_date": "2026-12-18",
+      "last_updated_date": "2026-12-18",
+      "keywords": [
+        "sound",
+        "music",
+        "mechanical vibration",
+        "whole-body vibration"
+      ],
+      "tags": [
+        "supporting",
+        "knowledge node"
+      ],
+      "related_nodes": [
+        "KNOWLEDGE",
+        "M.06",
+        "M.07",
+        "P.05"
+      ],
+      "relationship_types": [
+        "is_component_of",
+        "is_associated_with"
+      ],
+      "research_references": [],
+      "evidence_assessments": [],
+      "associated_media_and_applications": [],
+      "sequence": 12
+    },
+    {
+      "id": "K.13",
+      "title": "Heat and Cold Exposure",
+      "description": "Shared supporting knowledge node K.13: Heat and Cold Exposure. Canonical location for this topic; content under development.",
+      "node_type": "supporting_knowledge",
+      "parent_node": "KNOWLEDGE",
+      "canonical_url": "https://jalam1001.github.io/human-vitality-healthspan/knowledge/k-13-heat-and-cold-exposure/",
+      "publication_status": "under_development",
+      "indexable": false,
+      "created_date": "2026-12-18",
+      "last_updated_date": "2026-12-18",
+      "keywords": [
+        "heat exposure",
+        "cold exposure",
+        "sauna",
+        "thermal stress"
+      ],
+      "tags": [
+        "supporting",
+        "knowledge node"
+      ],
+      "related_nodes": [
+        "KNOWLEDGE",
+        "P.08"
+      ],
+      "relationship_types": [
+        "is_component_of",
+        "is_associated_with"
+      ],
+      "research_references": [],
+      "evidence_assessments": [],
+      "associated_media_and_applications": [],
+      "sequence": 13
+    },
+    {
+      "id": "K.14",
+      "title": "Respiration and Environmental Influences",
+      "description": "Shared supporting knowledge node K.14: Respiration and Environmental Influences. Canonical location for this topic; content under development.",
+      "node_type": "supporting_knowledge",
+      "parent_node": "KNOWLEDGE",
+      "canonical_url": "https://jalam1001.github.io/human-vitality-healthspan/knowledge/k-14-respiration-and-environmental-influences/",
+      "publication_status": "under_development",
+      "indexable": false,
+      "created_date": "2026-12-18",
+      "last_updated_date": "2026-12-18",
+      "keywords": [
+        "respiration",
+        "breathing",
+        "environment",
+        "air quality"
+      ],
+      "tags": [
+        "supporting",
+        "knowledge node"
+      ],
+      "related_nodes": [
+        "KNOWLEDGE",
+        "M.02",
+        "M.06",
+        "P.04",
+        "P.06",
+        "A.04",
+        "A.05"
+      ],
+      "relationship_types": [
+        "is_component_of",
+        "is_associated_with",
+        "has_practical_resource"
+      ],
+      "research_references": [],
+      "evidence_assessments": [],
+      "associated_media_and_applications": [
+        "A.04",
+        "A.05"
+      ],
+      "sequence": 14
+    },
+    {
+      "id": "K.15",
+      "title": "Sleep, Recovery and Regeneration",
+      "description": "Shared supporting knowledge node K.15: Sleep, Recovery and Regeneration. Canonical location for this topic; content under development.",
+      "node_type": "supporting_knowledge",
+      "parent_node": "KNOWLEDGE",
+      "canonical_url": "https://jalam1001.github.io/human-vitality-healthspan/knowledge/k-15-sleep-recovery-and-regeneration/",
+      "publication_status": "under_development",
+      "indexable": false,
+      "created_date": "2026-12-18",
+      "last_updated_date": "2026-12-18",
+      "keywords": [
+        "sleep",
+        "recovery",
+        "regeneration",
+        "circadian rhythm"
+      ],
+      "tags": [
+        "supporting",
+        "knowledge node"
+      ],
+      "related_nodes": [
+        "KNOWLEDGE",
+        "M.01",
+        "M.02",
+        "M.03",
+        "M.04",
+        "M.05",
+        "M.06",
+        "M.08",
+        "P.07",
+        "P.08"
+      ],
+      "relationship_types": [
+        "is_component_of",
+        "is_associated_with"
+      ],
+      "research_references": [],
+      "evidence_assessments": [],
+      "associated_media_and_applications": [],
+      "sequence": 15
+    },
+    {
+      "id": "K.16",
+      "title": "Adaptogens and Traditional Health Practices",
+      "description": "Shared supporting knowledge node K.16: Adaptogens and Traditional Health Practices. Canonical location for this topic; content under development.",
+      "node_type": "supporting_knowledge",
+      "parent_node": "KNOWLEDGE",
+      "canonical_url": "https://jalam1001.github.io/human-vitality-healthspan/knowledge/k-16-adaptogens-and-traditional-health-practices/",
+      "publication_status": "under_development",
+      "indexable": false,
+      "created_date": "2026-12-18",
+      "last_updated_date": "2026-12-18",
+      "keywords": [
+        "adaptogens",
+        "traditional health practices",
+        "herbal medicine"
+      ],
+      "tags": [
+        "supporting",
+        "knowledge node"
+      ],
+      "related_nodes": [
+        "KNOWLEDGE",
+        "M.06"
+      ],
+      "relationship_types": [
+        "is_component_of",
+        "is_associated_with"
+      ],
+      "research_references": [],
+      "evidence_assessments": [],
+      "associated_media_and_applications": [],
+      "sequence": 16
+    },
+    {
+      "id": "RESEARCH",
+      "title": "Research Library",
+      "description": "Infrastructure for scientific papers, abstracts, summaries and evidence assessments.",
+      "node_type": "research_collection",
+      "parent_node": "HV.00",
+      "canonical_url": "https://jalam1001.github.io/human-vitality-healthspan/research/",
+      "publication_status": "under_development",
+      "indexable": false,
+      "created_date": "2026-12-18",
+      "last_updated_date": "2026-12-18",
+      "keywords": [
+        "research evidence",
+        "scientific papers"
+      ],
+      "tags": [
+        "research"
+      ],
+      "related_nodes": [
+        "HV.00"
+      ],
+      "relationship_types": [
+        "is_component_of"
+      ],
+      "research_references": [],
+      "evidence_assessments": [],
+      "associated_media_and_applications": []
+    },
+    {
+      "id": "APPLICATIONS",
+      "title": "Applications and Resources",
+      "description": "Infrastructure for existing and future interactive applications, calculators, media and external resources.",
+      "node_type": "application_collection",
+      "parent_node": "HV.00",
+      "canonical_url": "https://jalam1001.github.io/human-vitality-healthspan/applications/",
+      "publication_status": "under_development",
+      "indexable": false,
+      "created_date": "2026-12-18",
+      "last_updated_date": "2026-12-18",
+      "keywords": [
+        "health calculators",
+        "memory games",
+        "interactive applications"
+      ],
+      "tags": [
+        "applications"
+      ],
+      "related_nodes": [
+        "HV.00"
+      ],
+      "relationship_types": [
+        "is_component_of"
+      ],
+      "research_references": [],
+      "evidence_assessments": [],
+      "associated_media_and_applications": []
+    },
+    {
+      "id": "A.01",
+      "title": "Memory in Old Age",
+      "description": "Existing interactive site on memory in old age: causes of decline, testing methods, ways to improve, interactive self-tests and memory games with sound.",
+      "node_type": "application",
+      "parent_node": "APPLICATIONS",
+      "canonical_url": "https://jalam1001.github.io/memory-in-old-age/",
+      "publication_status": "published_external",
+      "indexable": false,
+      "created_date": "2026-12-18",
+      "last_updated_date": "2026-12-18",
+      "keywords": [],
+      "tags": [
+        "applications",
+        "existing application"
+      ],
+      "related_nodes": [
+        "M.01",
+        "M.08"
+      ],
+      "relationship_types": [
+        "has_practical_resource"
+      ],
+      "research_references": [],
+      "evidence_assessments": [],
+      "associated_media_and_applications": [],
+      "external": true,
+      "repository_url": "https://github.com/Jalam1001/memory-in-old-age",
+      "resource_kind": "interactive application"
+    },
+    {
+      "id": "A.02",
+      "title": "Visual Perception Lab",
+      "description": "Existing interactive website, PWA and Android app about how humans see: illusions, attention, colour and light, and the visual brain.",
+      "node_type": "application",
+      "parent_node": "APPLICATIONS",
+      "canonical_url": "https://jalam1001.github.io/visual-perception-lab/",
+      "publication_status": "published_external",
+      "indexable": false,
+      "created_date": "2026-12-18",
+      "last_updated_date": "2026-12-18",
+      "keywords": [],
+      "tags": [
+        "applications",
+        "existing application"
+      ],
+      "related_nodes": [
+        "M.07",
+        "M.02"
+      ],
+      "relationship_types": [
+        "has_practical_resource"
+      ],
+      "research_references": [],
+      "evidence_assessments": [],
+      "associated_media_and_applications": [],
+      "external": true,
+      "repository_url": "https://github.com/Jalam1001/visual-perception-lab",
+      "resource_kind": "interactive application"
+    },
+    {
+      "id": "A.03",
+      "title": "The Energy of Life: Bioenergetics, Health, and Healing",
+      "description": "Existing living monograph by Javed Alam on bioenergetics, health and healing.",
+      "node_type": "application",
+      "parent_node": "APPLICATIONS",
+      "canonical_url": "https://jalam1001.github.io/the-energy-of-life/",
+      "publication_status": "published_external",
+      "indexable": false,
+      "created_date": "2026-12-18",
+      "last_updated_date": "2026-12-18",
+      "keywords": [],
+      "tags": [
+        "applications",
+        "existing application"
+      ],
+      "related_nodes": [
+        "K.01"
+      ],
+      "relationship_types": [
+        "has_practical_resource"
+      ],
+      "research_references": [],
+      "evidence_assessments": [],
+      "associated_media_and_applications": [],
+      "external": true,
+      "repository_url": "https://github.com/Jalam1001/the-energy-of-life",
+      "resource_kind": "long-form article / monograph"
+    },
+    {
+      "id": "A.04",
+      "title": "BreathWork",
+      "description": "Existing guided breathing-meditation website (PWA) and Android app.",
+      "node_type": "application",
+      "parent_node": "APPLICATIONS",
+      "canonical_url": "https://jalam1001.github.io/breathwork/",
+      "publication_status": "published_external",
+      "indexable": false,
+      "created_date": "2026-12-18",
+      "last_updated_date": "2026-12-18",
+      "keywords": [],
+      "tags": [
+        "applications",
+        "existing application"
+      ],
+      "related_nodes": [
+        "K.14",
+        "M.06"
+      ],
+      "relationship_types": [
+        "has_practical_resource"
+      ],
+      "research_references": [],
+      "evidence_assessments": [],
+      "associated_media_and_applications": [],
+      "external": true,
+      "repository_url": "https://github.com/Jalam1001/breathwork",
+      "resource_kind": "interactive application"
+    },
+    {
+      "id": "A.05",
+      "title": "BreathWork (Hindi)",
+      "description": "Existing Hindi-language edition of the BreathWork guided breathing-meditation web app.",
+      "node_type": "application",
+      "parent_node": "APPLICATIONS",
+      "canonical_url": "https://jalam1001.github.io/breathwork-hindi/",
+      "publication_status": "published_external",
+      "indexable": false,
+      "created_date": "2026-12-18",
+      "last_updated_date": "2026-12-18",
+      "keywords": [],
+      "tags": [
+        "applications",
+        "existing application"
+      ],
+      "related_nodes": [
+        "K.14"
+      ],
+      "relationship_types": [
+        "has_practical_resource"
+      ],
+      "research_references": [],
+      "evidence_assessments": [],
+      "associated_media_and_applications": [],
+      "external": true,
+      "repository_url": "https://github.com/Jalam1001/breathwork-hindi",
+      "resource_kind": "interactive application"
+    },
+    {
+      "id": "NAV.INDEX",
+      "title": "Master Index",
+      "description": "Complete index of every knowledge node in the system.",
+      "node_type": "navigation",
+      "parent_node": "HV.00",
+      "canonical_url": "https://jalam1001.github.io/human-vitality-healthspan/navigation/",
+      "publication_status": "published",
+      "indexable": true,
+      "created_date": "2026-12-18",
+      "last_updated_date": "2026-12-18",
+      "keywords": [],
+      "tags": [
+        "navigation"
+      ],
+      "related_nodes": [],
+      "relationship_types": [],
+      "research_references": [],
+      "evidence_assessments": [],
+      "associated_media_and_applications": []
+    },
+    {
+      "id": "NAV.MAP",
+      "title": "Interactive Knowledge Map",
+      "description": "Interactive visualization of the knowledge network generated from metadata.",
+      "node_type": "navigation",
+      "parent_node": "HV.00",
+      "canonical_url": "https://jalam1001.github.io/human-vitality-healthspan/navigation/knowledge-map.html",
+      "publication_status": "published",
+      "indexable": true,
+      "created_date": "2026-12-18",
+      "last_updated_date": "2026-12-18",
+      "keywords": [],
+      "tags": [
+        "navigation"
+      ],
+      "related_nodes": [],
+      "relationship_types": [],
+      "research_references": [],
+      "evidence_assessments": [],
+      "associated_media_and_applications": []
+    },
+    {
+      "id": "NAV.SEARCH",
+      "title": "Search",
+      "description": "Client-side search across all knowledge nodes.",
+      "node_type": "navigation",
+      "parent_node": "HV.00",
+      "canonical_url": "https://jalam1001.github.io/human-vitality-healthspan/navigation/search.html",
+      "publication_status": "published",
+      "indexable": true,
+      "created_date": "2026-12-18",
+      "last_updated_date": "2026-12-18",
+      "keywords": [],
+      "tags": [
+        "navigation"
+      ],
+      "related_nodes": [],
+      "relationship_types": [],
+      "research_references": [],
+      "evidence_assessments": [],
+      "associated_media_and_applications": []
+    },
+    {
+      "id": "NAV.EVIDENCE",
+      "title": "Evidence Framework",
+      "description": "Evidence tiers, outcome-specific assessment and safety principles.",
+      "node_type": "navigation",
+      "parent_node": "HV.00",
+      "canonical_url": "https://jalam1001.github.io/human-vitality-healthspan/navigation/evidence-framework.html",
+      "publication_status": "published",
+      "indexable": true,
+      "created_date": "2026-12-18",
+      "last_updated_date": "2026-12-18",
+      "keywords": [],
+      "tags": [
+        "navigation"
+      ],
+      "related_nodes": [],
+      "relationship_types": [],
+      "research_references": [],
+      "evidence_assessments": [],
+      "associated_media_and_applications": []
+    }
+  ]
+}

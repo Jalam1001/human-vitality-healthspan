@@ -1,0 +1,1098 @@
+{
+  "schema_version": "1.0",
+  "relationship_types": {
+    "is_component_of": "Structural membership in a branch, collection or grouping.",
+    "supports": "The source contributes to maintaining or improving the target (requires evidence).",
+    "influences": "The source affects the target (direction and strength require evidence).",
+    "is_measured_by": "The target is an assessment or measurement of the source.",
+    "is_associated_with": "A link or observed association; does not imply causation.",
+    "is_addressed_by": "The target is an intervention or strategy that addresses the source.",
+    "is_supported_by_research": "The target is a research reference supporting a specific claim.",
+    "has_practical_resource": "The target/source is a practical resource, tool or application."
+  },
+  "evidence_qualifiers": {
+    "structural": "Architectural relationship only; not a scientific claim.",
+    "contextual_topic_link": "Editorial navigation link between related topics; no scientific claim asserted.",
+    "existing_resource_link": "Link to an existing resource; not an evidence assessment.",
+    "established": "Supported by strong, consistent human evidence for the specified outcome.",
+    "moderate": "Supported by moderate human evidence for the specified outcome.",
+    "preliminary": "Preliminary or limited evidence; must not be presented as causal or established.",
+    "mechanistic_hypothesis": "Mechanistic or laboratory rationale without demonstrated human functional outcomes.",
+    "traditional_practice": "Traditional or historical practice without established scientific validation.",
+    "unsupported_or_contradicted": "Unsupported or contradicted by available evidence."
+  },
+  "direction_note": "source --type--> target, e.g. M.01 is_component_of MENTAL. has_practical_resource is stored as application --has_practical_resource--> node.",
+  "relationships": [
+    {
+      "id": "R.001",
+      "source": "MENTAL",
+      "target": "HV.00",
+      "type": "is_component_of",
+      "evidence_qualifier": "structural",
+      "note": "Primary subject branch of the knowledge system.",
+      "origin": "architecture"
+    },
+    {
+      "id": "R.002",
+      "source": "PHYSICAL",
+      "target": "HV.00",
+      "type": "is_component_of",
+      "evidence_qualifier": "structural",
+      "note": "Primary subject branch of the knowledge system.",
+      "origin": "architecture"
+    },
+    {
+      "id": "R.003",
+      "source": "KNOWLEDGE",
+      "target": "HV.00",
+      "type": "is_component_of",
+      "evidence_qualifier": "structural",
+      "note": "Supporting infrastructure (not a primary subject branch).",
+      "origin": "architecture"
+    },
+    {
+      "id": "R.004",
+      "source": "M.01",
+      "target": "MENTAL",
+      "type": "is_component_of",
+      "evidence_qualifier": "structural",
+      "note": "Capability module of its primary branch.",
+      "origin": "architecture"
+    },
+    {
+      "id": "R.005",
+      "source": "M.02",
+      "target": "MENTAL",
+      "type": "is_component_of",
+      "evidence_qualifier": "structural",
+      "note": "Capability module of its primary branch.",
+      "origin": "architecture"
+    },
+    {
+      "id": "R.006",
+      "source": "M.03",
+      "target": "MENTAL",
+      "type": "is_component_of",
+      "evidence_qualifier": "structural",
+      "note": "Capability module of its primary branch.",
+      "origin": "architecture"
+    },
+    {
+      "id": "R.007",
+      "source": "M.04",
+      "target": "MENTAL",
+      "type": "is_component_of",
+      "evidence_qualifier": "structural",
+      "note": "Capability module of its primary branch.",
+      "origin": "architecture"
+    },
+    {
+      "id": "R.008",
+      "source": "M.05",
+      "target": "MENTAL",
+      "type": "is_component_of",
+      "evidence_qualifier": "structural",
+      "note": "Capability module of its primary branch.",
+      "origin": "architecture"
+    },
+    {
+      "id": "R.009",
+      "source": "M.06",
+      "target": "MENTAL",
+      "type": "is_component_of",
+      "evidence_qualifier": "structural",
+      "note": "Capability module of its primary branch.",
+      "origin": "architecture"
+    },
+    {
+      "id": "R.010",
+      "source": "M.07",
+      "target": "MENTAL",
+      "type": "is_component_of",
+      "evidence_qualifier": "structural",
+      "note": "Capability module of its primary branch.",
+      "origin": "architecture"
+    },
+    {
+      "id": "R.011",
+      "source": "M.08",
+      "target": "MENTAL",
+      "type": "is_component_of",
+      "evidence_qualifier": "structural",
+      "note": "Capability module of its primary branch.",
+      "origin": "architecture"
+    },
+    {
+      "id": "R.012",
+      "source": "P.01",
+      "target": "PHYSICAL",
+      "type": "is_component_of",
+      "evidence_qualifier": "structural",
+      "note": "Capability module of its primary branch.",
+      "origin": "architecture"
+    },
+    {
+      "id": "R.013",
+      "source": "P.02",
+      "target": "PHYSICAL",
+      "type": "is_component_of",
+      "evidence_qualifier": "structural",
+      "note": "Capability module of its primary branch.",
+      "origin": "architecture"
+    },
+    {
+      "id": "R.014",
+      "source": "P.03",
+      "target": "PHYSICAL",
+      "type": "is_component_of",
+      "evidence_qualifier": "structural",
+      "note": "Capability module of its primary branch.",
+      "origin": "architecture"
+    },
+    {
+      "id": "R.015",
+      "source": "P.04",
+      "target": "PHYSICAL",
+      "type": "is_component_of",
+      "evidence_qualifier": "structural",
+      "note": "Capability module of its primary branch.",
+      "origin": "architecture"
+    },
+    {
+      "id": "R.016",
+      "source": "P.05",
+      "target": "PHYSICAL",
+      "type": "is_component_of",
+      "evidence_qualifier": "structural",
+      "note": "Capability module of its primary branch.",
+      "origin": "architecture"
+    },
+    {
+      "id": "R.017",
+      "source": "P.06",
+      "target": "PHYSICAL",
+      "type": "is_component_of",
+      "evidence_qualifier": "structural",
+      "note": "Capability module of its primary branch.",
+      "origin": "architecture"
+    },
+    {
+      "id": "R.018",
+      "source": "P.07",
+      "target": "PHYSICAL",
+      "type": "is_component_of",
+      "evidence_qualifier": "structural",
+      "note": "Capability module of its primary branch.",
+      "origin": "architecture"
+    },
+    {
+      "id": "R.019",
+      "source": "P.08",
+      "target": "PHYSICAL",
+      "type": "is_component_of",
+      "evidence_qualifier": "structural",
+      "note": "Capability module of its primary branch.",
+      "origin": "architecture"
+    },
+    {
+      "id": "R.020",
+      "source": "P.09",
+      "target": "PHYSICAL",
+      "type": "is_component_of",
+      "evidence_qualifier": "structural",
+      "note": "Capability module of its primary branch.",
+      "origin": "architecture"
+    },
+    {
+      "id": "R.021",
+      "source": "K.01",
+      "target": "KNOWLEDGE",
+      "type": "is_component_of",
+      "evidence_qualifier": "structural",
+      "note": "Member of the shared supporting knowledge collection.",
+      "origin": "architecture"
+    },
+    {
+      "id": "R.022",
+      "source": "K.02",
+      "target": "KNOWLEDGE",
+      "type": "is_component_of",
+      "evidence_qualifier": "structural",
+      "note": "Member of the shared supporting knowledge collection.",
+      "origin": "architecture"
+    },
+    {
+      "id": "R.023",
+      "source": "K.03",
+      "target": "K.02",
+      "type": "is_component_of",
+      "evidence_qualifier": "structural",
+      "note": "Structural taxonomy grouping within supporting knowledge; not a scientific claim.",
+      "origin": "architecture"
+    },
+    {
+      "id": "R.024",
+      "source": "K.04",
+      "target": "K.03",
+      "type": "is_component_of",
+      "evidence_qualifier": "structural",
+      "note": "Structural taxonomy grouping within supporting knowledge; not a scientific claim.",
+      "origin": "architecture"
+    },
+    {
+      "id": "R.025",
+      "source": "K.05",
+      "target": "KNOWLEDGE",
+      "type": "is_component_of",
+      "evidence_qualifier": "structural",
+      "note": "Member of the shared supporting knowledge collection.",
+      "origin": "architecture"
+    },
+    {
+      "id": "R.026",
+      "source": "K.06",
+      "target": "K.02",
+      "type": "is_component_of",
+      "evidence_qualifier": "structural",
+      "note": "Structural taxonomy grouping within supporting knowledge; not a scientific claim.",
+      "origin": "architecture"
+    },
+    {
+      "id": "R.027",
+      "source": "K.07",
+      "target": "K.06",
+      "type": "is_component_of",
+      "evidence_qualifier": "structural",
+      "note": "Structural taxonomy grouping within supporting knowledge; not a scientific claim.",
+      "origin": "architecture"
+    },
+    {
+      "id": "R.028",
+      "source": "K.08",
+      "target": "KNOWLEDGE",
+      "type": "is_component_of",
+      "evidence_qualifier": "structural",
+      "note": "Member of the shared supporting knowledge collection.",
+      "origin": "architecture"
+    },
+    {
+      "id": "R.029",
+      "source": "K.09",
+      "target": "KNOWLEDGE",
+      "type": "is_component_of",
+      "evidence_qualifier": "structural",
+      "note": "Member of the shared supporting knowledge collection.",
+      "origin": "architecture"
+    },
+    {
+      "id": "R.030",
+      "source": "K.10",
+      "target": "KNOWLEDGE",
+      "type": "is_component_of",
+      "evidence_qualifier": "structural",
+      "note": "Member of the shared supporting knowledge collection.",
+      "origin": "architecture"
+    },
+    {
+      "id": "R.031",
+      "source": "K.11",
+      "target": "KNOWLEDGE",
+      "type": "is_component_of",
+      "evidence_qualifier": "structural",
+      "note": "Member of the shared supporting knowledge collection.",
+      "origin": "architecture"
+    },
+    {
+      "id": "R.032",
+      "source": "K.12",
+      "target": "KNOWLEDGE",
+      "type": "is_component_of",
+      "evidence_qualifier": "structural",
+      "note": "Member of the shared supporting knowledge collection.",
+      "origin": "architecture"
+    },
+    {
+      "id": "R.033",
+      "source": "K.13",
+      "target": "KNOWLEDGE",
+      "type": "is_component_of",
+      "evidence_qualifier": "structural",
+      "note": "Member of the shared supporting knowledge collection.",
+      "origin": "architecture"
+    },
+    {
+      "id": "R.034",
+      "source": "K.14",
+      "target": "KNOWLEDGE",
+      "type": "is_component_of",
+      "evidence_qualifier": "structural",
+      "note": "Member of the shared supporting knowledge collection.",
+      "origin": "architecture"
+    },
+    {
+      "id": "R.035",
+      "source": "K.15",
+      "target": "KNOWLEDGE",
+      "type": "is_component_of",
+      "evidence_qualifier": "structural",
+      "note": "Member of the shared supporting knowledge collection.",
+      "origin": "architecture"
+    },
+    {
+      "id": "R.036",
+      "source": "K.16",
+      "target": "KNOWLEDGE",
+      "type": "is_component_of",
+      "evidence_qualifier": "structural",
+      "note": "Member of the shared supporting knowledge collection.",
+      "origin": "architecture"
+    },
+    {
+      "id": "R.037",
+      "source": "K.15",
+      "target": "M.01",
+      "type": "is_associated_with",
+      "evidence_qualifier": "contextual_topic_link",
+      "note": "Contextual navigation link between a supporting topic and a capability module. No scientific relationship or causal claim is asserted in v0.1.0; evidence must be assessed when content is written.",
+      "origin": "editorial_context"
+    },
+    {
+      "id": "R.038",
+      "source": "K.05",
+      "target": "M.01",
+      "type": "is_associated_with",
+      "evidence_qualifier": "contextual_topic_link",
+      "note": "Contextual navigation link between a supporting topic and a capability module. No scientific relationship or causal claim is asserted in v0.1.0; evidence must be assessed when content is written.",
+      "origin": "editorial_context"
+    },
+    {
+      "id": "R.039",
+      "source": "K.01",
+      "target": "M.01",
+      "type": "is_associated_with",
+      "evidence_qualifier": "contextual_topic_link",
+      "note": "Contextual navigation link between a supporting topic and a capability module. No scientific relationship or causal claim is asserted in v0.1.0; evidence must be assessed when content is written.",
+      "origin": "editorial_context"
+    },
+    {
+      "id": "R.040",
+      "source": "K.09",
+      "target": "M.01",
+      "type": "is_associated_with",
+      "evidence_qualifier": "contextual_topic_link",
+      "note": "Contextual navigation link between a supporting topic and a capability module. No scientific relationship or causal claim is asserted in v0.1.0; evidence must be assessed when content is written.",
+      "origin": "editorial_context"
+    },
+    {
+      "id": "R.041",
+      "source": "K.15",
+      "target": "M.02",
+      "type": "is_associated_with",
+      "evidence_qualifier": "contextual_topic_link",
+      "note": "Contextual navigation link between a supporting topic and a capability module. No scientific relationship or causal claim is asserted in v0.1.0; evidence must be assessed when content is written.",
+      "origin": "editorial_context"
+    },
+    {
+      "id": "R.042",
+      "source": "K.14",
+      "target": "M.02",
+      "type": "is_associated_with",
+      "evidence_qualifier": "contextual_topic_link",
+      "note": "Contextual navigation link between a supporting topic and a capability module. No scientific relationship or causal claim is asserted in v0.1.0; evidence must be assessed when content is written.",
+      "origin": "editorial_context"
+    },
+    {
+      "id": "R.043",
+      "source": "K.10",
+      "target": "M.02",
+      "type": "is_associated_with",
+      "evidence_qualifier": "contextual_topic_link",
+      "note": "Contextual navigation link between a supporting topic and a capability module. No scientific relationship or causal claim is asserted in v0.1.0; evidence must be assessed when content is written.",
+      "origin": "editorial_context"
+    },
+    {
+      "id": "R.044",
+      "source": "K.15",
+      "target": "M.03",
+      "type": "is_associated_with",
+      "evidence_qualifier": "contextual_topic_link",
+      "note": "Contextual navigation link between a supporting topic and a capability module. No scientific relationship or causal claim is asserted in v0.1.0; evidence must be assessed when content is written.",
+      "origin": "editorial_context"
+    },
+    {
+      "id": "R.045",
+      "source": "K.09",
+      "target": "M.03",
+      "type": "is_associated_with",
+      "evidence_qualifier": "contextual_topic_link",
+      "note": "Contextual navigation link between a supporting topic and a capability module. No scientific relationship or causal claim is asserted in v0.1.0; evidence must be assessed when content is written.",
+      "origin": "editorial_context"
+    },
+    {
+      "id": "R.046",
+      "source": "K.01",
+      "target": "M.03",
+      "type": "is_associated_with",
+      "evidence_qualifier": "contextual_topic_link",
+      "note": "Contextual navigation link between a supporting topic and a capability module. No scientific relationship or causal claim is asserted in v0.1.0; evidence must be assessed when content is written.",
+      "origin": "editorial_context"
+    },
+    {
+      "id": "R.047",
+      "source": "K.15",
+      "target": "M.04",
+      "type": "is_associated_with",
+      "evidence_qualifier": "contextual_topic_link",
+      "note": "Contextual navigation link between a supporting topic and a capability module. No scientific relationship or causal claim is asserted in v0.1.0; evidence must be assessed when content is written.",
+      "origin": "editorial_context"
+    },
+    {
+      "id": "R.048",
+      "source": "K.06",
+      "target": "M.04",
+      "type": "is_associated_with",
+      "evidence_qualifier": "contextual_topic_link",
+      "note": "Contextual navigation link between a supporting topic and a capability module. No scientific relationship or causal claim is asserted in v0.1.0; evidence must be assessed when content is written.",
+      "origin": "editorial_context"
+    },
+    {
+      "id": "R.049",
+      "source": "K.09",
+      "target": "M.04",
+      "type": "is_associated_with",
+      "evidence_qualifier": "contextual_topic_link",
+      "note": "Contextual navigation link between a supporting topic and a capability module. No scientific relationship or causal claim is asserted in v0.1.0; evidence must be assessed when content is written.",
+      "origin": "editorial_context"
+    },
+    {
+      "id": "R.050",
+      "source": "K.09",
+      "target": "M.05",
+      "type": "is_associated_with",
+      "evidence_qualifier": "contextual_topic_link",
+      "note": "Contextual navigation link between a supporting topic and a capability module. No scientific relationship or causal claim is asserted in v0.1.0; evidence must be assessed when content is written.",
+      "origin": "editorial_context"
+    },
+    {
+      "id": "R.051",
+      "source": "K.15",
+      "target": "M.05",
+      "type": "is_associated_with",
+      "evidence_qualifier": "contextual_topic_link",
+      "note": "Contextual navigation link between a supporting topic and a capability module. No scientific relationship or causal claim is asserted in v0.1.0; evidence must be assessed when content is written.",
+      "origin": "editorial_context"
+    },
+    {
+      "id": "R.052",
+      "source": "K.07",
+      "target": "M.05",
+      "type": "is_associated_with",
+      "evidence_qualifier": "contextual_topic_link",
+      "note": "Contextual navigation link between a supporting topic and a capability module. No scientific relationship or causal claim is asserted in v0.1.0; evidence must be assessed when content is written.",
+      "origin": "editorial_context"
+    },
+    {
+      "id": "R.053",
+      "source": "K.15",
+      "target": "M.06",
+      "type": "is_associated_with",
+      "evidence_qualifier": "contextual_topic_link",
+      "note": "Contextual navigation link between a supporting topic and a capability module. No scientific relationship or causal claim is asserted in v0.1.0; evidence must be assessed when content is written.",
+      "origin": "editorial_context"
+    },
+    {
+      "id": "R.054",
+      "source": "K.14",
+      "target": "M.06",
+      "type": "is_associated_with",
+      "evidence_qualifier": "contextual_topic_link",
+      "note": "Contextual navigation link between a supporting topic and a capability module. No scientific relationship or causal claim is asserted in v0.1.0; evidence must be assessed when content is written.",
+      "origin": "editorial_context"
+    },
+    {
+      "id": "R.055",
+      "source": "K.09",
+      "target": "M.06",
+      "type": "is_associated_with",
+      "evidence_qualifier": "contextual_topic_link",
+      "note": "Contextual navigation link between a supporting topic and a capability module. No scientific relationship or causal claim is asserted in v0.1.0; evidence must be assessed when content is written.",
+      "origin": "editorial_context"
+    },
+    {
+      "id": "R.056",
+      "source": "K.10",
+      "target": "M.06",
+      "type": "is_associated_with",
+      "evidence_qualifier": "contextual_topic_link",
+      "note": "Contextual navigation link between a supporting topic and a capability module. No scientific relationship or causal claim is asserted in v0.1.0; evidence must be assessed when content is written.",
+      "origin": "editorial_context"
+    },
+    {
+      "id": "R.057",
+      "source": "K.12",
+      "target": "M.06",
+      "type": "is_associated_with",
+      "evidence_qualifier": "contextual_topic_link",
+      "note": "Contextual navigation link between a supporting topic and a capability module. No scientific relationship or causal claim is asserted in v0.1.0; evidence must be assessed when content is written.",
+      "origin": "editorial_context"
+    },
+    {
+      "id": "R.058",
+      "source": "K.16",
+      "target": "M.06",
+      "type": "is_associated_with",
+      "evidence_qualifier": "contextual_topic_link",
+      "note": "Contextual navigation link between a supporting topic and a capability module. No scientific relationship or causal claim is asserted in v0.1.0; evidence must be assessed when content is written.",
+      "origin": "editorial_context"
+    },
+    {
+      "id": "R.059",
+      "source": "K.10",
+      "target": "M.07",
+      "type": "is_associated_with",
+      "evidence_qualifier": "contextual_topic_link",
+      "note": "Contextual navigation link between a supporting topic and a capability module. No scientific relationship or causal claim is asserted in v0.1.0; evidence must be assessed when content is written.",
+      "origin": "editorial_context"
+    },
+    {
+      "id": "R.060",
+      "source": "K.12",
+      "target": "M.07",
+      "type": "is_associated_with",
+      "evidence_qualifier": "contextual_topic_link",
+      "note": "Contextual navigation link between a supporting topic and a capability module. No scientific relationship or causal claim is asserted in v0.1.0; evidence must be assessed when content is written.",
+      "origin": "editorial_context"
+    },
+    {
+      "id": "R.061",
+      "source": "K.01",
+      "target": "M.07",
+      "type": "is_associated_with",
+      "evidence_qualifier": "contextual_topic_link",
+      "note": "Contextual navigation link between a supporting topic and a capability module. No scientific relationship or causal claim is asserted in v0.1.0; evidence must be assessed when content is written.",
+      "origin": "editorial_context"
+    },
+    {
+      "id": "R.062",
+      "source": "K.01",
+      "target": "M.08",
+      "type": "is_associated_with",
+      "evidence_qualifier": "contextual_topic_link",
+      "note": "Contextual navigation link between a supporting topic and a capability module. No scientific relationship or causal claim is asserted in v0.1.0; evidence must be assessed when content is written.",
+      "origin": "editorial_context"
+    },
+    {
+      "id": "R.063",
+      "source": "K.05",
+      "target": "M.08",
+      "type": "is_associated_with",
+      "evidence_qualifier": "contextual_topic_link",
+      "note": "Contextual navigation link between a supporting topic and a capability module. No scientific relationship or causal claim is asserted in v0.1.0; evidence must be assessed when content is written.",
+      "origin": "editorial_context"
+    },
+    {
+      "id": "R.064",
+      "source": "K.09",
+      "target": "M.08",
+      "type": "is_associated_with",
+      "evidence_qualifier": "contextual_topic_link",
+      "note": "Contextual navigation link between a supporting topic and a capability module. No scientific relationship or causal claim is asserted in v0.1.0; evidence must be assessed when content is written.",
+      "origin": "editorial_context"
+    },
+    {
+      "id": "R.065",
+      "source": "K.15",
+      "target": "M.08",
+      "type": "is_associated_with",
+      "evidence_qualifier": "contextual_topic_link",
+      "note": "Contextual navigation link between a supporting topic and a capability module. No scientific relationship or causal claim is asserted in v0.1.0; evidence must be assessed when content is written.",
+      "origin": "editorial_context"
+    },
+    {
+      "id": "R.066",
+      "source": "K.02",
+      "target": "M.08",
+      "type": "is_associated_with",
+      "evidence_qualifier": "contextual_topic_link",
+      "note": "Contextual navigation link between a supporting topic and a capability module. No scientific relationship or causal claim is asserted in v0.1.0; evidence must be assessed when content is written.",
+      "origin": "editorial_context"
+    },
+    {
+      "id": "R.067",
+      "source": "K.09",
+      "target": "P.01",
+      "type": "is_associated_with",
+      "evidence_qualifier": "contextual_topic_link",
+      "note": "Contextual navigation link between a supporting topic and a capability module. No scientific relationship or causal claim is asserted in v0.1.0; evidence must be assessed when content is written.",
+      "origin": "editorial_context"
+    },
+    {
+      "id": "R.068",
+      "source": "K.04",
+      "target": "P.01",
+      "type": "is_associated_with",
+      "evidence_qualifier": "contextual_topic_link",
+      "note": "Contextual navigation link between a supporting topic and a capability module. No scientific relationship or causal claim is asserted in v0.1.0; evidence must be assessed when content is written.",
+      "origin": "editorial_context"
+    },
+    {
+      "id": "R.069",
+      "source": "K.08",
+      "target": "P.01",
+      "type": "is_associated_with",
+      "evidence_qualifier": "contextual_topic_link",
+      "note": "Contextual navigation link between a supporting topic and a capability module. No scientific relationship or causal claim is asserted in v0.1.0; evidence must be assessed when content is written.",
+      "origin": "editorial_context"
+    },
+    {
+      "id": "R.070",
+      "source": "K.09",
+      "target": "P.02",
+      "type": "is_associated_with",
+      "evidence_qualifier": "contextual_topic_link",
+      "note": "Contextual navigation link between a supporting topic and a capability module. No scientific relationship or causal claim is asserted in v0.1.0; evidence must be assessed when content is written.",
+      "origin": "editorial_context"
+    },
+    {
+      "id": "R.071",
+      "source": "K.04",
+      "target": "P.02",
+      "type": "is_associated_with",
+      "evidence_qualifier": "contextual_topic_link",
+      "note": "Contextual navigation link between a supporting topic and a capability module. No scientific relationship or causal claim is asserted in v0.1.0; evidence must be assessed when content is written.",
+      "origin": "editorial_context"
+    },
+    {
+      "id": "R.072",
+      "source": "K.01",
+      "target": "P.02",
+      "type": "is_associated_with",
+      "evidence_qualifier": "contextual_topic_link",
+      "note": "Contextual navigation link between a supporting topic and a capability module. No scientific relationship or causal claim is asserted in v0.1.0; evidence must be assessed when content is written.",
+      "origin": "editorial_context"
+    },
+    {
+      "id": "R.073",
+      "source": "K.04",
+      "target": "P.03",
+      "type": "is_associated_with",
+      "evidence_qualifier": "contextual_topic_link",
+      "note": "Contextual navigation link between a supporting topic and a capability module. No scientific relationship or causal claim is asserted in v0.1.0; evidence must be assessed when content is written.",
+      "origin": "editorial_context"
+    },
+    {
+      "id": "R.074",
+      "source": "K.08",
+      "target": "P.03",
+      "type": "is_associated_with",
+      "evidence_qualifier": "contextual_topic_link",
+      "note": "Contextual navigation link between a supporting topic and a capability module. No scientific relationship or causal claim is asserted in v0.1.0; evidence must be assessed when content is written.",
+      "origin": "editorial_context"
+    },
+    {
+      "id": "R.075",
+      "source": "K.09",
+      "target": "P.03",
+      "type": "is_associated_with",
+      "evidence_qualifier": "contextual_topic_link",
+      "note": "Contextual navigation link between a supporting topic and a capability module. No scientific relationship or causal claim is asserted in v0.1.0; evidence must be assessed when content is written.",
+      "origin": "editorial_context"
+    },
+    {
+      "id": "R.076",
+      "source": "K.03",
+      "target": "P.03",
+      "type": "is_associated_with",
+      "evidence_qualifier": "contextual_topic_link",
+      "note": "Contextual navigation link between a supporting topic and a capability module. No scientific relationship or causal claim is asserted in v0.1.0; evidence must be assessed when content is written.",
+      "origin": "editorial_context"
+    },
+    {
+      "id": "R.077",
+      "source": "K.01",
+      "target": "P.04",
+      "type": "is_associated_with",
+      "evidence_qualifier": "contextual_topic_link",
+      "note": "Contextual navigation link between a supporting topic and a capability module. No scientific relationship or causal claim is asserted in v0.1.0; evidence must be assessed when content is written.",
+      "origin": "editorial_context"
+    },
+    {
+      "id": "R.078",
+      "source": "K.09",
+      "target": "P.04",
+      "type": "is_associated_with",
+      "evidence_qualifier": "contextual_topic_link",
+      "note": "Contextual navigation link between a supporting topic and a capability module. No scientific relationship or causal claim is asserted in v0.1.0; evidence must be assessed when content is written.",
+      "origin": "editorial_context"
+    },
+    {
+      "id": "R.079",
+      "source": "K.05",
+      "target": "P.04",
+      "type": "is_associated_with",
+      "evidence_qualifier": "contextual_topic_link",
+      "note": "Contextual navigation link between a supporting topic and a capability module. No scientific relationship or causal claim is asserted in v0.1.0; evidence must be assessed when content is written.",
+      "origin": "editorial_context"
+    },
+    {
+      "id": "R.080",
+      "source": "K.14",
+      "target": "P.04",
+      "type": "is_associated_with",
+      "evidence_qualifier": "contextual_topic_link",
+      "note": "Contextual navigation link between a supporting topic and a capability module. No scientific relationship or causal claim is asserted in v0.1.0; evidence must be assessed when content is written.",
+      "origin": "editorial_context"
+    },
+    {
+      "id": "R.081",
+      "source": "K.09",
+      "target": "P.05",
+      "type": "is_associated_with",
+      "evidence_qualifier": "contextual_topic_link",
+      "note": "Contextual navigation link between a supporting topic and a capability module. No scientific relationship or causal claim is asserted in v0.1.0; evidence must be assessed when content is written.",
+      "origin": "editorial_context"
+    },
+    {
+      "id": "R.082",
+      "source": "K.04",
+      "target": "P.05",
+      "type": "is_associated_with",
+      "evidence_qualifier": "contextual_topic_link",
+      "note": "Contextual navigation link between a supporting topic and a capability module. No scientific relationship or causal claim is asserted in v0.1.0; evidence must be assessed when content is written.",
+      "origin": "editorial_context"
+    },
+    {
+      "id": "R.083",
+      "source": "K.12",
+      "target": "P.05",
+      "type": "is_associated_with",
+      "evidence_qualifier": "contextual_topic_link",
+      "note": "Contextual navigation link between a supporting topic and a capability module. No scientific relationship or causal claim is asserted in v0.1.0; evidence must be assessed when content is written.",
+      "origin": "editorial_context"
+    },
+    {
+      "id": "R.084",
+      "source": "K.09",
+      "target": "P.06",
+      "type": "is_associated_with",
+      "evidence_qualifier": "contextual_topic_link",
+      "note": "Contextual navigation link between a supporting topic and a capability module. No scientific relationship or causal claim is asserted in v0.1.0; evidence must be assessed when content is written.",
+      "origin": "editorial_context"
+    },
+    {
+      "id": "R.085",
+      "source": "K.14",
+      "target": "P.06",
+      "type": "is_associated_with",
+      "evidence_qualifier": "contextual_topic_link",
+      "note": "Contextual navigation link between a supporting topic and a capability module. No scientific relationship or causal claim is asserted in v0.1.0; evidence must be assessed when content is written.",
+      "origin": "editorial_context"
+    },
+    {
+      "id": "R.086",
+      "source": "K.05",
+      "target": "P.07",
+      "type": "is_associated_with",
+      "evidence_qualifier": "contextual_topic_link",
+      "note": "Contextual navigation link between a supporting topic and a capability module. No scientific relationship or causal claim is asserted in v0.1.0; evidence must be assessed when content is written.",
+      "origin": "editorial_context"
+    },
+    {
+      "id": "R.087",
+      "source": "K.01",
+      "target": "P.07",
+      "type": "is_associated_with",
+      "evidence_qualifier": "contextual_topic_link",
+      "note": "Contextual navigation link between a supporting topic and a capability module. No scientific relationship or causal claim is asserted in v0.1.0; evidence must be assessed when content is written.",
+      "origin": "editorial_context"
+    },
+    {
+      "id": "R.088",
+      "source": "K.08",
+      "target": "P.07",
+      "type": "is_associated_with",
+      "evidence_qualifier": "contextual_topic_link",
+      "note": "Contextual navigation link between a supporting topic and a capability module. No scientific relationship or causal claim is asserted in v0.1.0; evidence must be assessed when content is written.",
+      "origin": "editorial_context"
+    },
+    {
+      "id": "R.089",
+      "source": "K.06",
+      "target": "P.07",
+      "type": "is_associated_with",
+      "evidence_qualifier": "contextual_topic_link",
+      "note": "Contextual navigation link between a supporting topic and a capability module. No scientific relationship or causal claim is asserted in v0.1.0; evidence must be assessed when content is written.",
+      "origin": "editorial_context"
+    },
+    {
+      "id": "R.090",
+      "source": "K.11",
+      "target": "P.07",
+      "type": "is_associated_with",
+      "evidence_qualifier": "contextual_topic_link",
+      "note": "Contextual navigation link between a supporting topic and a capability module. No scientific relationship or causal claim is asserted in v0.1.0; evidence must be assessed when content is written.",
+      "origin": "editorial_context"
+    },
+    {
+      "id": "R.091",
+      "source": "K.15",
+      "target": "P.07",
+      "type": "is_associated_with",
+      "evidence_qualifier": "contextual_topic_link",
+      "note": "Contextual navigation link between a supporting topic and a capability module. No scientific relationship or causal claim is asserted in v0.1.0; evidence must be assessed when content is written.",
+      "origin": "editorial_context"
+    },
+    {
+      "id": "R.092",
+      "source": "K.15",
+      "target": "P.08",
+      "type": "is_associated_with",
+      "evidence_qualifier": "contextual_topic_link",
+      "note": "Contextual navigation link between a supporting topic and a capability module. No scientific relationship or causal claim is asserted in v0.1.0; evidence must be assessed when content is written.",
+      "origin": "editorial_context"
+    },
+    {
+      "id": "R.093",
+      "source": "K.07",
+      "target": "P.08",
+      "type": "is_associated_with",
+      "evidence_qualifier": "contextual_topic_link",
+      "note": "Contextual navigation link between a supporting topic and a capability module. No scientific relationship or causal claim is asserted in v0.1.0; evidence must be assessed when content is written.",
+      "origin": "editorial_context"
+    },
+    {
+      "id": "R.094",
+      "source": "K.06",
+      "target": "P.08",
+      "type": "is_associated_with",
+      "evidence_qualifier": "contextual_topic_link",
+      "note": "Contextual navigation link between a supporting topic and a capability module. No scientific relationship or causal claim is asserted in v0.1.0; evidence must be assessed when content is written.",
+      "origin": "editorial_context"
+    },
+    {
+      "id": "R.095",
+      "source": "K.13",
+      "target": "P.08",
+      "type": "is_associated_with",
+      "evidence_qualifier": "contextual_topic_link",
+      "note": "Contextual navigation link between a supporting topic and a capability module. No scientific relationship or causal claim is asserted in v0.1.0; evidence must be assessed when content is written.",
+      "origin": "editorial_context"
+    },
+    {
+      "id": "R.096",
+      "source": "K.01",
+      "target": "P.08",
+      "type": "is_associated_with",
+      "evidence_qualifier": "contextual_topic_link",
+      "note": "Contextual navigation link between a supporting topic and a capability module. No scientific relationship or causal claim is asserted in v0.1.0; evidence must be assessed when content is written.",
+      "origin": "editorial_context"
+    },
+    {
+      "id": "R.097",
+      "source": "K.11",
+      "target": "P.08",
+      "type": "is_associated_with",
+      "evidence_qualifier": "contextual_topic_link",
+      "note": "Contextual navigation link between a supporting topic and a capability module. No scientific relationship or causal claim is asserted in v0.1.0; evidence must be assessed when content is written.",
+      "origin": "editorial_context"
+    },
+    {
+      "id": "R.098",
+      "source": "K.09",
+      "target": "P.09",
+      "type": "is_associated_with",
+      "evidence_qualifier": "contextual_topic_link",
+      "note": "Contextual navigation link between a supporting topic and a capability module. No scientific relationship or causal claim is asserted in v0.1.0; evidence must be assessed when content is written.",
+      "origin": "editorial_context"
+    },
+    {
+      "id": "R.099",
+      "source": "K.04",
+      "target": "P.09",
+      "type": "is_associated_with",
+      "evidence_qualifier": "contextual_topic_link",
+      "note": "Contextual navigation link between a supporting topic and a capability module. No scientific relationship or causal claim is asserted in v0.1.0; evidence must be assessed when content is written.",
+      "origin": "editorial_context"
+    },
+    {
+      "id": "R.100",
+      "source": "K.08",
+      "target": "P.09",
+      "type": "is_associated_with",
+      "evidence_qualifier": "contextual_topic_link",
+      "note": "Contextual navigation link between a supporting topic and a capability module. No scientific relationship or causal claim is asserted in v0.1.0; evidence must be assessed when content is written.",
+      "origin": "editorial_context"
+    },
+    {
+      "id": "R.101",
+      "source": "K.02",
+      "target": "P.09",
+      "type": "is_associated_with",
+      "evidence_qualifier": "contextual_topic_link",
+      "note": "Contextual navigation link between a supporting topic and a capability module. No scientific relationship or causal claim is asserted in v0.1.0; evidence must be assessed when content is written.",
+      "origin": "editorial_context"
+    },
+    {
+      "id": "R.102",
+      "source": "K.03",
+      "target": "P.09",
+      "type": "is_associated_with",
+      "evidence_qualifier": "contextual_topic_link",
+      "note": "Contextual navigation link between a supporting topic and a capability module. No scientific relationship or causal claim is asserted in v0.1.0; evidence must be assessed when content is written.",
+      "origin": "editorial_context"
+    },
+    {
+      "id": "R.103",
+      "source": "M.08",
+      "target": "P.09",
+      "type": "is_associated_with",
+      "evidence_qualifier": "contextual_topic_link",
+      "note": "Contextual navigation link between capability modules. No scientific relationship is asserted in v0.1.0.",
+      "origin": "editorial_context"
+    },
+    {
+      "id": "R.104",
+      "source": "P.03",
+      "target": "P.01",
+      "type": "is_associated_with",
+      "evidence_qualifier": "contextual_topic_link",
+      "note": "Contextual navigation link between capability modules. No scientific relationship is asserted in v0.1.0.",
+      "origin": "editorial_context"
+    },
+    {
+      "id": "R.105",
+      "source": "P.02",
+      "target": "P.01",
+      "type": "is_associated_with",
+      "evidence_qualifier": "contextual_topic_link",
+      "note": "Contextual navigation link between capability modules. No scientific relationship is asserted in v0.1.0.",
+      "origin": "editorial_context"
+    },
+    {
+      "id": "R.106",
+      "source": "P.08",
+      "target": "P.04",
+      "type": "is_associated_with",
+      "evidence_qualifier": "contextual_topic_link",
+      "note": "Contextual navigation link between capability modules. No scientific relationship is asserted in v0.1.0.",
+      "origin": "editorial_context"
+    },
+    {
+      "id": "R.107",
+      "source": "M.05",
+      "target": "M.01",
+      "type": "is_associated_with",
+      "evidence_qualifier": "contextual_topic_link",
+      "note": "Contextual navigation link between capability modules. No scientific relationship is asserted in v0.1.0.",
+      "origin": "editorial_context"
+    },
+    {
+      "id": "R.108",
+      "source": "M.03",
+      "target": "M.02",
+      "type": "is_associated_with",
+      "evidence_qualifier": "contextual_topic_link",
+      "note": "Contextual navigation link between capability modules. No scientific relationship is asserted in v0.1.0.",
+      "origin": "editorial_context"
+    },
+    {
+      "id": "R.109",
+      "source": "P.06",
+      "target": "P.05",
+      "type": "is_associated_with",
+      "evidence_qualifier": "contextual_topic_link",
+      "note": "Contextual navigation link between capability modules. No scientific relationship is asserted in v0.1.0.",
+      "origin": "editorial_context"
+    },
+    {
+      "id": "R.110",
+      "source": "A.01",
+      "target": "M.01",
+      "type": "has_practical_resource",
+      "evidence_qualifier": "existing_resource_link",
+      "note": "Existing application or resource by the project owner, linked for exploration.",
+      "origin": "existing_application"
+    },
+    {
+      "id": "R.111",
+      "source": "A.01",
+      "target": "M.08",
+      "type": "has_practical_resource",
+      "evidence_qualifier": "existing_resource_link",
+      "note": "Existing application or resource by the project owner, linked for exploration.",
+      "origin": "existing_application"
+    },
+    {
+      "id": "R.112",
+      "source": "A.02",
+      "target": "M.07",
+      "type": "has_practical_resource",
+      "evidence_qualifier": "existing_resource_link",
+      "note": "Existing application or resource by the project owner, linked for exploration.",
+      "origin": "existing_application"
+    },
+    {
+      "id": "R.113",
+      "source": "A.02",
+      "target": "M.02",
+      "type": "has_practical_resource",
+      "evidence_qualifier": "existing_resource_link",
+      "note": "Existing application or resource by the project owner, linked for exploration.",
+      "origin": "existing_application"
+    },
+    {
+      "id": "R.114",
+      "source": "A.03",
+      "target": "K.01",
+      "type": "has_practical_resource",
+      "evidence_qualifier": "existing_resource_link",
+      "note": "Existing application or resource by the project owner, linked for exploration.",
+      "origin": "existing_application"
+    },
+    {
+      "id": "R.115",
+      "source": "A.04",
+      "target": "K.14",
+      "type": "has_practical_resource",
+      "evidence_qualifier": "existing_resource_link",
+      "note": "Existing application or resource by the project owner, linked for exploration.",
+      "origin": "existing_application"
+    },
+    {
+      "id": "R.116",
+      "source": "A.04",
+      "target": "M.06",
+      "type": "has_practical_resource",
+      "evidence_qualifier": "existing_resource_link",
+      "note": "Existing application or resource by the project owner, linked for exploration.",
+      "origin": "existing_application"
+    },
+    {
+      "id": "R.117",
+      "source": "A.05",
+      "target": "K.14",
+      "type": "has_practical_resource",
+      "evidence_qualifier": "existing_resource_link",
+      "note": "Existing application or resource by the project owner, linked for exploration.",
+      "origin": "existing_application"
+    },
+    {
+      "id": "R.118",
+      "source": "RESEARCH",
+      "target": "HV.00",
+      "type": "is_component_of",
+      "evidence_qualifier": "structural",
+      "note": "Research infrastructure.",
+      "origin": "architecture"
+    },
+    {
+      "id": "R.119",
+      "source": "APPLICATIONS",
+      "target": "HV.00",
+      "type": "is_component_of",
+      "evidence_qualifier": "structural",
+      "note": "Applications infrastructure.",
+      "origin": "architecture"
+    }
+  ]
+}

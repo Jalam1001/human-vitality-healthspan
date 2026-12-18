@@ -1,0 +1,34 @@
+<!--
+Template: Shared supporting knowledge node (K.xx)
+Canonical location: knowledge/<id>-<slug>/index.html. Keep one canonical page per topic and link to it from modules.
+Add the node to data/nodes.json (node_type "supporting_knowledge", parent_node "KNOWLEDGE" or another K node)
+and contextual relationships (evidence_qualifier "contextual_topic_link" until evidence is assessed), then run scripts/build.py.
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ID}} {{TITLE}} — Supporting Knowledge | Human Vitality</title>
+<meta name="description" content="{{DESCRIPTION}}">
+<meta name="author" content="Javed Alam">
+<meta name="robots" content="noindex, follow">
+<link rel="canonical" href="https://jalam1001.github.io/human-vitality-healthspan/knowledge/{{ID_SLUG}}-{{SLUG}}/">
+</head>
+<body class="branch-supporting">
+<main id="main">
+<article class="content">
+  <p class="eyebrow">Shared Supporting Knowledge · Knowledge node</p>
+  <h1><span class="node-id">{{ID}}</span>{{TITLE}}</h1>
+  <section><h2 id="overview">1. Overview</h2><p>{{Definition and scope.}}</p></section>
+  <section><h2 id="biological-basis">2. Biological basis and systems context</h2><p>{{Mechanisms and systems context.}}</p></section>
+  <section><h2 id="relevance-to-performance">3. Relevance to mental and physical performance</h2><p>{{Outcome-specific, evidence-qualified relevance.}}</p></section>
+  <section><h2 id="practical-considerations">4. Practical considerations and safety</h2><p>{{Safety and contraindications.}}</p></section>
+  <section><h2 id="research-evidence">5. Research evidence</h2><p>{{Studies, tiers, limitations.}}</p></section>
+  <section><h2 id="resources-and-applications">6. Resources and applications</h2><ul><li>{{Resource}}</li></ul></section>
+  <h2 id="related-knowledge">Related modules and knowledge</h2>
+  <ul class="related-list"><li><a href="{{RELATIVE_URL}}"><span class="node-id">{{RELATED_ID}}</span>{{RELATED_TITLE}}</a></li></ul>
+</article>
+</main>
+</body>
+</html>

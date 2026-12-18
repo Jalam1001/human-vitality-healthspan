@@ -1,0 +1,166 @@
+#!/usr/bin/env python3
+"""Validate the Human Vitality site: internal links, fragments, metadata, SEO and sitemap consistency.
+Zero dependencies. Usage: python3 scripts/validate.py [--base-url URL]  (optionally also checks live URLs)"""
+import json, pathlib, sys, re, urllib.parse, urllib.request
+from html.parser import HTMLParser
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+BASE = "https://jalam1001.github.io/human-vitality-healthspan/"
+errors, warnings = [], []
+
+class P(HTMLParser):
+    def __init__(s):
+        super().__init__(); s.links=[]; s.ids=set(); s.meta={}; s.title=None; s._intitle=False
+        s.h1=0; s.canonical=None; s.lang=None; s.jsonld=[]; s._inld=False; s.imgs_noalt=[]; s.headings=[]
+    def handle_starttag(s, tag, attrs):
+        a=dict(attrs)
+        if 'id' in a: s.ids.add(a['id'])
+        if tag=='a' and 'name' in a: s.ids.add(a['name'])
+        if tag=='html': s.lang=a.get('lang')
+        if tag=='title': s._intitle=True; s.title=''
+        if tag=='meta':
+            k=a.get('name') or a.get('property')
+            if k: s.meta[k]=a.get('content','')
+        if tag=='link' and a.get('rel')=='canonical': s.canonical=a.get('href')
+        if tag in ('a','link'):
+            h=a.get('href')
+            if h is not None: s.links.append(h)
+        if tag in ('script','img','source','audio','iframe'):
+            h=a.get('src')
+            if h: s.links.append(h)
+        if tag=='img' and not a.get('alt'): s.imgs_noalt.append(a.get('src'))
+        if tag=='script' and a.get('type')=='application/ld+json': s._inld=True; s.jsonld.append('')
+        if tag in ('h1','h2','h3','h4'): s.headings.append(int(tag[1]))
+        if tag=='h1': s.h1+=1
+    def handle_endtag(s, tag):
+        if tag=='title': s._intitle=False
+        if tag=='script': s._inld=False
+    def handle_data(s, d):
+        if s._intitle: s.title+=d
+        if s._inld: s.jsonld[-1]+=d
+
+def rel_of(p):
+    r=p.relative_to(ROOT).as_posix()
+    return '' if r=='index.html' else (r[:-10] if r.endswith('index.html') else r)
+
+pages=sorted(ROOT.rglob('*.html'))
+pages=[p for p in pages if 'templates' not in p.relative_to(ROOT).parts]
+parsed={}
+for p in pages:
+    x=P(); x.feed(p.read_text()); parsed[p]=x
+
+titles={}
+internal_checked=0; broken=[]
+for p,x in parsed.items():
+    rel=rel_of(p); name=p.relative_to(ROOT).as_posix()
+    is_template=False
+    # links
+    for h in x.links:
+        if h.startswith(('http://','https://','mailto:','tel:','data:')): continue
+        internal_checked+=1
+        u=urllib.parse.urlsplit(h)
+        path=urllib.parse.unquote(u.path)
+        if path.startswith('/'):
+            target=ROOT/path.lstrip('/')
+            if path.startswith('/human-vitality-healthspan/'): target=ROOT/path[len('/human-vitality-healthspan/'):]
+        elif path=='' : target=p
+        else: target=(p.parent/path).resolve()
+        if target.is_dir(): target=target/'index.html'
+        if not target.exists():
+            broken.append(f'{name}: {h}'); continue
+        if u.fragment and target.suffix=='.html':
+            tp=parsed.get(target)
+            if tp and u.fragment not in tp.ids: broken.append(f'{name}: {h} (missing fragment)')
+    if name=='404.html': continue
+    # SEO
+    if not x.title: errors.append(f'{name}: missing title')
+    else: titles.setdefault(x.title.strip(),[]).append(name)
+    if not x.meta.get('description'): errors.append(f'{name}: missing meta description')
+    if not x.canonical: errors.append(f'{name}: missing canonical')
+    elif x.canonical != BASE+rel: errors.append(f'{name}: canonical {x.canonical} != {BASE+rel}')
+    for k in ('og:title','og:description','og:url','og:type','twitter:card','twitter:title','author','robots'):
+        if not x.meta.get(k): errors.append(f'{name}: missing {k}')
+    if x.meta.get('og:url') and x.canonical and x.meta['og:url']!=x.canonical: errors.append(f'{name}: og:url != canonical')
+    if x.h1!=1: errors.append(f'{name}: {x.h1} h1 elements')
+    if x.lang!='en': errors.append(f'{name}: html lang')
+    if not x.jsonld: errors.append(f'{name}: missing JSON-LD')
+    for j in x.jsonld:
+        try:
+            d=json.loads(j); types=[g.get('@type') for g in d.get('@graph',[])]
+            if 'BreadcrumbList' not in types and rel!='': errors.append(f'{name}: JSON-LD missing BreadcrumbList')
+        except Exception as e: errors.append(f'{name}: invalid JSON-LD {e}')
+    prev=0
+    for h in x.headings:
+        if prev and h>prev+1: warnings.append(f'{name}: heading level skip h{prev}->h{h}')
+        prev=h
+    for s in x.imgs_noalt: errors.append(f'{name}: img missing alt {s}')
+    # navigation requirements
+    html=p.read_text()
+    for needle,label in [('class="skip-link"','skip link'),('aria-label="Breadcrumb"','breadcrumbs'),('class="home-link"','Home control'),('navigation/knowledge-map.html','map link'),('navigation/search.html','search link')]:
+        if needle not in html and not (label=='breadcrumbs' and rel==''): errors.append(f'{name}: missing {label}')
+    if 'href="' in html:
+        home_ok = re.search(r'class="home-link" href="(\.\./)*(\./)?"', html)
+        if not home_ok: errors.append(f'{name}: Home control does not point to site root')
+for t,ns in titles.items():
+    if len(ns)>1: errors.append(f'duplicate title "{t}": {ns}')
+
+# capability template sections
+mods=[p for p in pages if re.search(r'(mental/m-|physical/p-)', p.relative_to(ROOT).as_posix())]
+for p in mods:
+    h=p.read_text()
+    for sid in ['understanding','aging-and-deterioration','assessment-and-measurement','practical-improvement','biological-mechanisms','research-evidence','resources-and-applications']:
+        if f'id="{sid}"' not in h: errors.append(f'{p.relative_to(ROOT)}: missing section {sid}')
+    if 'Under development' not in h: errors.append(f'{p.relative_to(ROOT)}: missing Under development marker')
+    if 'seq-nav' not in h: errors.append(f'{p.relative_to(ROOT)}: missing prev/next')
+if len(mods)!=17: errors.append(f'expected 17 capability modules, found {len(mods)}')
+kn=[p for p in pages if re.search(r'knowledge/k-', p.relative_to(ROOT).as_posix())]
+if len(kn)!=16: errors.append(f'expected 16 supporting nodes, found {len(kn)}')
+
+# metadata checks
+data=json.loads((ROOT/'data/nodes.json').read_text()); rels=json.loads((ROOT/'data/relationships.json').read_text())
+req=["id","title","description","node_type","parent_node","canonical_url","publication_status","created_date","last_updated_date","keywords","tags","related_nodes","relationship_types","research_references","evidence_assessments","associated_media_and_applications"]
+ids=set()
+for n in data['nodes']:
+    for k in req:
+        if k not in n: errors.append(f'node {n.get("id")}: missing metadata {k}')
+    if n['id'] in ids: errors.append(f'duplicate id {n["id"]}')
+    ids.add(n['id'])
+    if not n.get('external'):
+        path=n['canonical_url'][len(BASE):]
+        f=ROOT/path/('index.html' if path.endswith('/') or path=='' else '')
+        if path and not path.endswith('/'): f=ROOT/path
+        if not f.exists(): errors.append(f'node {n["id"]}: canonical file missing {f}')
+for r in rels['relationships']:
+    if r['source'] not in ids or r['target'] not in ids: errors.append(f'relationship {r["id"]}: unknown node')
+    if r['type'] not in rels['relationship_types']: errors.append(f'relationship {r["id"]}: unknown type {r["type"]}')
+    if r.get('evidence_qualifier') not in rels['evidence_qualifiers']: errors.append(f'relationship {r["id"]}: missing/unknown evidence_qualifier')
+
+# sitemap consistency
+sm=(ROOT/'sitemap.xml').read_text()
+locs=set(re.findall(r'<loc>(.*?)</loc>', sm))
+indexable=set()
+for p,x in parsed.items():
+    if p.name=='404.html': continue
+    if 'noindex' not in x.meta.get('robots',''): indexable.add(x.canonical)
+if locs!=indexable:
+    errors.append(f'sitemap mismatch: in sitemap not indexable {sorted(locs-indexable)}; indexable not in sitemap {sorted(indexable-locs)}')
+for n in data['nodes']:
+    if not n.get('external') and bool(n.get('indexable')) != (n['canonical_url'] in locs):
+        errors.append(f'node {n["id"]}: indexable flag disagrees with sitemap')
+rb=(ROOT/'robots.txt').read_text()
+if BASE+'sitemap.xml' not in rb: errors.append('robots.txt does not reference sitemap')
+
+# master index lists every node
+mi=(ROOT/'navigation/index.html').read_text()
+for n in data['nodes']:
+    if n['canonical_url'].replace(BASE,'') not in mi and n['canonical_url'] not in mi and n['id']!='NAV.INDEX':
+        errors.append(f'master index missing {n["id"]}')
+
+if broken: errors += [f'broken link: {b}' for b in broken]
+print(f'Pages checked: {len(pages)}; internal links/resources checked: {internal_checked}; broken: {len(broken)}')
+print(f'Capability modules: {len(mods)}; supporting knowledge nodes: {len(kn)}; metadata nodes: {len(data["nodes"])}; relationships: {len(rels["relationships"])}')
+print(f'Sitemap URLs ({len(locs)}): ' + ', '.join(sorted(u.replace(BASE,"/") for u in locs)))
+for w in warnings: print('WARN', w)
+for e in errors: print('ERROR', e)
+print('RESULT:', 'PASS' if not errors else f'FAIL ({len(errors)} errors)')
+sys.exit(1 if errors else 0)

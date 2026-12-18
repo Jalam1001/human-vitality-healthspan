@@ -1,0 +1,28 @@
+<!--
+Template: Multimedia resource snippets (image, poster, diagram, audio explanation, video, document).
+Usually embedded inside a module or knowledge node section (e.g. section 7 Resources and applications),
+or saved as its own page if it warrants one.
+Store files in media/images/, media/audio/ or media/documents/. Always provide descriptive alternative text,
+captions and, for audio/video, a transcript. Lazy-load images. For YouTube prefer a link, or a privacy-enhanced
+click-to-load embed; never autoplay.
+Record the resource in the node's "associated_media_and_applications" list.
+-->
+
+<!-- Image / poster / diagram -->
+<figure>
+  <img src="{{RELATIVE}}media/images/{{FILE}}" alt="{{DESCRIPTIVE_ALTERNATIVE_TEXT}}" width="{{W}}" height="{{H}}" loading="lazy" decoding="async">
+  <figcaption>{{CAPTION}} — {{CREDIT_AND_LICENSE}}</figcaption>
+</figure>
+
+<!-- Audio explanation -->
+<figure>
+  <audio controls preload="none" src="{{RELATIVE}}media/audio/{{FILE}}.mp3">Your browser does not support audio. <a href="{{RELATIVE}}media/audio/{{FILE}}.mp3">Download the audio</a>.</audio>
+  <figcaption>{{AUDIO_TITLE}}</figcaption>
+  <details><summary>Transcript</summary><p>{{TRANSCRIPT}}</p></details>
+</figure>
+
+<!-- Video -->
+<p><a href="https://www.youtube.com/watch?v={{VIDEO_ID}}" rel="noopener">Watch: {{VIDEO_TITLE}} (YouTube)</a></p>
+
+<!-- Document -->
+<p><a href="{{RELATIVE}}media/documents/{{FILE}}.pdf">{{DOCUMENT_TITLE}} (PDF, {{SIZE}})</a></p>
