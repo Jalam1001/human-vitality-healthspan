@@ -7,6 +7,13 @@ from html.parser import HTMLParser
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 BASE = "https://jalam1001.github.io/human-vitality-healthspan/"
 errors, warnings = [], []
+REDIRECTS = {
+ 'mental/m-03-cognitive-processing-speed/index.html': 'mental/',
+ 'mental/m-05-learning-and-neuroplasticity/index.html': 'mental/m-03-learning-and-adaptability/',
+ 'mental/m-06-emotional-and-psychological-well-being/index.html': 'mental/m-08-mood-and-psychological-well-being/',
+ 'mental/m-07-sensory-and-perceptual-performance/index.html': 'mental/m-09-sensory-motor-and-neurological-function/',
+ 'mental/m-08-cognitive-aging-and-neurological-decline/index.html': 'mental/m-10-cognitive-longevity/',
+}
 
 class P(HTMLParser):
     def __init__(s):
@@ -77,12 +84,16 @@ for p,x in parsed.items():
     else: titles.setdefault(x.title.strip(),[]).append(name)
     if not x.meta.get('description'): errors.append(f'{name}: missing meta description')
     if not x.canonical: errors.append(f'{name}: missing canonical')
+    elif name in REDIRECTS:
+        if x.canonical != BASE+REDIRECTS[name]: errors.append(f'{name}: redirect canonical {x.canonical} does not point to {BASE+REDIRECTS[name]}')
     elif x.canonical != BASE+rel: errors.append(f'{name}: canonical {x.canonical} != {BASE+rel}')
     for k in ('og:title','og:description','og:url','og:type','twitter:card','twitter:title','author','robots'):
         if not x.meta.get(k): errors.append(f'{name}: missing {k}')
     if x.meta.get('og:url') and x.canonical and x.meta['og:url']!=x.canonical: errors.append(f'{name}: og:url != canonical')
     if name=='mental/m-01-memory/theory.html' and x.h1==2:
         warnings.append(f'{name}: 2 h1 elements — present in the approved source (references section uses <h1>); preserved verbatim')
+    elif name=='mental/m-03-learning-and-adaptability/reopening-learning-windows.html' and x.h1==2:
+        warnings.append(f'{name}: 2 h1 elements — the approved references source uses <h1> for its title; preserved verbatim')
     elif x.h1!=1: errors.append(f'{name}: {x.h1} h1 elements')
     if x.lang!='en': errors.append(f'{name}: html lang')
     if not x.jsonld: errors.append(f'{name}: missing JSON-LD')
@@ -107,13 +118,45 @@ for t,ns in titles.items():
     if len(ns)>1: errors.append(f'duplicate title "{t}": {ns}')
 
 # capability template sections
-mods=[p for p in pages if re.search(r'(mental/m-[^/]+|physical/p-[^/]+)/index\.html$', p.relative_to(ROOT).as_posix()) and 'mental/m-01-memory/' not in p.relative_to(ROOT).as_posix()]
+MENTAL_SIX = ['functional-introduction','factors-affecting-performance','assessment','action-plan','progress-evaluation','supporting-knowledge']
+PHYSICAL_SEVEN = ['understanding','aging-and-deterioration','assessment-and-measurement','practical-improvement','biological-mechanisms','research-evidence','resources-and-applications']
+MENTAL_SECTIONS = ['mental/m-02-attention-and-concentration/index.html','mental/m-03-learning-and-adaptability/index.html','mental/m-04-reasoning-and-executive-function/index.html',
+ 'mental/m-05-mental-energy-and-alertness/index.html','mental/m-06-stress-and-emotional-regulation/index.html','mental/m-07-sleep-and-mental-recovery/index.html',
+ 'mental/m-08-mood-and-psychological-well-being/index.html','mental/m-09-sensory-motor-and-neurological-function/index.html','mental/m-10-cognitive-longevity/index.html']
+mods=[p for p in pages if re.search(r'physical/p-[^/]+/index\.html$', p.relative_to(ROOT).as_posix())]
 for p in mods:
     h=p.read_text()
-    for sid in ['understanding','aging-and-deterioration','assessment-and-measurement','practical-improvement','biological-mechanisms','research-evidence','resources-and-applications']:
+    for sid in PHYSICAL_SEVEN:
         if f'id="{sid}"' not in h: errors.append(f'{p.relative_to(ROOT)}: missing section {sid}')
     if 'Under development' not in h: errors.append(f'{p.relative_to(ROOT)}: missing Under development marker')
     if 'seq-nav' not in h: errors.append(f'{p.relative_to(ROOT)}: missing prev/next')
+for relp in MENTAL_SECTIONS:
+    p = ROOT/relp
+    if not p.exists(): errors.append(f'Mental functional section missing {relp}'); continue
+    h=p.read_text()
+    for sid in MENTAL_SIX:
+        if f'id="{sid}"' not in h: errors.append(f'{relp}: missing six-part section {sid}')
+    if 'Under development' not in h: errors.append(f'{relp}: missing Under development marker')
+    if 'seq-nav' not in h: errors.append(f'{relp}: missing prev/next')
+    if 'mental-objectives-nav' not in h: errors.append(f'{relp}: missing ten-objective navigation')
+    if 'noindex' not in parsed[p].meta.get('robots','') and relp != 'mental/m-03-learning-and-adaptability/index.html':
+        errors.append(f'{relp}: undeveloped section should be noindex')
+for relp, dest in REDIRECTS.items():
+    p = ROOT/relp
+    if not p.exists(): errors.append(f'redirect missing {relp}'); continue
+    h = p.read_text()
+    if 'http-equiv="refresh"' not in h: errors.append(f'{relp}: redirect missing meta refresh')
+    if 'noindex' not in parsed[p].meta.get('robots',''): errors.append(f'{relp}: redirect should be noindex')
+    if not (ROOT/dest).exists(): errors.append(f'{relp}: redirect target missing {dest}')
+# Mental landing lists all ten objectives
+ml = (ROOT/'mental/index.html').read_text()
+for k in range(1, 11):
+    if f'<span class="node-id">M.{k:02d}</span>' not in ml: errors.append(f'mental/index.html: missing objective M.{k:02d}')
+# cross-links from M.08 and M.09 to the M.03 research article
+for relp in ['mental/m-08-mood-and-psychological-well-being/index.html','mental/m-09-sensory-motor-and-neurological-function/index.html']:
+    h = (ROOT/relp).read_text()
+    for f in ['m-03-learning-and-adaptability/reopening-learning-windows-short.html','m-03-learning-and-adaptability/reopening-learning-windows.html"','reopening-learning-windows.html#references']:
+        if f not in h: errors.append(f'{relp}: missing cross-link {f}')
 m01=[ROOT/'mental/m-01-memory'/f for f in ['index.html','theory-abstract.html','theory.html','action-abstract.html','action.html']]
 for p in m01:
     if not p.exists(): errors.append(f'M.01 page missing {p.name}'); continue
@@ -126,10 +169,33 @@ for src,pub in [('theory-abstract','theory-abstract'),('theory','theory'),('acti
     body=t[re.search(r'<body[^>]*>',t).end():t.rfind('</body>')]
     if body not in (ROOT/f'mental/m-01-memory/{pub}.html').read_text(encoding='utf-8'):
         errors.append(f'M.01 {pub}.html: supplied content not preserved verbatim')
-if len(mods)!=16: errors.append(f'expected 16 scaffolded capability module pages (M.01 published separately), found {len(mods)}')
+m01_index = (ROOT/'mental/m-01-memory/index.html').read_text()
+if 'youtube-nocookie.com/embed/h8t27PH4uwI' not in m01_index or 'id="educational-video"' not in m01_index: errors.append('M.01 educational video embed missing')
+# M.03 supporting research article
+m03 = {f: ROOT/'mental/m-03-learning-and-adaptability'/f for f in ['index.html','reopening-learning-windows-short.html','reopening-learning-windows.html']}
+for f,p in m03.items():
+    if not p.exists(): errors.append(f'M.03 page missing {f}'); continue
+    h=p.read_text()
+    if 'noindex' in h: errors.append(f'M.03 {f}: noindex')
+    if 'og:image' not in h or 'summary_large_image' not in h: errors.append(f'M.03 {f}: missing social preview image')
+    if 'media/images/learning/reopening-learning-windows.png' not in h: errors.append(f'M.03 {f}: poster missing')
+def _body(src):
+    t=(ROOT/f'content/m-03/{src}.source.html.txt').read_text(encoding='utf-8')
+    return t[re.search(r'<body[^>]*>',t).end():t.rfind('</body>')]
+short_h = m03['reopening-learning-windows-short.html'].read_text(encoding='utf-8') if m03['reopening-learning-windows-short.html'].exists() else ''
+long_h = m03['reopening-learning-windows.html'].read_text(encoding='utf-8') if m03['reopening-learning-windows.html'].exists() else ''
+if _body('short') not in short_h: errors.append('M.03 short form: supplied content not preserved verbatim')
+if _body('long') not in long_h: errors.append('M.03 long form: supplied content not preserved verbatim')
+if _body('references') not in long_h: errors.append('M.03 long form: supplied references not preserved verbatim')
+if 'id="references"' not in long_h: errors.append('M.03 long form: missing #references anchor')
+if 'reopening-learning-windows.html#references' not in short_h: errors.append('M.03 short form: missing direct references link')
+if 'href="reopening-learning-windows.html"' not in short_h: errors.append('M.03 short form: missing long-form link')
+if 'href="reopening-learning-windows-short.html"' not in long_h: errors.append('M.03 long form: missing short-form link')
+posters = list((ROOT/'media/images/learning').glob('reopening-learning-windows.*'))
+if len(posters) != 1: errors.append(f'M.03 poster should be stored once, found {len(posters)}')
 kn=[p for p in pages if re.search(r'knowledge/k-', p.relative_to(ROOT).as_posix())]
 if len(kn)!=16: errors.append(f'expected 16 supporting nodes, found {len(kn)}')
-
+if len(mods)!=9: errors.append(f'expected 9 physical capability module pages, found {len(mods)}')
 # metadata checks
 data=json.loads((ROOT/'data/nodes.json').read_text()); rels=json.loads((ROOT/'data/relationships.json').read_text())
 req=["id","title","description","node_type","parent_node","canonical_url","publication_status","created_date","last_updated_date","keywords","tags","related_nodes","relationship_types","research_references","evidence_assessments","associated_media_and_applications"]
@@ -172,7 +238,7 @@ for n in data['nodes']:
 
 if broken: errors += [f'broken link: {b}' for b in broken]
 print(f'Pages checked: {len(pages)}; internal links/resources checked: {internal_checked}; broken: {len(broken)}')
-print(f'Capability modules: {len(mods)}; supporting knowledge nodes: {len(kn)}; metadata nodes: {len(data["nodes"])}; relationships: {len(rels["relationships"])}')
+print(f'Physical capability modules: {len(mods)}; Mental functional sections (M.02-M.10): {len(MENTAL_SECTIONS)}; supporting knowledge nodes: {len(kn)}; metadata nodes: {len(data["nodes"])}; relationships: {len(rels["relationships"])}')
 print(f'Sitemap URLs ({len(locs)}): ' + ', '.join(sorted(u.replace(BASE,"/") for u in locs)))
 for w in warnings: print('WARN', w)
 for e in errors: print('ERROR', e)

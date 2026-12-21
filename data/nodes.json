@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "project": "human-vitality-healthspan",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "base_url": "https://jalam1001.github.io/human-vitality-healthspan/",
   "generated_note": "Source of truth for pages, navigation, master index, search, knowledge map and sitemap.",
   "nodes": [
@@ -43,18 +43,21 @@
     {
       "id": "MENTAL",
       "title": "Mental Performance",
-      "description": "Primary branch: mental capabilities that support cognition, emotion, perception and cognitive health across the lifespan.",
+      "description": "Primary branch: ten action-oriented functional objectives (M.01–M.10) for maintaining, improving and restoring brain function, from memory and attention to cognitive longevity.",
       "node_type": "primary_branch",
       "parent_node": "HV.00",
       "canonical_url": "https://jalam1001.github.io/human-vitality-healthspan/mental/",
       "publication_status": "published",
       "indexable": true,
       "created_date": "2026-12-18",
-      "last_updated_date": "2026-12-18",
+      "last_updated_date": "2026-12-21",
       "keywords": [
         "mental performance",
-        "cognitive health",
-        "memory"
+        "brain function",
+        "memory",
+        "attention",
+        "learning",
+        "cognitive longevity"
       ],
       "tags": [
         "mental"
@@ -68,7 +71,9 @@
         "M.05",
         "M.06",
         "M.07",
-        "M.08"
+        "M.08",
+        "M.09",
+        "M.10"
       ],
       "relationship_types": [
         "is_component_of"
@@ -187,12 +192,12 @@
         "K.05",
         "K.01",
         "K.09",
-        "M.05",
+        "M.03",
         "A.01",
         "K.02",
         "K.03",
         "K.08",
-        "M.08"
+        "M.10"
       ],
       "relationship_types": [
         "is_component_of",
@@ -280,173 +285,414 @@
     {
       "id": "M.02",
       "title": "Attention and Concentration",
-      "description": "Mental Performance capability module M.02: Attention and Concentration. Scaffolded with the standard seven-section template; content under development.",
+      "description": "Mental Performance functional objective M.02: Attention and Concentration. Improve sustained attention, concentration and resistance to distraction. Functional section under development.",
       "node_type": "capability_module",
       "parent_node": "MENTAL",
       "canonical_url": "https://jalam1001.github.io/human-vitality-healthspan/mental/m-02-attention-and-concentration/",
       "publication_status": "under_development",
       "indexable": false,
       "created_date": "2026-12-18",
-      "last_updated_date": "2026-12-18",
+      "last_updated_date": "2026-12-21",
       "keywords": [
         "attention",
         "concentration",
+        "sustained attention",
+        "distraction",
         "focus",
-        "cognitive health"
+        "mental performance"
       ],
       "tags": [
         "mental",
-        "capability module"
+        "functional objective"
       ],
       "related_nodes": [
         "MENTAL",
         "K.15",
         "K.14",
         "K.10",
-        "M.03",
+        "M.04",
         "A.02"
       ],
       "relationship_types": [
-        "is_component_of",
+        "has_practical_resource",
         "is_associated_with",
-        "has_practical_resource"
+        "is_component_of"
       ],
       "research_references": [],
       "evidence_assessments": [],
       "associated_media_and_applications": [
         "A.02"
       ],
-      "sequence": 2
+      "sequence": 2,
+      "architecture": "mental_functional_section_six_part",
+      "objective": "Improve sustained attention, concentration and resistance to distraction."
     },
     {
       "id": "M.03",
-      "title": "Cognitive Processing Speed",
-      "description": "Mental Performance capability module M.03: Cognitive Processing Speed. Scaffolded with the standard seven-section template; content under development.",
+      "title": "Learning and Adaptability",
+      "description": "Mental Performance functional objective M.03: Learning and Adaptability. Improve learning capacity, skill acquisition, behavioral adaptation and experience-dependent neuroplasticity. Initial research published: Reopening the Brain's Learning Windows (short and long forms, poster and references); the functional section itself is under development.",
       "node_type": "capability_module",
       "parent_node": "MENTAL",
-      "canonical_url": "https://jalam1001.github.io/human-vitality-healthspan/mental/m-03-cognitive-processing-speed/",
-      "publication_status": "under_development",
-      "indexable": false,
-      "created_date": "2026-12-18",
-      "last_updated_date": "2026-12-18",
-      "keywords": [
-        "processing speed",
-        "reaction time",
-        "cognitive health"
-      ],
-      "tags": [
-        "mental",
-        "capability module"
-      ],
-      "related_nodes": [
-        "MENTAL",
-        "K.15",
-        "K.09",
-        "K.01",
-        "M.02"
-      ],
-      "relationship_types": [
-        "is_component_of",
-        "is_associated_with"
-      ],
-      "research_references": [],
-      "evidence_assessments": [],
-      "associated_media_and_applications": [],
-      "sequence": 3
-    },
-    {
-      "id": "M.04",
-      "title": "Reasoning and Executive Function",
-      "description": "Mental Performance capability module M.04: Reasoning and Executive Function. Scaffolded with the standard seven-section template; content under development.",
-      "node_type": "capability_module",
-      "parent_node": "MENTAL",
-      "canonical_url": "https://jalam1001.github.io/human-vitality-healthspan/mental/m-04-reasoning-and-executive-function/",
-      "publication_status": "under_development",
-      "indexable": false,
-      "created_date": "2026-12-18",
-      "last_updated_date": "2026-12-18",
-      "keywords": [
-        "reasoning",
-        "executive function",
-        "decision making",
-        "cognitive health"
-      ],
-      "tags": [
-        "mental",
-        "capability module"
-      ],
-      "related_nodes": [
-        "MENTAL",
-        "K.15",
-        "K.06",
-        "K.09"
-      ],
-      "relationship_types": [
-        "is_component_of",
-        "is_associated_with"
-      ],
-      "research_references": [],
-      "evidence_assessments": [],
-      "associated_media_and_applications": [],
-      "sequence": 4
-    },
-    {
-      "id": "M.05",
-      "title": "Learning and Neuroplasticity",
-      "description": "Mental Performance capability module M.05: Learning and Neuroplasticity. Scaffolded with the standard seven-section template; content under development.",
-      "node_type": "capability_module",
-      "parent_node": "MENTAL",
-      "canonical_url": "https://jalam1001.github.io/human-vitality-healthspan/mental/m-05-learning-and-neuroplasticity/",
-      "publication_status": "under_development",
-      "indexable": false,
-      "created_date": "2026-12-18",
-      "last_updated_date": "2026-12-18",
+      "canonical_url": "https://jalam1001.github.io/human-vitality-healthspan/mental/m-03-learning-and-adaptability/",
+      "publication_status": "initial_research_published",
+      "indexable": true,
+      "created_date": "2026-12-21",
+      "last_updated_date": "2026-12-21",
       "keywords": [
         "learning",
-        "neuroplasticity",
+        "adaptability",
         "skill acquisition",
-        "cognitive health"
+        "neuroplasticity",
+        "metaplasticity",
+        "critical periods",
+        "Indigenous knowledge",
+        "psychedelic research",
+        "mental performance"
       ],
       "tags": [
         "mental",
-        "capability module"
+        "functional objective",
+        "supporting research"
       ],
       "related_nodes": [
         "MENTAL",
         "K.09",
         "K.15",
         "K.07",
-        "M.01"
+        "M.01",
+        "M.03.R1",
+        "M.03.R2",
+        "M.08",
+        "M.09"
       ],
       "relationship_types": [
-        "is_component_of",
-        "is_associated_with"
+        "is_associated_with",
+        "is_component_of"
+      ],
+      "research_references": [],
+      "evidence_assessments": [],
+      "associated_media_and_applications": [
+        {
+          "id": "M.03.POSTER",
+          "type": "image",
+          "title": "Poster — Reopening the Brain's Learning Windows",
+          "status": "published",
+          "url": "https://jalam1001.github.io/human-vitality-healthspan/media/images/learning/reopening-learning-windows.png"
+        }
+      ],
+      "sequence": 3,
+      "architecture": "mental_functional_section_six_part",
+      "objective": "Improve learning capacity, skill acquisition, behavioral adaptation and experience-dependent neuroplasticity.",
+      "publications": [
+        {
+          "id": "M.03.R1",
+          "title": "Reopening the Brain's Learning Windows — Short form",
+          "url": "https://jalam1001.github.io/human-vitality-healthspan/mental/m-03-learning-and-adaptability/reopening-learning-windows-short.html",
+          "level": "short",
+          "poster": "https://jalam1001.github.io/human-vitality-healthspan/media/images/learning/reopening-learning-windows.png"
+        },
+        {
+          "id": "M.03.R2",
+          "title": "Reopening the Brain's Learning Windows — Long form",
+          "url": "https://jalam1001.github.io/human-vitality-healthspan/mental/m-03-learning-and-adaptability/reopening-learning-windows.html",
+          "level": "long",
+          "poster": "https://jalam1001.github.io/human-vitality-healthspan/media/images/learning/reopening-learning-windows.png"
+        },
+        {
+          "id": "M.03.R3",
+          "title": "Reopening the Brain's Learning Windows — Scientific and historical references",
+          "url": "https://jalam1001.github.io/human-vitality-healthspan/mental/m-03-learning-and-adaptability/reopening-learning-windows.html#references",
+          "level": "references"
+        },
+        {
+          "id": "M.03.POSTER",
+          "title": "Poster — Reopening the Brain's Learning Windows",
+          "url": "https://jalam1001.github.io/human-vitality-healthspan/media/images/learning/reopening-learning-windows.png",
+          "level": "poster"
+        }
+      ],
+      "og_image": "https://jalam1001.github.io/human-vitality-healthspan/media/images/learning/reopening-learning-windows.png"
+    },
+    {
+      "id": "M.03.R1",
+      "title": "Reopening the Brain's Learning Windows — Short form",
+      "description": "Short form of the supporting research article Reopening the Brain's Learning Windows: Ancient Knowledge Meets Modern Neuroscience (M.03 Learning and Adaptability): Indigenous intellectual heritage, neuroplasticity, metaplasticity and reopened learning windows.",
+      "node_type": "module_publication",
+      "parent_node": "M.03",
+      "canonical_url": "https://jalam1001.github.io/human-vitality-healthspan/mental/m-03-learning-and-adaptability/reopening-learning-windows-short.html",
+      "publication_status": "published",
+      "indexable": true,
+      "created_date": "2026-12-21",
+      "last_updated_date": "2026-12-21",
+      "keywords": [
+        "reopening the brain's learning windows",
+        "neuroplasticity",
+        "metaplasticity",
+        "critical periods",
+        "Indigenous knowledge",
+        "learning windows",
+        "psychedelic-assisted therapy research",
+        "Gül Dölen",
+        "M.03",
+        "short form"
+      ],
+      "tags": [
+        "mental",
+        "supporting research article",
+        "short form"
+      ],
+      "related_nodes": [
+        "M.03",
+        "M.08",
+        "M.09"
+      ],
+      "relationship_types": [
+        "is_component_of"
       ],
       "research_references": [],
       "evidence_assessments": [],
       "associated_media_and_applications": [],
-      "sequence": 5
+      "og_image": "https://jalam1001.github.io/human-vitality-healthspan/media/images/learning/reopening-learning-windows.png",
+      "publication_level": "short",
+      "author": "Javed Alam"
     },
     {
-      "id": "M.06",
-      "title": "Emotional and Psychological Well-being",
-      "description": "Mental Performance capability module M.06: Emotional and Psychological Well-being. Scaffolded with the standard seven-section template; content under development.",
-      "node_type": "capability_module",
-      "parent_node": "MENTAL",
-      "canonical_url": "https://jalam1001.github.io/human-vitality-healthspan/mental/m-06-emotional-and-psychological-well-being/",
-      "publication_status": "under_development",
-      "indexable": false,
-      "created_date": "2026-12-18",
-      "last_updated_date": "2026-12-18",
+      "id": "M.03.R2",
+      "title": "Reopening the Brain's Learning Windows — Long form",
+      "description": "Long form of the supporting research article Reopening the Brain's Learning Windows: Indigenous knowledge and intellectual expropriation, critical periods, neuroplasticity and metaplasticity, set and setting, biological mechanisms, stroke rehabilitation, the octopus experiment, and scientific and historical references.",
+      "node_type": "module_publication",
+      "parent_node": "M.03",
+      "canonical_url": "https://jalam1001.github.io/human-vitality-healthspan/mental/m-03-learning-and-adaptability/reopening-learning-windows.html",
+      "publication_status": "published",
+      "indexable": true,
+      "created_date": "2026-12-21",
+      "last_updated_date": "2026-12-21",
       "keywords": [
-        "emotional well-being",
-        "psychological well-being",
-        "mental health",
-        "stress"
+        "reopening the brain's learning windows",
+        "neuroplasticity",
+        "metaplasticity",
+        "critical periods",
+        "Indigenous knowledge",
+        "learning windows",
+        "psychedelic-assisted therapy research",
+        "Gül Dölen",
+        "M.03",
+        "long form"
       ],
       "tags": [
         "mental",
-        "capability module"
+        "supporting research article",
+        "long form"
+      ],
+      "related_nodes": [
+        "M.03",
+        "M.08",
+        "M.09"
+      ],
+      "relationship_types": [
+        "is_component_of"
+      ],
+      "research_references": [],
+      "evidence_assessments": [],
+      "associated_media_and_applications": [],
+      "og_image": "https://jalam1001.github.io/human-vitality-healthspan/media/images/learning/reopening-learning-windows.png",
+      "publication_level": "long",
+      "author": "Javed Alam"
+    },
+    {
+      "id": "M.04",
+      "title": "Reasoning and Executive Function",
+      "description": "Mental Performance functional objective M.04: Reasoning and Executive Function. Improve problem-solving, decision-making, planning and cognitive flexibility. Functional section under development.",
+      "node_type": "capability_module",
+      "parent_node": "MENTAL",
+      "canonical_url": "https://jalam1001.github.io/human-vitality-healthspan/mental/m-04-reasoning-and-executive-function/",
+      "publication_status": "under_development",
+      "indexable": false,
+      "created_date": "2026-12-18",
+      "last_updated_date": "2026-12-21",
+      "keywords": [
+        "reasoning",
+        "executive function",
+        "problem solving",
+        "decision making",
+        "planning",
+        "cognitive flexibility",
+        "mental performance"
+      ],
+      "tags": [
+        "mental",
+        "functional objective"
+      ],
+      "related_nodes": [
+        "MENTAL",
+        "K.15",
+        "K.09",
+        "K.01",
+        "K.06",
+        "M.02"
+      ],
+      "relationship_types": [
+        "is_associated_with",
+        "is_component_of"
+      ],
+      "research_references": [],
+      "evidence_assessments": [],
+      "associated_media_and_applications": [],
+      "sequence": 4,
+      "architecture": "mental_functional_section_six_part",
+      "objective": "Improve problem-solving, decision-making, planning and cognitive flexibility."
+    },
+    {
+      "id": "M.05",
+      "title": "Mental Energy and Alertness",
+      "description": "Mental Performance functional objective M.05: Mental Energy and Alertness. Address mental fatigue, brain fog, reduced alertness and impaired cognitive endurance, including relevant research on brain energetics, mitochondrial function and metabolic health. Functional section under development.",
+      "node_type": "capability_module",
+      "parent_node": "MENTAL",
+      "canonical_url": "https://jalam1001.github.io/human-vitality-healthspan/mental/m-05-mental-energy-and-alertness/",
+      "publication_status": "under_development",
+      "indexable": false,
+      "created_date": "2026-12-21",
+      "last_updated_date": "2026-12-21",
+      "keywords": [
+        "mental energy",
+        "alertness",
+        "mental fatigue",
+        "brain fog",
+        "cognitive endurance",
+        "brain energetics",
+        "mental performance"
+      ],
+      "tags": [
+        "mental",
+        "functional objective"
+      ],
+      "related_nodes": [
+        "MENTAL",
+        "K.01",
+        "K.05",
+        "A.03"
+      ],
+      "relationship_types": [
+        "has_practical_resource",
+        "is_associated_with",
+        "is_component_of"
+      ],
+      "research_references": [],
+      "evidence_assessments": [],
+      "associated_media_and_applications": [
+        "A.03"
+      ],
+      "sequence": 5,
+      "architecture": "mental_functional_section_six_part",
+      "objective": "Address mental fatigue, brain fog, reduced alertness and impaired cognitive endurance, including relevant research on brain energetics, mitochondrial function and metabolic health."
+    },
+    {
+      "id": "M.06",
+      "title": "Stress and Emotional Regulation",
+      "description": "Mental Performance functional objective M.06: Stress and Emotional Regulation. Improve stress tolerance, relaxation and emotional self-regulation, including breathwork, the relaxation response, meditation and mindfulness. Functional section under development.",
+      "node_type": "capability_module",
+      "parent_node": "MENTAL",
+      "canonical_url": "https://jalam1001.github.io/human-vitality-healthspan/mental/m-06-stress-and-emotional-regulation/",
+      "publication_status": "under_development",
+      "indexable": false,
+      "created_date": "2026-12-21",
+      "last_updated_date": "2026-12-21",
+      "keywords": [
+        "stress",
+        "emotional regulation",
+        "relaxation response",
+        "breathwork",
+        "meditation",
+        "mindfulness",
+        "mental performance"
+      ],
+      "tags": [
+        "mental",
+        "functional objective"
+      ],
+      "related_nodes": [
+        "MENTAL",
+        "K.14",
+        "A.04",
+        "A.05"
+      ],
+      "relationship_types": [
+        "has_practical_resource",
+        "is_associated_with",
+        "is_component_of"
+      ],
+      "research_references": [],
+      "evidence_assessments": [],
+      "associated_media_and_applications": [
+        "A.04",
+        "A.05"
+      ],
+      "sequence": 6,
+      "architecture": "mental_functional_section_six_part",
+      "objective": "Improve stress tolerance, relaxation and emotional self-regulation, including breathwork, the relaxation response, meditation and mindfulness."
+    },
+    {
+      "id": "M.07",
+      "title": "Sleep and Mental Recovery",
+      "description": "Mental Performance functional objective M.07: Sleep and Mental Recovery. Improve sleep quality, circadian regulation, mental recovery and restorative brain function. Functional section under development.",
+      "node_type": "capability_module",
+      "parent_node": "MENTAL",
+      "canonical_url": "https://jalam1001.github.io/human-vitality-healthspan/mental/m-07-sleep-and-mental-recovery/",
+      "publication_status": "under_development",
+      "indexable": false,
+      "created_date": "2026-12-21",
+      "last_updated_date": "2026-12-21",
+      "keywords": [
+        "sleep",
+        "sleep quality",
+        "circadian rhythm",
+        "mental recovery",
+        "restorative sleep",
+        "mental performance"
+      ],
+      "tags": [
+        "mental",
+        "functional objective"
+      ],
+      "related_nodes": [
+        "MENTAL",
+        "K.15"
+      ],
+      "relationship_types": [
+        "is_associated_with",
+        "is_component_of"
+      ],
+      "research_references": [],
+      "evidence_assessments": [],
+      "associated_media_and_applications": [],
+      "sequence": 7,
+      "architecture": "mental_functional_section_six_part",
+      "objective": "Improve sleep quality, circadian regulation, mental recovery and restorative brain function."
+    },
+    {
+      "id": "M.08",
+      "title": "Mood and Psychological Well-being",
+      "description": "Mental Performance functional objective M.08: Mood and Psychological Well-being. Maintain psychological health and investigate evidence-based approaches to depression, anxiety, PTSD, addiction and other psychiatric disorders. Functional section under development.",
+      "node_type": "capability_module",
+      "parent_node": "MENTAL",
+      "canonical_url": "https://jalam1001.github.io/human-vitality-healthspan/mental/m-08-mood-and-psychological-well-being/",
+      "publication_status": "under_development",
+      "indexable": false,
+      "created_date": "2026-12-21",
+      "last_updated_date": "2026-12-21",
+      "keywords": [
+        "mood",
+        "psychological well-being",
+        "depression",
+        "anxiety",
+        "PTSD",
+        "addiction",
+        "mental health",
+        "mental performance"
+      ],
+      "tags": [
+        "mental",
+        "functional objective"
       ],
       "related_nodes": [
         "MENTAL",
@@ -456,80 +702,92 @@
         "K.10",
         "K.12",
         "K.16",
-        "A.04"
+        "A.04",
+        "M.03"
       ],
       "relationship_types": [
-        "is_component_of",
+        "has_practical_resource",
         "is_associated_with",
-        "has_practical_resource"
+        "is_component_of"
       ],
       "research_references": [],
       "evidence_assessments": [],
       "associated_media_and_applications": [
         "A.04"
       ],
-      "sequence": 6
+      "sequence": 8,
+      "architecture": "mental_functional_section_six_part",
+      "objective": "Maintain psychological health and investigate evidence-based approaches to depression, anxiety, PTSD, addiction and other psychiatric disorders."
     },
     {
-      "id": "M.07",
-      "title": "Sensory and Perceptual Performance",
-      "description": "Mental Performance capability module M.07: Sensory and Perceptual Performance. Scaffolded with the standard seven-section template; content under development.",
+      "id": "M.09",
+      "title": "Sensory, Motor and Neurological Function",
+      "description": "Mental Performance functional objective M.09: Sensory, Motor and Neurological Function. Maintain sensory and motor capabilities and investigate restoration of impaired neurological function, including stroke rehabilitation. Functional section under development.",
       "node_type": "capability_module",
       "parent_node": "MENTAL",
-      "canonical_url": "https://jalam1001.github.io/human-vitality-healthspan/mental/m-07-sensory-and-perceptual-performance/",
+      "canonical_url": "https://jalam1001.github.io/human-vitality-healthspan/mental/m-09-sensory-motor-and-neurological-function/",
       "publication_status": "under_development",
       "indexable": false,
-      "created_date": "2026-12-18",
-      "last_updated_date": "2026-12-18",
+      "created_date": "2026-12-21",
+      "last_updated_date": "2026-12-21",
       "keywords": [
-        "sensory performance",
+        "sensory function",
+        "motor function",
+        "neurological function",
+        "stroke rehabilitation",
         "perception",
-        "vision",
-        "hearing"
+        "neurorehabilitation",
+        "mental performance"
       ],
       "tags": [
         "mental",
-        "capability module"
+        "functional objective"
       ],
       "related_nodes": [
         "MENTAL",
         "K.10",
         "K.12",
         "K.01",
-        "A.02"
+        "A.02",
+        "M.03"
       ],
       "relationship_types": [
-        "is_component_of",
+        "has_practical_resource",
         "is_associated_with",
-        "has_practical_resource"
+        "is_component_of"
       ],
       "research_references": [],
       "evidence_assessments": [],
       "associated_media_and_applications": [
         "A.02"
       ],
-      "sequence": 7
+      "sequence": 9,
+      "architecture": "mental_functional_section_six_part",
+      "objective": "Maintain sensory and motor capabilities and investigate restoration of impaired neurological function, including stroke rehabilitation."
     },
     {
-      "id": "M.08",
-      "title": "Cognitive Aging and Neurological Decline",
-      "description": "Mental Performance capability module M.08: Cognitive Aging and Neurological Decline. Scaffolded with the standard seven-section template; content under development.",
+      "id": "M.10",
+      "title": "Cognitive Longevity",
+      "description": "Mental Performance functional objective M.10: Cognitive Longevity. Maintain cognitive function throughout life and investigate interventions relevant to age-related cognitive decline, Alzheimer's disease and Parkinson's disease. Functional section under development.",
       "node_type": "capability_module",
       "parent_node": "MENTAL",
-      "canonical_url": "https://jalam1001.github.io/human-vitality-healthspan/mental/m-08-cognitive-aging-and-neurological-decline/",
+      "canonical_url": "https://jalam1001.github.io/human-vitality-healthspan/mental/m-10-cognitive-longevity/",
       "publication_status": "under_development",
       "indexable": false,
-      "created_date": "2026-12-18",
-      "last_updated_date": "2026-12-18",
+      "created_date": "2026-12-21",
+      "last_updated_date": "2026-12-21",
       "keywords": [
+        "cognitive longevity",
         "cognitive aging",
-        "neurological decline",
-        "healthy aging",
-        "dementia prevention"
+        "cognitive decline",
+        "Alzheimer's disease",
+        "Parkinson's disease",
+        "dementia",
+        "mental performance"
       ],
       "tags": [
         "mental",
-        "capability module"
+        "functional objective"
       ],
       "related_nodes": [
         "MENTAL",
@@ -543,16 +801,18 @@
         "M.01"
       ],
       "relationship_types": [
-        "is_component_of",
+        "has_practical_resource",
         "is_associated_with",
-        "has_practical_resource"
+        "is_component_of"
       ],
       "research_references": [],
       "evidence_assessments": [],
       "associated_media_and_applications": [
         "A.01"
       ],
-      "sequence": 8
+      "sequence": 10,
+      "architecture": "mental_functional_section_six_part",
+      "objective": "Maintain cognitive function throughout life and investigate interventions relevant to age-related cognitive decline, Alzheimer's disease and Parkinson's disease."
     },
     {
       "id": "P.01",
@@ -884,7 +1144,7 @@
         "K.08",
         "K.02",
         "K.03",
-        "M.08"
+        "M.10"
       ],
       "relationship_types": [
         "is_component_of",
@@ -919,9 +1179,9 @@
       "related_nodes": [
         "KNOWLEDGE",
         "M.01",
-        "M.03",
-        "M.07",
-        "M.08",
+        "M.04",
+        "M.09",
+        "M.10",
         "P.02",
         "P.04",
         "P.07",
@@ -965,7 +1225,7 @@
         "KNOWLEDGE",
         "K.03",
         "K.06",
-        "M.08",
+        "M.10",
         "P.09",
         "M.01"
       ],
@@ -1077,7 +1337,7 @@
       "related_nodes": [
         "KNOWLEDGE",
         "M.01",
-        "M.08",
+        "M.10",
         "P.04",
         "P.07"
       ],
@@ -1149,7 +1409,7 @@
       ],
       "related_nodes": [
         "K.06",
-        "M.05",
+        "M.03",
         "P.08"
       ],
       "relationship_types": [
@@ -1223,11 +1483,11 @@
       "related_nodes": [
         "KNOWLEDGE",
         "M.01",
-        "M.03",
         "M.04",
-        "M.05",
-        "M.06",
+        "M.04",
+        "M.03",
         "M.08",
+        "M.10",
         "P.01",
         "P.02",
         "P.03",
@@ -1269,8 +1529,8 @@
       "related_nodes": [
         "KNOWLEDGE",
         "M.02",
-        "M.06",
-        "M.07"
+        "M.08",
+        "M.09"
       ],
       "relationship_types": [
         "is_component_of",
@@ -1338,8 +1598,8 @@
       ],
       "related_nodes": [
         "KNOWLEDGE",
-        "M.06",
-        "M.07",
+        "M.08",
+        "M.09",
         "P.05"
       ],
       "relationship_types": [
@@ -1409,7 +1669,7 @@
       "related_nodes": [
         "KNOWLEDGE",
         "M.02",
-        "M.06",
+        "M.08",
         "P.04",
         "P.06",
         "A.04",
@@ -1453,11 +1713,11 @@
         "KNOWLEDGE",
         "M.01",
         "M.02",
-        "M.03",
         "M.04",
-        "M.05",
-        "M.06",
+        "M.04",
+        "M.03",
         "M.08",
+        "M.10",
         "P.07",
         "P.08"
       ],
@@ -1492,7 +1752,7 @@
       ],
       "related_nodes": [
         "KNOWLEDGE",
-        "M.06"
+        "M.08"
       ],
       "relationship_types": [
         "is_component_of",
@@ -1578,7 +1838,7 @@
       ],
       "related_nodes": [
         "M.01",
-        "M.08"
+        "M.10"
       ],
       "relationship_types": [
         "has_practical_resource"
@@ -1607,7 +1867,7 @@
         "existing application"
       ],
       "related_nodes": [
-        "M.07",
+        "M.09",
         "M.02"
       ],
       "relationship_types": [
@@ -1667,7 +1927,7 @@
       ],
       "related_nodes": [
         "K.14",
-        "M.06"
+        "M.08"
       ],
       "relationship_types": [
         "has_practical_resource"

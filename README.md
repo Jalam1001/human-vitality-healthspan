@@ -9,7 +9,7 @@ An open, evidence-oriented, continuously expanding health knowledge system focus
 - **Live website:** https://jalam1001.github.io/human-vitality-healthspan/
 - **Repository:** https://github.com/Jalam1001/human-vitality-healthspan
 - **Project owner:** Javed Alam
-- **Current version:** 0.1.0 — knowledge architecture and navigational infrastructure
+- **Current version:** 0.3.0 — Mental Performance refactored into ten functional objectives; M.03 supporting research article published
 
 ## Purpose
 
@@ -23,7 +23,7 @@ The front page presents exactly two primary subject entry points:
 
 | Branch | Modules |
 |---|---|
-| **Mental Performance** | M.01 Memory · M.02 Attention and Concentration · M.03 Cognitive Processing Speed · M.04 Reasoning and Executive Function · M.05 Learning and Neuroplasticity · M.06 Emotional and Psychological Well-being · M.07 Sensory and Perceptual Performance · M.08 Cognitive Aging and Neurological Decline |
+| **Mental Performance** | Ten functional objectives (v0.3.0): M.01 Memory · M.02 Attention and Concentration · M.03 Learning and Adaptability · M.04 Reasoning and Executive Function · M.05 Mental Energy and Alertness · M.06 Stress and Emotional Regulation · M.07 Sleep and Mental Recovery · M.08 Mood and Psychological Well-being · M.09 Sensory, Motor and Neurological Function · M.10 Cognitive Longevity |
 | **Physical Performance** | P.01 Muscular Strength · P.02 Muscular Power · P.03 Muscle, Bone and Body Composition · P.04 Endurance and Cardiorespiratory Fitness · P.05 Mobility, Flexibility and Joint Function · P.06 Balance, Coordination and Reaction · P.07 Metabolic Performance and Energy Regulation · P.08 Recovery, Repair and Adaptive Capacity · P.09 Physical Aging and Functional Independence |
 
 **Shared Supporting Knowledge** (supporting infrastructure, not a primary branch): K.01 Mitochondrial Biology and Bioenergetics · K.02 Complex Biological Systems · K.03 Interorgan and Intercellular Crosstalk · K.04 Muscle–Bone Crosstalk · K.05 Metabolism and Metabolic Flexibility · K.06 Homeostasis and Biological Regulation · K.07 Hormesis and Adaptive Stress · K.08 Nutrition and Fasting · K.09 Exercise and Physical Activity · K.10 Light and Photobiomodulation · K.11 Water and Hydration · K.12 Sound, Music and Mechanical Vibration · K.13 Heat and Cold Exposure · K.14 Respiration and Environmental Influences · K.15 Sleep, Recovery and Regeneration · K.16 Adaptogens and Traditional Health Practices.
@@ -38,7 +38,7 @@ Navigation tools: [Master Index](https://jalam1001.github.io/human-vitality-heal
 human-vitality-healthspan/
 ├── index.html                 Front page
 ├── 404.html
-├── mental/                    Mental Performance branch + M.01–M.08 (generated)
+├── mental/                    Mental Performance branch + M.01–M.10 functional objectives (generated); redirects for retired v0.1.0 URLs
 ├── physical/                  Physical Performance branch + P.01–P.09 (generated)
 ├── knowledge/                 Shared Supporting Knowledge + K.01–K.16 (generated)
 ├── research/                  Research library (infrastructure)
@@ -49,7 +49,7 @@ human-vitality-healthspan/
 ├── navigation/                Master index (generated), knowledge map, search, evidence framework
 ├── templates/                 Capability, supporting node, research summary, multimedia, application templates
 ├── assets/{css,js}/           Stylesheet and vanilla JS (search, knowledge map, menu)
-├── scripts/                   build.py, build_static_pages.py, validate.py, seed_data.py
+├── scripts/                   build.py, build_m01.py, build_mental.py, build_static_pages.py, validate.py, seed_data.py
 ├── sitemap.xml, robots.txt
 └── README.md, ARCHITECTURE.md, CONTRIBUTING.md, CHANGELOG.md
 ```
@@ -101,3 +101,25 @@ Human Vitality is an educational and research resource, not a substitute for ind
 - Part B — Action: [Assessing, Preserving and Improving Memory — Abstract](https://jalam1001.github.io/human-vitality-healthspan/mental/m-01-memory/action-abstract.html) · [Detailed Action Guide](https://jalam1001.github.io/human-vitality-healthspan/mental/m-01-memory/action.html)
 
 Performance modules now follow a standard Part A — Knowledge / Part B — Action architecture (4 HTML publications, 2 posters and 1 educational video per module). See [ARCHITECTURE.md](ARCHITECTURE.md).
+
+## Mental Performance — ten functional objectives (v0.3.0)
+
+The Mental Performance domain is organized around brain functionalities and practical problems, not scientific disciplines. See [Mental Performance](https://jalam1001.github.io/human-vitality-healthspan/mental/).
+
+| ID | Functional objective | Status |
+|---|---|---|
+| M.01 | [Memory](https://jalam1001.github.io/human-vitality-healthspan/mental/m-01-memory/) | Published |
+| M.02 | [Attention and Concentration](https://jalam1001.github.io/human-vitality-healthspan/mental/m-02-attention-and-concentration/) | Under development |
+| M.03 | [Learning and Adaptability](https://jalam1001.github.io/human-vitality-healthspan/mental/m-03-learning-and-adaptability/) | Initial research published |
+| M.04 | [Reasoning and Executive Function](https://jalam1001.github.io/human-vitality-healthspan/mental/m-04-reasoning-and-executive-function/) | Under development |
+| M.05 | [Mental Energy and Alertness](https://jalam1001.github.io/human-vitality-healthspan/mental/m-05-mental-energy-and-alertness/) | Under development |
+| M.06 | [Stress and Emotional Regulation](https://jalam1001.github.io/human-vitality-healthspan/mental/m-06-stress-and-emotional-regulation/) | Under development |
+| M.07 | [Sleep and Mental Recovery](https://jalam1001.github.io/human-vitality-healthspan/mental/m-07-sleep-and-mental-recovery/) | Under development |
+| M.08 | [Mood and Psychological Well-being](https://jalam1001.github.io/human-vitality-healthspan/mental/m-08-mood-and-psychological-well-being/) | Under development |
+| M.09 | [Sensory, Motor and Neurological Function](https://jalam1001.github.io/human-vitality-healthspan/mental/m-09-sensory-motor-and-neurological-function/) | Under development |
+| M.10 | [Cognitive Longevity](https://jalam1001.github.io/human-vitality-healthspan/mental/m-10-cognitive-longevity/) | Under development |
+
+M.03 supporting research article — *Reopening the Brain's Learning Windows: Ancient Knowledge Meets Modern Neuroscience*:
+[Short form](https://jalam1001.github.io/human-vitality-healthspan/mental/m-03-learning-and-adaptability/reopening-learning-windows-short.html) · [Long form](https://jalam1001.github.io/human-vitality-healthspan/mental/m-03-learning-and-adaptability/reopening-learning-windows.html) · [References](https://jalam1001.github.io/human-vitality-healthspan/mental/m-03-learning-and-adaptability/reopening-learning-windows.html#references) · [Poster](https://jalam1001.github.io/human-vitality-healthspan/media/images/learning/reopening-learning-windows.png)
+
+Retired v0.1.0 Mental URLs (m-03-cognitive-processing-speed, m-05-learning-and-neuroplasticity, m-06-emotional-and-psychological-well-being, m-07-sensory-and-perceptual-performance, m-08-cognitive-aging-and-neurological-decline) remain as noindex redirect pages.

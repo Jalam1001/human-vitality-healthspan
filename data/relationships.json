@@ -65,61 +65,52 @@
       "target": "MENTAL",
       "type": "is_component_of",
       "evidence_qualifier": "structural",
-      "note": "Capability module of its primary branch.",
+      "note": "Capability module of its primary branch. Identifier remapped to the v0.3.0 Mental Performance functional objectives.",
       "origin": "architecture"
     },
     {
       "id": "R.006",
-      "source": "M.03",
-      "target": "MENTAL",
-      "type": "is_component_of",
-      "evidence_qualifier": "structural",
-      "note": "Capability module of its primary branch.",
-      "origin": "architecture"
-    },
-    {
-      "id": "R.007",
       "source": "M.04",
       "target": "MENTAL",
       "type": "is_component_of",
       "evidence_qualifier": "structural",
-      "note": "Capability module of its primary branch.",
+      "note": "Capability module of its primary branch. Identifier remapped to the v0.3.0 Mental Performance functional objectives.",
       "origin": "architecture"
     },
     {
       "id": "R.008",
-      "source": "M.05",
+      "source": "M.03",
       "target": "MENTAL",
       "type": "is_component_of",
       "evidence_qualifier": "structural",
-      "note": "Capability module of its primary branch.",
+      "note": "Capability module of its primary branch. Identifier remapped to the v0.3.0 Mental Performance functional objectives.",
       "origin": "architecture"
     },
     {
       "id": "R.009",
-      "source": "M.06",
-      "target": "MENTAL",
-      "type": "is_component_of",
-      "evidence_qualifier": "structural",
-      "note": "Capability module of its primary branch.",
-      "origin": "architecture"
-    },
-    {
-      "id": "R.010",
-      "source": "M.07",
-      "target": "MENTAL",
-      "type": "is_component_of",
-      "evidence_qualifier": "structural",
-      "note": "Capability module of its primary branch.",
-      "origin": "architecture"
-    },
-    {
-      "id": "R.011",
       "source": "M.08",
       "target": "MENTAL",
       "type": "is_component_of",
       "evidence_qualifier": "structural",
-      "note": "Capability module of its primary branch.",
+      "note": "Capability module of its primary branch. Identifier remapped to the v0.3.0 Mental Performance functional objectives.",
+      "origin": "architecture"
+    },
+    {
+      "id": "R.010",
+      "source": "M.09",
+      "target": "MENTAL",
+      "type": "is_component_of",
+      "evidence_qualifier": "structural",
+      "note": "Capability module of its primary branch. Identifier remapped to the v0.3.0 Mental Performance functional objectives.",
+      "origin": "architecture"
+    },
+    {
+      "id": "R.011",
+      "source": "M.10",
+      "target": "MENTAL",
+      "type": "is_component_of",
+      "evidence_qualifier": "structural",
+      "note": "Capability module of its primary branch. Identifier remapped to the v0.3.0 Mental Performance functional objectives.",
       "origin": "architecture"
     },
     {
@@ -389,7 +380,7 @@
       "target": "M.02",
       "type": "is_associated_with",
       "evidence_qualifier": "contextual_topic_link",
-      "note": "Contextual navigation link between a supporting topic and a capability module. No scientific relationship or causal claim is asserted in v0.1.0; evidence must be assessed when content is written.",
+      "note": "Contextual navigation link between a supporting topic and a capability module. No scientific relationship or causal claim is asserted in v0.1.0; evidence must be assessed when content is written. Identifier remapped to the v0.3.0 Mental Performance functional objectives.",
       "origin": "editorial_context"
     },
     {
@@ -398,7 +389,7 @@
       "target": "M.02",
       "type": "is_associated_with",
       "evidence_qualifier": "contextual_topic_link",
-      "note": "Contextual navigation link between a supporting topic and a capability module. No scientific relationship or causal claim is asserted in v0.1.0; evidence must be assessed when content is written.",
+      "note": "Contextual navigation link between a supporting topic and a capability module. No scientific relationship or causal claim is asserted in v0.1.0; evidence must be assessed when content is written. Identifier remapped to the v0.3.0 Mental Performance functional objectives.",
       "origin": "editorial_context"
     },
     {
@@ -407,43 +398,34 @@
       "target": "M.02",
       "type": "is_associated_with",
       "evidence_qualifier": "contextual_topic_link",
-      "note": "Contextual navigation link between a supporting topic and a capability module. No scientific relationship or causal claim is asserted in v0.1.0; evidence must be assessed when content is written.",
+      "note": "Contextual navigation link between a supporting topic and a capability module. No scientific relationship or causal claim is asserted in v0.1.0; evidence must be assessed when content is written. Identifier remapped to the v0.3.0 Mental Performance functional objectives.",
       "origin": "editorial_context"
     },
     {
       "id": "R.044",
       "source": "K.15",
-      "target": "M.03",
+      "target": "M.04",
       "type": "is_associated_with",
       "evidence_qualifier": "contextual_topic_link",
-      "note": "Contextual navigation link between a supporting topic and a capability module. No scientific relationship or causal claim is asserted in v0.1.0; evidence must be assessed when content is written.",
+      "note": "Contextual navigation link between a supporting topic and a capability module. No scientific relationship or causal claim is asserted in v0.1.0; evidence must be assessed when content is written. Identifier remapped to the v0.3.0 Mental Performance functional objectives.",
       "origin": "editorial_context"
     },
     {
       "id": "R.045",
       "source": "K.09",
-      "target": "M.03",
+      "target": "M.04",
       "type": "is_associated_with",
       "evidence_qualifier": "contextual_topic_link",
-      "note": "Contextual navigation link between a supporting topic and a capability module. No scientific relationship or causal claim is asserted in v0.1.0; evidence must be assessed when content is written.",
+      "note": "Contextual navigation link between a supporting topic and a capability module. No scientific relationship or causal claim is asserted in v0.1.0; evidence must be assessed when content is written. Identifier remapped to the v0.3.0 Mental Performance functional objectives.",
       "origin": "editorial_context"
     },
     {
       "id": "R.046",
       "source": "K.01",
-      "target": "M.03",
-      "type": "is_associated_with",
-      "evidence_qualifier": "contextual_topic_link",
-      "note": "Contextual navigation link between a supporting topic and a capability module. No scientific relationship or causal claim is asserted in v0.1.0; evidence must be assessed when content is written.",
-      "origin": "editorial_context"
-    },
-    {
-      "id": "R.047",
-      "source": "K.15",
       "target": "M.04",
       "type": "is_associated_with",
       "evidence_qualifier": "contextual_topic_link",
-      "note": "Contextual navigation link between a supporting topic and a capability module. No scientific relationship or causal claim is asserted in v0.1.0; evidence must be assessed when content is written.",
+      "note": "Contextual navigation link between a supporting topic and a capability module. No scientific relationship or causal claim is asserted in v0.1.0; evidence must be assessed when content is written. Identifier remapped to the v0.3.0 Mental Performance functional objectives.",
       "origin": "editorial_context"
     },
     {
@@ -452,169 +434,160 @@
       "target": "M.04",
       "type": "is_associated_with",
       "evidence_qualifier": "contextual_topic_link",
-      "note": "Contextual navigation link between a supporting topic and a capability module. No scientific relationship or causal claim is asserted in v0.1.0; evidence must be assessed when content is written.",
-      "origin": "editorial_context"
-    },
-    {
-      "id": "R.049",
-      "source": "K.09",
-      "target": "M.04",
-      "type": "is_associated_with",
-      "evidence_qualifier": "contextual_topic_link",
-      "note": "Contextual navigation link between a supporting topic and a capability module. No scientific relationship or causal claim is asserted in v0.1.0; evidence must be assessed when content is written.",
+      "note": "Contextual navigation link between a supporting topic and a capability module. No scientific relationship or causal claim is asserted in v0.1.0; evidence must be assessed when content is written. Identifier remapped to the v0.3.0 Mental Performance functional objectives.",
       "origin": "editorial_context"
     },
     {
       "id": "R.050",
       "source": "K.09",
-      "target": "M.05",
+      "target": "M.03",
       "type": "is_associated_with",
       "evidence_qualifier": "contextual_topic_link",
-      "note": "Contextual navigation link between a supporting topic and a capability module. No scientific relationship or causal claim is asserted in v0.1.0; evidence must be assessed when content is written.",
+      "note": "Contextual navigation link between a supporting topic and a capability module. No scientific relationship or causal claim is asserted in v0.1.0; evidence must be assessed when content is written. Identifier remapped to the v0.3.0 Mental Performance functional objectives.",
       "origin": "editorial_context"
     },
     {
       "id": "R.051",
       "source": "K.15",
-      "target": "M.05",
+      "target": "M.03",
       "type": "is_associated_with",
       "evidence_qualifier": "contextual_topic_link",
-      "note": "Contextual navigation link between a supporting topic and a capability module. No scientific relationship or causal claim is asserted in v0.1.0; evidence must be assessed when content is written.",
+      "note": "Contextual navigation link between a supporting topic and a capability module. No scientific relationship or causal claim is asserted in v0.1.0; evidence must be assessed when content is written. Identifier remapped to the v0.3.0 Mental Performance functional objectives.",
       "origin": "editorial_context"
     },
     {
       "id": "R.052",
       "source": "K.07",
-      "target": "M.05",
+      "target": "M.03",
       "type": "is_associated_with",
       "evidence_qualifier": "contextual_topic_link",
-      "note": "Contextual navigation link between a supporting topic and a capability module. No scientific relationship or causal claim is asserted in v0.1.0; evidence must be assessed when content is written.",
+      "note": "Contextual navigation link between a supporting topic and a capability module. No scientific relationship or causal claim is asserted in v0.1.0; evidence must be assessed when content is written. Identifier remapped to the v0.3.0 Mental Performance functional objectives.",
       "origin": "editorial_context"
     },
     {
       "id": "R.053",
       "source": "K.15",
-      "target": "M.06",
+      "target": "M.08",
       "type": "is_associated_with",
       "evidence_qualifier": "contextual_topic_link",
-      "note": "Contextual navigation link between a supporting topic and a capability module. No scientific relationship or causal claim is asserted in v0.1.0; evidence must be assessed when content is written.",
+      "note": "Contextual navigation link between a supporting topic and a capability module. No scientific relationship or causal claim is asserted in v0.1.0; evidence must be assessed when content is written. Identifier remapped to the v0.3.0 Mental Performance functional objectives.",
       "origin": "editorial_context"
     },
     {
       "id": "R.054",
       "source": "K.14",
-      "target": "M.06",
+      "target": "M.08",
       "type": "is_associated_with",
       "evidence_qualifier": "contextual_topic_link",
-      "note": "Contextual navigation link between a supporting topic and a capability module. No scientific relationship or causal claim is asserted in v0.1.0; evidence must be assessed when content is written.",
+      "note": "Contextual navigation link between a supporting topic and a capability module. No scientific relationship or causal claim is asserted in v0.1.0; evidence must be assessed when content is written. Identifier remapped to the v0.3.0 Mental Performance functional objectives.",
       "origin": "editorial_context"
     },
     {
       "id": "R.055",
       "source": "K.09",
-      "target": "M.06",
+      "target": "M.08",
       "type": "is_associated_with",
       "evidence_qualifier": "contextual_topic_link",
-      "note": "Contextual navigation link between a supporting topic and a capability module. No scientific relationship or causal claim is asserted in v0.1.0; evidence must be assessed when content is written.",
+      "note": "Contextual navigation link between a supporting topic and a capability module. No scientific relationship or causal claim is asserted in v0.1.0; evidence must be assessed when content is written. Identifier remapped to the v0.3.0 Mental Performance functional objectives.",
       "origin": "editorial_context"
     },
     {
       "id": "R.056",
       "source": "K.10",
-      "target": "M.06",
+      "target": "M.08",
       "type": "is_associated_with",
       "evidence_qualifier": "contextual_topic_link",
-      "note": "Contextual navigation link between a supporting topic and a capability module. No scientific relationship or causal claim is asserted in v0.1.0; evidence must be assessed when content is written.",
+      "note": "Contextual navigation link between a supporting topic and a capability module. No scientific relationship or causal claim is asserted in v0.1.0; evidence must be assessed when content is written. Identifier remapped to the v0.3.0 Mental Performance functional objectives.",
       "origin": "editorial_context"
     },
     {
       "id": "R.057",
       "source": "K.12",
-      "target": "M.06",
+      "target": "M.08",
       "type": "is_associated_with",
       "evidence_qualifier": "contextual_topic_link",
-      "note": "Contextual navigation link between a supporting topic and a capability module. No scientific relationship or causal claim is asserted in v0.1.0; evidence must be assessed when content is written.",
+      "note": "Contextual navigation link between a supporting topic and a capability module. No scientific relationship or causal claim is asserted in v0.1.0; evidence must be assessed when content is written. Identifier remapped to the v0.3.0 Mental Performance functional objectives.",
       "origin": "editorial_context"
     },
     {
       "id": "R.058",
       "source": "K.16",
-      "target": "M.06",
+      "target": "M.08",
       "type": "is_associated_with",
       "evidence_qualifier": "contextual_topic_link",
-      "note": "Contextual navigation link between a supporting topic and a capability module. No scientific relationship or causal claim is asserted in v0.1.0; evidence must be assessed when content is written.",
+      "note": "Contextual navigation link between a supporting topic and a capability module. No scientific relationship or causal claim is asserted in v0.1.0; evidence must be assessed when content is written. Identifier remapped to the v0.3.0 Mental Performance functional objectives.",
       "origin": "editorial_context"
     },
     {
       "id": "R.059",
       "source": "K.10",
-      "target": "M.07",
+      "target": "M.09",
       "type": "is_associated_with",
       "evidence_qualifier": "contextual_topic_link",
-      "note": "Contextual navigation link between a supporting topic and a capability module. No scientific relationship or causal claim is asserted in v0.1.0; evidence must be assessed when content is written.",
+      "note": "Contextual navigation link between a supporting topic and a capability module. No scientific relationship or causal claim is asserted in v0.1.0; evidence must be assessed when content is written. Identifier remapped to the v0.3.0 Mental Performance functional objectives.",
       "origin": "editorial_context"
     },
     {
       "id": "R.060",
       "source": "K.12",
-      "target": "M.07",
+      "target": "M.09",
       "type": "is_associated_with",
       "evidence_qualifier": "contextual_topic_link",
-      "note": "Contextual navigation link between a supporting topic and a capability module. No scientific relationship or causal claim is asserted in v0.1.0; evidence must be assessed when content is written.",
+      "note": "Contextual navigation link between a supporting topic and a capability module. No scientific relationship or causal claim is asserted in v0.1.0; evidence must be assessed when content is written. Identifier remapped to the v0.3.0 Mental Performance functional objectives.",
       "origin": "editorial_context"
     },
     {
       "id": "R.061",
       "source": "K.01",
-      "target": "M.07",
+      "target": "M.09",
       "type": "is_associated_with",
       "evidence_qualifier": "contextual_topic_link",
-      "note": "Contextual navigation link between a supporting topic and a capability module. No scientific relationship or causal claim is asserted in v0.1.0; evidence must be assessed when content is written.",
+      "note": "Contextual navigation link between a supporting topic and a capability module. No scientific relationship or causal claim is asserted in v0.1.0; evidence must be assessed when content is written. Identifier remapped to the v0.3.0 Mental Performance functional objectives.",
       "origin": "editorial_context"
     },
     {
       "id": "R.062",
       "source": "K.01",
-      "target": "M.08",
+      "target": "M.10",
       "type": "is_associated_with",
       "evidence_qualifier": "contextual_topic_link",
-      "note": "Contextual navigation link between a supporting topic and a capability module. No scientific relationship or causal claim is asserted in v0.1.0; evidence must be assessed when content is written.",
+      "note": "Contextual navigation link between a supporting topic and a capability module. No scientific relationship or causal claim is asserted in v0.1.0; evidence must be assessed when content is written. Identifier remapped to the v0.3.0 Mental Performance functional objectives.",
       "origin": "editorial_context"
     },
     {
       "id": "R.063",
       "source": "K.05",
-      "target": "M.08",
+      "target": "M.10",
       "type": "is_associated_with",
       "evidence_qualifier": "contextual_topic_link",
-      "note": "Contextual navigation link between a supporting topic and a capability module. No scientific relationship or causal claim is asserted in v0.1.0; evidence must be assessed when content is written.",
+      "note": "Contextual navigation link between a supporting topic and a capability module. No scientific relationship or causal claim is asserted in v0.1.0; evidence must be assessed when content is written. Identifier remapped to the v0.3.0 Mental Performance functional objectives.",
       "origin": "editorial_context"
     },
     {
       "id": "R.064",
       "source": "K.09",
-      "target": "M.08",
+      "target": "M.10",
       "type": "is_associated_with",
       "evidence_qualifier": "contextual_topic_link",
-      "note": "Contextual navigation link between a supporting topic and a capability module. No scientific relationship or causal claim is asserted in v0.1.0; evidence must be assessed when content is written.",
+      "note": "Contextual navigation link between a supporting topic and a capability module. No scientific relationship or causal claim is asserted in v0.1.0; evidence must be assessed when content is written. Identifier remapped to the v0.3.0 Mental Performance functional objectives.",
       "origin": "editorial_context"
     },
     {
       "id": "R.065",
       "source": "K.15",
-      "target": "M.08",
+      "target": "M.10",
       "type": "is_associated_with",
       "evidence_qualifier": "contextual_topic_link",
-      "note": "Contextual navigation link between a supporting topic and a capability module. No scientific relationship or causal claim is asserted in v0.1.0; evidence must be assessed when content is written.",
+      "note": "Contextual navigation link between a supporting topic and a capability module. No scientific relationship or causal claim is asserted in v0.1.0; evidence must be assessed when content is written. Identifier remapped to the v0.3.0 Mental Performance functional objectives.",
       "origin": "editorial_context"
     },
     {
       "id": "R.066",
       "source": "K.02",
-      "target": "M.08",
+      "target": "M.10",
       "type": "is_associated_with",
       "evidence_qualifier": "contextual_topic_link",
-      "note": "Contextual navigation link between a supporting topic and a capability module. No scientific relationship or causal claim is asserted in v0.1.0; evidence must be assessed when content is written.",
+      "note": "Contextual navigation link between a supporting topic and a capability module. No scientific relationship or causal claim is asserted in v0.1.0; evidence must be assessed when content is written. Identifier remapped to the v0.3.0 Mental Performance functional objectives.",
       "origin": "editorial_context"
     },
     {
@@ -943,11 +916,11 @@
     },
     {
       "id": "R.103",
-      "source": "M.08",
+      "source": "M.10",
       "target": "P.09",
       "type": "is_associated_with",
       "evidence_qualifier": "contextual_topic_link",
-      "note": "Contextual navigation link between capability modules. No scientific relationship is asserted in v0.1.0.",
+      "note": "Contextual navigation link between capability modules. No scientific relationship is asserted in v0.1.0. Identifier remapped to the v0.3.0 Mental Performance functional objectives.",
       "origin": "editorial_context"
     },
     {
@@ -979,20 +952,20 @@
     },
     {
       "id": "R.107",
-      "source": "M.05",
+      "source": "M.03",
       "target": "M.01",
       "type": "is_associated_with",
       "evidence_qualifier": "contextual_topic_link",
-      "note": "Contextual navigation link between capability modules. No scientific relationship is asserted in v0.1.0.",
+      "note": "Contextual navigation link between capability modules. No scientific relationship is asserted in v0.1.0. Identifier remapped to the v0.3.0 Mental Performance functional objectives.",
       "origin": "editorial_context"
     },
     {
       "id": "R.108",
-      "source": "M.03",
+      "source": "M.04",
       "target": "M.02",
       "type": "is_associated_with",
       "evidence_qualifier": "contextual_topic_link",
-      "note": "Contextual navigation link between capability modules. No scientific relationship is asserted in v0.1.0.",
+      "note": "Contextual navigation link between capability modules. No scientific relationship is asserted in v0.1.0. Identifier remapped to the v0.3.0 Mental Performance functional objectives.",
       "origin": "editorial_context"
     },
     {
@@ -1016,19 +989,19 @@
     {
       "id": "R.111",
       "source": "A.01",
-      "target": "M.08",
+      "target": "M.10",
       "type": "has_practical_resource",
       "evidence_qualifier": "existing_resource_link",
-      "note": "Existing application or resource by the project owner, linked for exploration.",
+      "note": "Existing application or resource by the project owner, linked for exploration. Identifier remapped to the v0.3.0 Mental Performance functional objectives.",
       "origin": "existing_application"
     },
     {
       "id": "R.112",
       "source": "A.02",
-      "target": "M.07",
+      "target": "M.09",
       "type": "has_practical_resource",
       "evidence_qualifier": "existing_resource_link",
-      "note": "Existing application or resource by the project owner, linked for exploration.",
+      "note": "Existing application or resource by the project owner, linked for exploration. Identifier remapped to the v0.3.0 Mental Performance functional objectives.",
       "origin": "existing_application"
     },
     {
@@ -1037,7 +1010,7 @@
       "target": "M.02",
       "type": "has_practical_resource",
       "evidence_qualifier": "existing_resource_link",
-      "note": "Existing application or resource by the project owner, linked for exploration.",
+      "note": "Existing application or resource by the project owner, linked for exploration. Identifier remapped to the v0.3.0 Mental Performance functional objectives.",
       "origin": "existing_application"
     },
     {
@@ -1061,10 +1034,10 @@
     {
       "id": "R.116",
       "source": "A.04",
-      "target": "M.06",
+      "target": "M.08",
       "type": "has_practical_resource",
       "evidence_qualifier": "existing_resource_link",
-      "note": "Existing application or resource by the project owner, linked for exploration.",
+      "note": "Existing application or resource by the project owner, linked for exploration. Identifier remapped to the v0.3.0 Mental Performance functional objectives.",
       "origin": "existing_application"
     },
     {
@@ -1123,11 +1096,11 @@
     },
     {
       "id": "R.123",
-      "source": "M.08",
+      "source": "M.10",
       "target": "M.01",
       "type": "is_associated_with",
       "evidence_qualifier": "contextual_topic_link",
-      "note": "Contextual navigation link added in v0.2.0 (M.01 integration).",
+      "note": "Contextual navigation link added in v0.2.0 (M.01 integration). Identifier remapped to the v0.3.0 Mental Performance functional objectives.",
       "origin": "editorial"
     },
     {
@@ -1165,6 +1138,132 @@
       "evidence_qualifier": "structural",
       "note": "Publication (representation) of capability module M.01.",
       "origin": "architecture"
+    },
+    {
+      "id": "R.128",
+      "source": "M.05",
+      "target": "MENTAL",
+      "type": "is_component_of",
+      "evidence_qualifier": "structural",
+      "note": "Functional objective of the Mental Performance branch.",
+      "origin": "architecture"
+    },
+    {
+      "id": "R.129",
+      "source": "M.06",
+      "target": "MENTAL",
+      "type": "is_component_of",
+      "evidence_qualifier": "structural",
+      "note": "Functional objective of the Mental Performance branch.",
+      "origin": "architecture"
+    },
+    {
+      "id": "R.130",
+      "source": "M.07",
+      "target": "MENTAL",
+      "type": "is_component_of",
+      "evidence_qualifier": "structural",
+      "note": "Functional objective of the Mental Performance branch.",
+      "origin": "architecture"
+    },
+    {
+      "id": "R.131",
+      "source": "M.03.R1",
+      "target": "M.03",
+      "type": "is_component_of",
+      "evidence_qualifier": "structural",
+      "note": "Supporting research article (representation) of functional objective M.03.",
+      "origin": "architecture"
+    },
+    {
+      "id": "R.132",
+      "source": "M.03.R2",
+      "target": "M.03",
+      "type": "is_component_of",
+      "evidence_qualifier": "structural",
+      "note": "Supporting research article (representation) of functional objective M.03.",
+      "origin": "architecture"
+    },
+    {
+      "id": "R.133",
+      "source": "K.01",
+      "target": "M.05",
+      "type": "is_associated_with",
+      "evidence_qualifier": "contextual_topic_link",
+      "note": "Contextual navigation link added in v0.3.0 (Mental Performance refactoring).",
+      "origin": "editorial"
+    },
+    {
+      "id": "R.134",
+      "source": "K.05",
+      "target": "M.05",
+      "type": "is_associated_with",
+      "evidence_qualifier": "contextual_topic_link",
+      "note": "Contextual navigation link added in v0.3.0 (Mental Performance refactoring).",
+      "origin": "editorial"
+    },
+    {
+      "id": "R.135",
+      "source": "A.03",
+      "target": "M.05",
+      "type": "has_practical_resource",
+      "evidence_qualifier": "contextual_topic_link",
+      "note": "Contextual navigation link added in v0.3.0 (Mental Performance refactoring).",
+      "origin": "editorial"
+    },
+    {
+      "id": "R.136",
+      "source": "K.14",
+      "target": "M.06",
+      "type": "is_associated_with",
+      "evidence_qualifier": "contextual_topic_link",
+      "note": "Contextual navigation link added in v0.3.0 (Mental Performance refactoring).",
+      "origin": "editorial"
+    },
+    {
+      "id": "R.137",
+      "source": "A.04",
+      "target": "M.06",
+      "type": "has_practical_resource",
+      "evidence_qualifier": "contextual_topic_link",
+      "note": "Contextual navigation link added in v0.3.0 (Mental Performance refactoring).",
+      "origin": "editorial"
+    },
+    {
+      "id": "R.138",
+      "source": "A.05",
+      "target": "M.06",
+      "type": "has_practical_resource",
+      "evidence_qualifier": "contextual_topic_link",
+      "note": "Contextual navigation link added in v0.3.0 (Mental Performance refactoring).",
+      "origin": "editorial"
+    },
+    {
+      "id": "R.139",
+      "source": "K.15",
+      "target": "M.07",
+      "type": "is_associated_with",
+      "evidence_qualifier": "contextual_topic_link",
+      "note": "Contextual navigation link added in v0.3.0 (Mental Performance refactoring).",
+      "origin": "editorial"
+    },
+    {
+      "id": "R.140",
+      "source": "M.03",
+      "target": "M.08",
+      "type": "is_associated_with",
+      "evidence_qualifier": "contextual_topic_link",
+      "note": "Contextual navigation link added in v0.3.0 (Mental Performance refactoring).",
+      "origin": "editorial"
+    },
+    {
+      "id": "R.141",
+      "source": "M.03",
+      "target": "M.09",
+      "type": "is_associated_with",
+      "evidence_qualifier": "contextual_topic_link",
+      "note": "Contextual navigation link added in v0.3.0 (Mental Performance refactoring).",
+      "origin": "editorial"
     }
   ]
 }

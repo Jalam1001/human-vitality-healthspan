@@ -21,7 +21,7 @@ def home():
 <section aria-labelledby="explore">
 <h2 id="explore">Explore the two primary branches</h2>
 <div class="entry-points">
-  <a class="entry mental" href="mental/"><span class="eyebrow" style="color:#e3e4f7">Primary branch 1</span><h3>Mental Performance</h3><p>Memory, attention, processing speed, reasoning, learning, emotional well-being, perception and cognitive aging.</p><span class="cta">Enter Mental Performance →</span></a>
+  <a class="entry mental" href="mental/"><span class="eyebrow" style="color:#e3e4f7">Primary branch 1</span><h3>Mental Performance</h3><p>Ten functional objectives: memory, attention, learning, reasoning, mental energy, stress regulation, sleep, mood, neurological function and cognitive longevity.</p><span class="cta">Enter Mental Performance →</span></a>
   <a class="entry physical" href="physical/"><span class="eyebrow" style="color:#dcf1ec">Primary branch 2</span><h3>Physical Performance</h3><p>Strength, power, muscle and bone, endurance, mobility, balance, metabolism, recovery and functional independence.</p><span class="cta">Enter Physical Performance →</span></a>
 </div>
 <nav aria-label="Navigation tools"><p class="eyebrow">Navigation tools</p>

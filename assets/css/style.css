@@ -225,3 +225,23 @@ caption{text-align:left;font-weight:600;margin-bottom:.3rem}
 .video-embed{position:relative;aspect-ratio:16/9;width:100%;max-width:960px;background:#000;border-radius:12px;overflow:hidden}
 .video-embed iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .video-meta{margin-top:.6rem;font-size:.95rem}
+
+/* v0.3.0 — Mental Performance functional objectives and M.03 supporting research article */
+.objectives-grid .objective-card p{margin:.35rem 0}
+.objectives-grid .card-links{font-size:.92rem}
+.core-questions li{margin:.25rem 0}
+.future-areas li{margin:.25rem 0}
+.mental-objectives-nav{border:1px solid #d9dde3;border-radius:12px;padding:.6rem 1rem;margin:1rem 0;background:#f8f9fc}
+.mental-objectives-nav ol{columns:2;column-gap:1.5rem;margin:.3rem 0;padding-left:1.4rem}
+.mental-objectives-nav li{margin:.2rem 0;break-inside:avoid}
+.mental-objectives-nav a[aria-current="page"]{font-weight:700}
+.mental-objectives-nav .node-id{margin-right:.35rem}
+@media (max-width:40rem){.mental-objectives-nav ol{columns:1}}
+.research-feature{display:grid;grid-template-columns:minmax(0,16rem) minmax(0,1fr);gap:1.2rem;align-items:start;border:1px solid #d9dde3;border-left:4px solid #343a8f;border-radius:12px;padding:1rem}
+.research-feature .research-poster{margin:0;max-width:16rem}
+.research-text h3{margin-top:0}
+@media (max-width:40rem){.research-feature{grid-template-columns:1fr}.research-feature .research-poster{max-width:22rem;margin:0 auto}}
+.crosslink-research h3{margin-top:0}
+.article-references{margin-top:2rem;border-top:2px solid #d9dde3;padding-top:.5rem}
+.hv-references ol{padding-left:1.6rem}
+.hv-publication{max-width:100%}

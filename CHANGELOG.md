@@ -2,6 +2,23 @@
 
 All notable changes to Human Vitality are documented here.
 
+## [0.3.0] — 2026-12-21
+
+Mental Performance domain refactoring into ten action-oriented functional objectives, and publication of the M.03 supporting research article.
+
+### Changed
+- Mental Performance landing page (/mental/) rewritten as a comprehensive introduction: purpose and organization around brain functionalities and practical problems, the six core questions, all ten functional objectives M.01–M.10 with descriptions, status badges and links, expandability, and the eight supporting research areas/intervention modalities (not primary navigation categories).
+- Mental Performance reorganized: M.01 Memory (preserved) · M.02 Attention and Concentration · M.03 Learning and Adaptability · M.04 Reasoning and Executive Function · M.05 Mental Energy and Alertness · M.06 Stress and Emotional Regulation · M.07 Sleep and Mental Recovery · M.08 Mood and Psychological Well-being · M.09 Sensory, Motor and Neurological Function · M.10 Cognitive Longevity.
+- Mental scaffolds use the standard six-part functional section architecture; undeveloped sections are marked Under development, noindex, follow, excluded from the sitemap, and contain no speculative action plans.
+- Metadata (data/nodes.json, data/relationships.json) updated; v0.1.0 mental identifiers remapped; Knowledge Map, Master Index and Search list the ten objectives.
+- Front page Mental Performance descriptions updated (two primary branches unchanged). Physical Performance pages and M.01 Memory pages unchanged.
+
+### Added
+- M.03 supporting research article *Reopening the Brain's Learning Windows: Ancient Knowledge Meets Modern Neuroscience*: short form, long form with the canonical references at #references, and poster (stored once), generated from approved sources in content/m-03/.
+- Cross-links from M.08 and M.09 to the M.03 article (short form, long form, references).
+- Compatibility redirects for retired v0.1.0 Mental URLs.
+- Templates: templates/mental-functional-section.html, templates/research-article-architecture.md.
+
 ## [0.2.1] — 2026-12-18
 
 M.01 Memory educational video integration.

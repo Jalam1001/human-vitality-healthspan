@@ -1,4 +1,4 @@
-# Architecture — Human Vitality v0.1.0
+# Architecture — Human Vitality (current: v0.3.0)
 
 ## 1. Concept
 
@@ -6,7 +6,7 @@ The knowledge network is the primary work; the static website is its navigable r
 
 ```
             Human Vitality (HV.00, front page)
-            ├── Mental Performance (MENTAL) ── M.01 … M.08
+            ├── Mental Performance (MENTAL) ── M.01 … M.10 (functional objectives, v0.3.0)
             ├── Physical Performance (PHYSICAL) ── P.01 … P.09
             └── Supporting infrastructure
                  ├── Shared Supporting Knowledge (KNOWLEDGE) ── K.01 … K.16
@@ -23,7 +23,7 @@ Only Mental Performance and Physical Performance are primary subject branches. S
 |---|---|---|
 | Root | `HV.00` | `/` |
 | Primary branch | `MENTAL`, `PHYSICAL` | `/mental/`, `/physical/` |
-| Capability module | `M.01`–`M.08`, `P.01`–`P.09` | `/mental/m-01-memory/`, `/physical/p-01-muscular-strength/` |
+| Capability module / functional objective | `M.01`–`M.10`, `P.01`–`P.09` | `/mental/m-01-memory/`, `/physical/p-01-muscular-strength/` |
 | Supporting collection / node | `KNOWLEDGE`, `K.01`–`K.16` | `/knowledge/`, `/knowledge/k-01-mitochondrial-biology-and-bioenergetics/` |
 | Research / Applications | `RESEARCH`, `APPLICATIONS`, `A.nn` | `/research/`, `/applications/`, external URL for existing apps |
 | Navigation | `NAV.INDEX`, `NAV.MAP`, `NAV.SEARCH`, `NAV.EVIDENCE` | `/navigation/`, `/navigation/knowledge-map.html`, … |
@@ -117,3 +117,28 @@ M.01 — Memory is the first published module. Its approved sources are stored v
 In metadata, M.01 remains the single conceptual Knowledge Map node (`publications` lists its representations);
 the four publications are `module_publication` nodes with `parent_node: "M.01"`, indexed by Search, the Master
 Index and `sitemap.xml` but not drawn as separate map nodes. See `templates/module-publication-architecture.md`.
+
+## Mental Performance refactoring (v0.3.0)
+
+Mental Performance is an action-oriented knowledge system organized around ten functional objectives (M.01–M.10), each answering six questions:
+what is the functionality; what affects, impairs or degrades it; how to assess current performance; what actions maintain, improve or restore it;
+how to measure improvement; and where to find additional scientific information. M.01 — Memory is the reference implementation.
+
+Standard six-part functional section (Mental Performance scaffolds M.02–M.10): 1. Functional introduction · 2. Factors affecting performance ·
+3. Assessment (validated clinical assessments distinguished from educational games and experimental self-assessments) · 4. Action plan (independent daily
+practices distinguished from clinician-supervised treatments and investigational therapies) · 5. Progress evaluation · 6. Supporting knowledge.
+Undeveloped sections stay noindex, follow and out of sitemap.xml, and carry no speculative action plans. Physical Performance keeps its seven-section template.
+
+Supporting research articles attached to a functional section use a short form / long form pair (see templates/research-article-architecture.md).
+M.03 — Learning and Adaptability publishes *Reopening the Brain's Learning Windows*: short form reopening-learning-windows-short.html, long form
+reopening-learning-windows.html with the single canonical bibliography at #references; approved sources are stored verbatim in content/m-03/
+and the poster once in media/images/learning/. scripts/build_mental.py (invoked by scripts/build.py) generates the Mental landing page,
+M.02–M.10, the article pages and the redirect pages, and scripts/validate.py verifies verbatim preservation.
+
+Identifier mapping from v0.1.0/v0.2.x (requested by the v0.3.0 refactoring PRD): old M.03 Cognitive Processing Speed → Mental Performance overview;
+old M.05 Learning and Neuroplasticity → M.03 Learning and Adaptability; old M.06 Emotional and Psychological Well-being → M.08 Mood and Psychological
+Well-being (and M.06 Stress and Emotional Regulation); old M.07 Sensory and Perceptual Performance → M.09; old M.08 Cognitive Aging and Neurological
+Decline → M.10 Cognitive Longevity. Old URLs serve static redirect pages (meta refresh, noindex, follow, canonical to the new page, clickable link).
+
+scripts/build.py keeps physical/ and the M.01 Memory pages byte-identical to the committed versions on every rebuild, and keeps the committed
+header search-label ids so rebuilds are deterministic.
