@@ -5,7 +5,7 @@ This guide is written for human authors and for future AI agents maintaining Hum
 ## Golden rules
 
 1. `data/nodes.json` and `data/relationships.json` are the source of truth.
-2. Never reuse, renumber or delete a permanent identifier. Preserve URLs; add redirects if restructuring (see ARCHITECTURE.md).
+2. Never reuse, renumber or delete a permanent identifier. Preserve URLs; add redirects if restructuring (see ARCHITECTURE.md). The one approved exception is the one-time renumbering of the Mental Performance domain in v0.3.0 (see below).
 3. Do not invent scientific content to fill sections. Leave **Under development** markers until reviewed content exists.
 4. Qualify every scientific relationship with an evidence qualifier, assessed per outcome. Never present an association as causation.
 5. Keep placeholder pages `noindex, follow` and out of the sitemap until they contain substantive content.
@@ -79,3 +79,11 @@ Automatic: `python3 scripts/build.py` regenerates branch pages, node pages, the 
 - Supporting research areas (metabolic psychiatry and brain energetics, breathwork, relaxation response, mindfulness, experience-dependent neuroplasticity, psychedelic-assisted therapeutic research, cognitive training and rehabilitation, psychometrics) are supporting modalities linked from functional sections, not primary navigation categories.
 - Supporting research articles: follow templates/research-article-architecture.md. Store approved sources verbatim in content/<module>/, keep one canonical bibliography (normally at #references in the long form), store each poster once, and do not publish PDF versions.
 - Keep redirect pages for retired URLs; do not delete them.
+
+## Approved one-time renumbering of Mental Performance (v0.3.0)
+
+In v0.3.0 the project owner approved a one-time renumbering of the Mental Performance domain, from the eight v0.1.0 modules to the ten functional objectives M.01–M.10. This was an explicit, approved exception to golden rule 2 and does not set a precedent for future renumbering.
+
+- The exact mapping from the old identifiers to the new functional objectives is recorded in ARCHITECTURE.md ("Mental Performance refactoring (v0.3.0)").
+- Backward-compatible redirect pages are retained at every retired v0.1.0 Mental URL (m-03-cognitive-processing-speed, m-05-learning-and-neuroplasticity, m-06-emotional-and-psychological-well-being, m-07-sensory-and-perceptual-performance, m-08-cognitive-aging-and-neurological-decline). Do not delete them.
+- Since v0.3.1, all navigation labels and links across the site use the current M.01–M.10 identifiers and URLs. scripts/validate.py flags any outdated v0.1.0 Mental label or URL outside the redirect pages.

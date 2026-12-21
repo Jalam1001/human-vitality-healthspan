@@ -92,8 +92,6 @@ for p,x in parsed.items():
     if x.meta.get('og:url') and x.canonical and x.meta['og:url']!=x.canonical: errors.append(f'{name}: og:url != canonical')
     if name=='mental/m-01-memory/theory.html' and x.h1==2:
         warnings.append(f'{name}: 2 h1 elements — present in the approved source (references section uses <h1>); preserved verbatim')
-    elif name=='mental/m-03-learning-and-adaptability/reopening-learning-windows.html' and x.h1==2:
-        warnings.append(f'{name}: 2 h1 elements — the approved references source uses <h1> for its title; preserved verbatim')
     elif x.h1!=1: errors.append(f'{name}: {x.h1} h1 elements')
     if x.lang!='en': errors.append(f'{name}: html lang')
     if not x.jsonld: errors.append(f'{name}: missing JSON-LD')
@@ -186,7 +184,30 @@ short_h = m03['reopening-learning-windows-short.html'].read_text(encoding='utf-8
 long_h = m03['reopening-learning-windows.html'].read_text(encoding='utf-8') if m03['reopening-learning-windows.html'].exists() else ''
 if _body('short') not in short_h: errors.append('M.03 short form: supplied content not preserved verbatim')
 if _body('long') not in long_h: errors.append('M.03 long form: supplied content not preserved verbatim')
-if _body('references') not in long_h: errors.append('M.03 long form: supplied references not preserved verbatim')
+_rb = _body('references')
+_rb_expected = _rb.replace('<h1>', '<h2 id="references">', 1).replace('</h1>', '</h2>', 1)  # v0.3.1 heading normalization
+if _rb_expected not in long_h: errors.append('M.03 long form: supplied references not preserved (apart from the approved h1->h2 heading tag change)')
+_lf = ROOT/'mental/m-03-learning-and-adaptability/reopening-learning-windows.html'
+if _lf.exists():
+    _h = _lf.read_text()
+    if _h.count('<h1') != 1: errors.append(f'M.03 long form: expected exactly one h1, found {_h.count("<h1")}')
+    if '<h2 id="references">' not in _h: errors.append('M.03 long form: references title is not <h2 id="references">')
+# v0.3.1: no outdated v0.1.0 Mental labels/URLs outside redirect pages; footer version consistent
+OLD_URLS = ['m-03-cognitive-processing-speed', 'm-05-learning-and-neuroplasticity', 'm-06-emotional-and-psychological-well-being',
+            'm-07-sensory-and-perceptual-performance', 'm-08-cognitive-aging-and-neurological-decline']
+OLD_LABELS = ['Cognitive Processing Speed', 'Learning and Neuroplasticity', 'Emotional and Psychological Well-being',
+              'Sensory and Perceptual Performance', 'Cognitive Aging and Neurological Decline']
+for p_ in pages:
+    nm = p_.relative_to(ROOT).as_posix()
+    if nm in REDIRECTS: continue
+    h_ = p_.read_text()
+    for o in OLD_URLS + OLD_LABELS:
+        if o in h_: errors.append(f'{nm}: outdated Mental Performance reference "{o}"')
+t_ = (ROOT/'data/nodes.json').read_text()
+for o in OLD_URLS + OLD_LABELS:
+    if o in t_: errors.append(f'data/nodes.json: outdated Mental Performance reference "{o}"')
+for p_ in pages:
+    if 'Version 0.3.1' not in p_.read_text(): errors.append(f'{p_.relative_to(ROOT)}: footer does not show Version 0.3.1')
 if 'id="references"' not in long_h: errors.append('M.03 long form: missing #references anchor')
 if 'reopening-learning-windows.html#references' not in short_h: errors.append('M.03 short form: missing direct references link')
 if 'href="reopening-learning-windows.html"' not in short_h: errors.append('M.03 short form: missing long-form link')

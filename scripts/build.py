@@ -92,7 +92,7 @@ def footer(rel):
       </ul>
     </nav>
     <p class="disclaimer"><strong>Educational disclaimer:</strong> Human Vitality is an educational and research resource. It is not a substitute for individualized medical diagnosis, advice or treatment. Consult a qualified health professional about personal health decisions.</p>
-    <p>© 2026 {AUTHOR}. Version 0.2.0 — M.01 Memory published; knowledge architecture and navigational infrastructure. <a href="https://github.com/Jalam1001/human-vitality-healthspan">Source on GitHub</a></p>
+    <p>© 2026 {AUTHOR}. Version 0.3.1 — Mental Performance maintenance release. <a href="https://github.com/Jalam1001/human-vitality-healthspan">Source on GitHub</a></p>
   </div>
 </footer>'''
 
@@ -513,7 +513,6 @@ def main():
     import build_m01; build_m01.build_all()
     import build_mental; build_mental.build_all()
     preserve_header_ids()
-    restore_preserved_pages()
     build_master_index(); build_sitemap()
     print(f"built {len(written)} pages + sitemap.xml")
 

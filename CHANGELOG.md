@@ -2,6 +2,19 @@
 
 All notable changes to Human Vitality are documented here.
 
+## [0.3.1] — 2026-12-21
+
+Minor maintenance release.
+
+### Fixed
+- M.03 long-form article (reopening-learning-windows.html): the references title, supplied as <h1> in the approved references source, is now rendered as <h2 id="references">, so the page has exactly one <h1>. The duplicate site heading "Scientific and Historical References" above it was removed. The heading text and all references content are unchanged; the approved source in content/m-03/ is kept verbatim. scripts/validate.py now requires exactly one <h1> on this page and verifies the references apart from this heading-tag change.
+- Outdated v0.1.0 Mental Performance labels and links updated to the v0.3.0 objectives: on the M.01 Memory overview ("M.05 Learning and Neuroplasticity" → "M.03 Learning and Adaptability"; "M.08 Cognitive Aging and Neurological Decline" → "M.10 Cognitive Longevity"), on P.09 and in the Physical Performance previous/next navigation. The backward-compatible redirect pages for the five retired v0.1.0 Mental URLs are retained.
+- Footer version updated consistently to Version 0.3.1 on every page (it previously still read 0.2.0). The v0.3.0 safeguard that froze physical/ and the M.01 pages during rebuilds was removed so these maintenance updates apply.
+
+### Changed
+- CONTRIBUTING.md acknowledges the approved one-time renumbering of Mental Performance in v0.3.0, references the mapping in ARCHITECTURE.md, and records the policy of retaining backward-compatible redirects.
+- scripts/validate.py checks for outdated v0.1.0 Mental labels/URLs outside the redirect pages and for the Version 0.3.1 footer on every page.
+
 ## [0.3.0] — 2026-12-21
 
 Mental Performance domain refactoring into ten action-oriented functional objectives, and publication of the M.03 supporting research article.

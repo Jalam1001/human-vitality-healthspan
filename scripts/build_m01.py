@@ -128,7 +128,7 @@ def build_landing():
     def rl(i):
         o = B.BY[i]; return f'<li><a href="{B.link(rel,o)}"><span class="node-id">{i}</span>{E(o["title"])}</a></li>'
     supporting = ["K.01","K.02","K.03","K.05","K.08","K.09","K.15"]
-    modules = None  # v0.3.0: keep the originally published related-module links (their old URLs now redirect)
+    modules = None  # v0.3.1: related-module links use the v0.3.0 Mental Performance objectives
     parts = [
       '<p class="eyebrow">Mental Performance · Capability module</p>',
       '<h1><span class="node-id">M.01</span>Memory</h1>',
@@ -157,7 +157,7 @@ def build_landing():
       '<li><a class="ext" rel="noopener" href="https://jalam1001.github.io/memory-in-old-age/"><span class="node-id">A.01</span>Memory in Old Age</a> — existing interactive memory website by Javed Alam (independent project).</li></ul></section>',
       '<section aria-labelledby="related-knowledge"><h2 id="related-knowledge">Related knowledge</h2>'
       '<h3>Supporting knowledge nodes</h3><ul class="related-list">' + "".join(rl(i) for i in supporting) + '</ul>'
-      '<h3>Related capability modules</h3><ul class="related-list"><li><a href="../m-05-learning-and-neuroplasticity/"><span class="node-id">M.05</span>Learning and Neuroplasticity</a></li><li><a href="../m-08-cognitive-aging-and-neurological-decline/"><span class="node-id">M.08</span>Cognitive Aging and Neurological Decline</a></li></ul>'
+      '<h3>Related capability modules</h3><ul class="related-list"><li><a href="../m-03-learning-and-adaptability/"><span class="node-id">M.03</span>Learning and Adaptability</a></li><li><a href="../m-10-cognitive-longevity/"><span class="node-id">M.10</span>Cognitive Longevity</a></li></ul>'
       f'<p><a href="{r}navigation/knowledge-map.html">See M.01 on the Knowledge Map</a></p></section>',
       B.DISCLAIMER_NOTE,
       B.seq_nav(rel, "M.01"),

@@ -265,6 +265,12 @@ def art_nav(rel, current):
         lis.append(f'<li><a href="{r}{path}"{cur}>{E(lbl)}</a></li>')
     return '<nav class="m01-nav article-nav" aria-label="Article and related functional sections"><ul>' + "".join(lis) + '</ul></nav>'
 
+def references_heading_h2(body):
+    """v0.3.1: the approved references source titles itself with <h1>; render that single title as <h2 id="references">.
+    Only the heading tag changes; the heading text and all other references markup stay byte-for-byte."""
+    assert body.count("<h1>") == 1 and body.count("</h1>") == 1, "unexpected references heading markup"
+    return body.replace("<h1>", '<h2 id="references">', 1).replace("</h1>", "</h2>", 1)
+
 def body_of(name):
     t = (SRC/name).read_text(encoding="utf-8")
     styles, body = M1.split_source(t)
@@ -306,8 +312,8 @@ def build_articles():
         art_poster(prefix),
         nav_top,
         f'<div class="hv-publication" data-source="long.source.html.txt">{l_body}</div>',
-        '<section class="article-references" aria-labelledby="references"><h2 id="references">Scientific and Historical References</h2>',
-        f'<div class="hv-publication hv-references" data-source="references.source.html.txt">{r_body}</div>',
+        '<section class="article-references" aria-labelledby="references">',
+        f'<div class="hv-publication hv-references" data-source="references.source.html.txt" data-heading-normalized="h1-to-h2">{references_heading_h2(r_body)}</div>',
         '</section>',
         nav_bottom,
         art_nav(rel, M03REL+LONG),

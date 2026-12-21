@@ -9,7 +9,7 @@ An open, evidence-oriented, continuously expanding health knowledge system focus
 - **Live website:** https://jalam1001.github.io/human-vitality-healthspan/
 - **Repository:** https://github.com/Jalam1001/human-vitality-healthspan
 - **Project owner:** Javed Alam
-- **Current version:** 0.3.0 — Mental Performance refactored into ten functional objectives; M.03 supporting research article published
+- **Current version:** 0.3.1 — maintenance release (references heading, navigation labels, footer version)
 
 ## Purpose
 
