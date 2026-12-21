@@ -9,7 +9,7 @@ An open, evidence-oriented, continuously expanding health knowledge system focus
 - **Live website:** https://jalam1001.github.io/human-vitality-healthspan/
 - **Repository:** https://github.com/Jalam1001/human-vitality-healthspan
 - **Project owner:** Javed Alam
-- **Current version:** 0.3.1 — maintenance release (references heading, navigation labels, footer version)
+- **Current version:** 0.3.2 — module architecture standardization (M.01 Memory as the canonical module template; M.03 Learning and Adaptability refactored to it)
 
 ## Purpose
 

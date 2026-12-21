@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "project": "human-vitality-healthspan",
-  "version": "0.3.0",
+  "version": "0.3.2",
   "base_url": "https://jalam1001.github.io/human-vitality-healthspan/",
   "generated_note": "Source of truth for pages, navigation, master index, search, knowledge map and sitemap.",
   "nodes": [

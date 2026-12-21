@@ -255,15 +255,9 @@ def art_poster(prefix):
             f'<figcaption>Poster — Reopening the Brain\'s Learning Windows · <a href="{src}" target="_blank" rel="noopener">Tap or click the poster to enlarge it</a></figcaption></figure>')
 
 def art_nav(rel, current):
-    r = B.depth_root(rel)
-    items = [(M03REL, "M.03 Learning and Adaptability"), (M03REL+SHORT, "Short form"), (M03REL+LONG, "Long form"),
-             (M03REL+LONG+"#references", "References"), ("mental/m-08-mood-and-psychological-well-being/", "M.08 Mood and Psychological Well-being"),
-             ("mental/m-09-sensory-motor-and-neurological-function/", "M.09 Sensory, Motor and Neurological Function"), ("mental/", "Mental Performance")]
-    lis = []
-    for path, lbl in items:
-        cur = ' aria-current="page"' if path == current else ""
-        lis.append(f'<li><a href="{r}{path}"{cur}>{E(lbl)}</a></li>')
-    return '<nav class="m01-nav article-nav" aria-label="Article and related functional sections"><ul>' + "".join(lis) + '</ul></nav>'
+    """v0.3.2: canonical module sub-navigation (same structure as M.01), see build_m03_canonical."""
+    import build_m03_canonical
+    return build_m03_canonical.subnav(current)
 
 def references_heading_h2(body):
     """v0.3.1: the approved references source titles itself with <h1>; render that single title as <h2 id="references">.
@@ -285,7 +279,7 @@ def build_articles():
         return "\n".join(M1.scope_css(s) for s in styles)
     # short form
     rel = M03REL + SHORT; n = dict(B.BY["M.03.R1"])
-    nav_top = (f'<nav class="m01-pubnav" aria-label="Article navigation"><p class="m01-part">Supporting research article · Short form</p><p>'
+    nav_top = (f'<nav class="m01-pubnav" aria-label="Article navigation"><p class="m01-part">Part A — Knowledge · Short form</p><p>'
                f'<a class="btn-link" href="{LONG}">Read the long-form article →</a> · <a href="{LONG}#references">Scientific and historical references</a> · <a href="./">M.03 — Learning and Adaptability</a></p></nav>')
     content = "\n".join([
         f'<style class="hv-publication-style">\n/* Supplied publication styles, scoped to .hv-publication */\n{css_for(s_styles)}\n</style>',
@@ -294,7 +288,6 @@ def build_articles():
         nav_top,
         f'<div class="hv-publication" data-source="short.source.html.txt">{s_body}</div>',
         nav_top.replace('<nav class="m01-pubnav"', '<nav class="m01-pubnav m01-pubnav-bottom"'),
-        art_nav(rel, M03REL+SHORT),
         B.DISCLAIMER_NOTE])
     html = B.page(rel, n, "Reopening the Brain's Learning Windows — Short Form | M.03 Learning and Adaptability | Human Vitality",
                   "Short form of Reopening the Brain's Learning Windows: Ancient Knowledge Meets Modern Neuroscience — Indigenous intellectual heritage, neuroplasticity, metaplasticity and research on reopening learning windows. By Javed Alam.",
@@ -302,7 +295,7 @@ def build_articles():
     B.write(rel, M1.add_social(html, B.BASE + POSTER).replace('content="M.01 Memory poster by Javed Alam"', 'content="Poster — Reopening the Brain&apos;s Learning Windows"'))
     # long form + references
     rel = M03REL + LONG; n = dict(B.BY["M.03.R2"])
-    nav_top = (f'<nav class="m01-pubnav" aria-label="Article navigation"><p class="m01-part">Supporting research article · Long form</p><p>'
+    nav_top = (f'<nav class="m01-pubnav" aria-label="Article navigation"><p class="m01-part">Part A — Knowledge · Long form</p><p>'
                f'<a href="{SHORT}">← Back to the short form</a> · <a href="#references">Scientific and historical references</a> · <a href="./">M.03 — Learning and Adaptability</a></p></nav>')
     nav_bottom = (f'<nav class="m01-pubnav m01-pubnav-bottom" aria-label="Article navigation"><p>'
                   f'<a href="{SHORT}">← Back to the short form</a> · <a href="#references">Scientific and historical references</a> · <a href="./">M.03 — Learning and Adaptability</a></p></nav>')
@@ -316,7 +309,6 @@ def build_articles():
         f'<div class="hv-publication hv-references" data-source="references.source.html.txt" data-heading-normalized="h1-to-h2">{references_heading_h2(r_body)}</div>',
         '</section>',
         nav_bottom,
-        art_nav(rel, M03REL+LONG),
         B.DISCLAIMER_NOTE])
     html = B.page(rel, n, "Reopening the Brain's Learning Windows — Long Form and References | M.03 Learning and Adaptability | Human Vitality",
                   "Long form of Reopening the Brain's Learning Windows: Indigenous knowledge, critical periods, neuroplasticity and metaplasticity, set and setting, biological mechanisms, stroke rehabilitation and references. By Javed Alam.",
@@ -354,6 +346,9 @@ def build_redirects():
 def build_all():
     build_landing()
     for k in MENTAL_IDS[1:]:
+        if k == "M.03":
+            continue  # v0.3.2: M.03 uses the canonical module architecture (build_m03_canonical)
         build_section(B.BY[k])
     build_articles()
+    import build_m03_canonical; build_m03_canonical.build_landing()
     build_redirects()

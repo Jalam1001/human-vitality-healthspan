@@ -129,6 +129,7 @@ for p in mods:
     if 'Under development' not in h: errors.append(f'{p.relative_to(ROOT)}: missing Under development marker')
     if 'seq-nav' not in h: errors.append(f'{p.relative_to(ROOT)}: missing prev/next')
 for relp in MENTAL_SECTIONS:
+    if relp == 'mental/m-03-learning-and-adaptability/index.html': continue  # v0.3.2: canonical module architecture, checked below
     p = ROOT/relp
     if not p.exists(): errors.append(f'Mental functional section missing {relp}'); continue
     h=p.read_text()
@@ -192,6 +193,33 @@ if _lf.exists():
     _h = _lf.read_text()
     if _h.count('<h1') != 1: errors.append(f'M.03 long form: expected exactly one h1, found {_h.count("<h1")}')
     if '<h2 id="references">' not in _h: errors.append('M.03 long form: references title is not <h2 id="references">')
+
+# v0.3.2: canonical module architecture (extracted from M.01 Memory) applied to M.03 Learning and Adaptability
+for _t in ['templates/canonical-module-template.html']:
+    if not (ROOT/_t).exists(): errors.append(f'canonical module template missing {_t}')
+for _s in ['scripts/canonical_module.py','scripts/build_m03_canonical.py']:
+    if not (ROOT/_s).exists(): errors.append(f'canonical module builder missing {_s}')
+_m3 = ROOT/'mental/m-03-learning-and-adaptability/index.html'
+if _m3.exists():
+    _h = _m3.read_text(encoding='utf-8')
+    for _need in ['<div class="layout">', 'class="m01-nav"', '<div class="m01-parts">', 'class="m01-part-card part-a"', 'class="m01-part-card part-b"',
+                  'id="part-a"', 'id="part-b"', 'id="educational-video"', 'id="apps"', 'id="related-knowledge"', 'href="reopening-learning-windows-short.html"',
+                  'href="reopening-learning-windows.html"', 'href="reopening-learning-windows.html#references"', 'Part A — Knowledge', 'Part B — Action',
+                  'data-slot="poster"', 'data-slot="interactive-applications"', 'data-video-status="forthcoming"']:
+        if _need not in _h: errors.append(f'M.03 landing: canonical module element missing {_need}')
+    if 'class="toc"' in _h: errors.append('M.03 landing: table of contents present (M.01 canonical landing has none)')
+    _order = [_h.find(x) for x in ['class="m01-nav"', '<div class="m01-parts">', 'id="educational-video"', 'id="apps"', 'id="related-knowledge"']]
+    if _order != sorted(_order): errors.append(f'M.03 landing: section order differs from M.01 canonical order {_order}')
+for _f, _cur in [('index.html', 'index.html'), ('reopening-learning-windows-short.html', 'reopening-learning-windows-short.html'), ('reopening-learning-windows.html', 'reopening-learning-windows.html')]:
+    _p = ROOT/'mental/m-03-learning-and-adaptability'/_f
+    if not _p.exists(): continue
+    _h = _p.read_text(encoding='utf-8')
+    _m = re.search(r'<nav class="m01-nav" aria-label="M\.03 Learning and Adaptability publications">(.*?)</nav>', _h, re.S)
+    if not _m: errors.append(f'M.03 {_f}: canonical module sub-navigation missing'); continue
+    for _lab in ['M.03 Learning and Adaptability overview', 'Part A · Short form', 'Part A · Long form', 'Part A · References', 'Part B · Action (under development)', 'Educational video']:
+        if _lab not in _m.group(1): errors.append(f'M.03 {_f}: sub-navigation missing "{_lab}"')
+    if f'href="{_cur}" aria-current="page"' not in _m.group(1): errors.append(f'M.03 {_f}: sub-navigation current page not marked')
+
 # v0.3.1: no outdated v0.1.0 Mental labels/URLs outside redirect pages; footer version consistent
 OLD_URLS = ['m-03-cognitive-processing-speed', 'm-05-learning-and-neuroplasticity', 'm-06-emotional-and-psychological-well-being',
             'm-07-sensory-and-perceptual-performance', 'm-08-cognitive-aging-and-neurological-decline']
@@ -207,7 +235,7 @@ t_ = (ROOT/'data/nodes.json').read_text()
 for o in OLD_URLS + OLD_LABELS:
     if o in t_: errors.append(f'data/nodes.json: outdated Mental Performance reference "{o}"')
 for p_ in pages:
-    if 'Version 0.3.1' not in p_.read_text(): errors.append(f'{p_.relative_to(ROOT)}: footer does not show Version 0.3.1')
+    if 'Version 0.3.2' not in p_.read_text(): errors.append(f'{p_.relative_to(ROOT)}: footer does not show Version 0.3.2')
 if 'id="references"' not in long_h: errors.append('M.03 long form: missing #references anchor')
 if 'reopening-learning-windows.html#references' not in short_h: errors.append('M.03 short form: missing direct references link')
 if 'href="reopening-learning-windows.html"' not in short_h: errors.append('M.03 short form: missing long-form link')

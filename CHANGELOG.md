@@ -2,6 +2,24 @@
 
 All notable changes to Human Vitality are documented here.
 
+## [0.3.2] — 2026-12-21
+
+Module architecture standardization: M.01 Memory as the canonical module template.
+
+### Added
+- `templates/canonical-module-template.html`: the M.01 Memory landing-page and publication architecture extracted into reusable template blocks.
+- `scripts/canonical_module.py`: shared builder that fills the canonical template (landing page, module sub-navigation, Part A / Part B cards, poster and placeholder slots, educational video and interactive applications sections, publication pages).
+- `scripts/build_m03_canonical.py`: describes M.03 — Learning and Adaptability in canonical terms and renders it through the shared builder.
+- ARCHITECTURE.md documents the canonical module architecture; CONTRIBUTING.md makes the canonical module template mandatory for all future developed modules.
+
+### Changed
+- M.03 — Learning and Adaptability landing page refactored to the M.01 architecture: module sub-navigation; Part A — Knowledge card with the approved poster, short form (reopening-learning-windows-short.html), long form (reopening-learning-windows.html) and references (reopening-learning-windows.html#references); Part B — Action card with labelled placeholder slots for poster, short form, long form and scientific references; educational video (#educational-video) and interactive applications (#apps) placeholder sections in the M.01 positions; related knowledge. The former six-part functional scaffold and "On this page" sidebar were removed from this page.
+- M.03 short-form and long-form pages: the article navigation was replaced by the canonical module sub-navigation (overview, Part A short form, Part A long form, Part A references, Part B action, educational video); part navigation labelled "Part A — Knowledge". Approved article text, poster and references are unchanged, and the v0.3.1 `<h2 id="references">` fix is retained. All M.03 URLs are unchanged.
+- M.01 Memory is unchanged apart from the footer version.
+- Footer version updated consistently to Version 0.3.2 on every page.
+- scripts/validate.py checks the canonical M.03 structure and sub-navigation and the Version 0.3.2 footer.
+- Backward-compatible redirects for the five retired v0.1.0 Mental Performance URLs retained.
+
 ## [0.3.1] — 2026-12-21
 
 Minor maintenance release.

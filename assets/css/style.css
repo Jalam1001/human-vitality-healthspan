@@ -245,3 +245,7 @@ caption{text-align:left;font-weight:600;margin-bottom:.3rem}
 .article-references{margin-top:2rem;border-top:2px solid #d9dde3;padding-top:.5rem}
 .hv-references ol{padding-left:1.6rem}
 .hv-publication{max-width:100%}
+/* v0.3.2 canonical module template: placeholder slots (no approved content yet) */
+.poster-slot{border:2px dashed #9aa3b2;border-radius:12px;padding:2rem 1rem;background:#fafbfc;text-align:center;color:#3b4453;min-height:12rem;display:flex;flex-direction:column;justify-content:center}
+.poster-placeholder{max-width:100%}
+.slot-placeholder{font-weight:600}

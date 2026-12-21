@@ -1,0 +1,60 @@
+<!--
+Canonical module template (v0.3.2) — extracted from M.01 Memory, the reference implementation
+(mental/m-01-memory/: landing page + Part A / Part B publication pages).
+
+Used by scripts/canonical_module.py, which fills the {{PLACEHOLDERS}} and is called from the module generators
+(scripts/build_mental.py for M.03 Learning and Adaptability). Mandatory for all future developed modules
+(see ARCHITECTURE.md and CONTRIBUTING.md).
+
+Slots per part: poster · short form · long form · scientific references.
+Placeholders are used, clearly labelled "Under development", wherever approved content is not yet available.
+-->
+
+<!-- BEGIN LANDING -->
+<p class="eyebrow">{{EYEBROW}}</p>
+<h1><span class="node-id">{{ID}}</span>{{TITLE}}</h1>
+{{META}}
+{{SUBNAV}}
+{{LEDE}}
+<div class="m01-parts">
+{{CARD_A}}
+{{CARD_B}}
+</div>
+{{VIDEO}}
+{{APPS}}
+{{RELATED}}
+{{DISCLAIMER}}
+{{SEQ}}
+<!-- END LANDING -->
+
+<!-- BEGIN SUBNAV -->
+<nav class="m01-nav" aria-label="{{ID}} {{TITLE}} publications"><ul>{{ITEMS}}</ul></nav>
+<!-- END SUBNAV -->
+
+<!-- BEGIN PART_CARD -->
+<section class="m01-part-card part-{{PART}}" aria-labelledby="part-{{PART}}"><h2 id="part-{{PART}}">{{HEADING}}</h2>{{POSTER}}<ul class="m01-links">{{LINKS}}</ul></section>
+<!-- END PART_CARD -->
+
+<!-- BEGIN POSTER -->
+<figure class="hv-poster"><a href="{{SRC}}" target="_blank" rel="noopener" aria-label="Open {{LABEL}} full size in a new tab"><img src="{{SRC}}" width="{{W}}" height="{{H}}" alt="{{ALT}}" decoding="async"></a><figcaption>{{LABEL}} · <a href="{{SRC}}" target="_blank" rel="noopener">Tap or click the poster to enlarge it</a></figcaption></figure>
+<!-- END POSTER -->
+
+<!-- BEGIN POSTER_PLACEHOLDER -->
+<figure class="hv-poster poster-placeholder" data-slot="poster"><div class="poster-slot" role="img" aria-label="{{PART}} poster placeholder"><strong>Poster — {{PART}}</strong><br><span class="badge badge-dev">Under development</span><br>Awaiting approved poster.</div></figure>
+<!-- END POSTER_PLACEHOLDER -->
+
+<!-- BEGIN VIDEO_PUBLISHED -->
+<section class="m01-video" id="educational-video" aria-labelledby="video"><h2 id="video">Educational Video — Integrating Knowledge and Action</h2>{{INTRO}}<div class="video-embed" data-video-status="published"><iframe src="{{EMBED}}" title="{{VTITLE}}" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen loading="lazy"></iframe></div><p class="video-meta"><a class="ext" href="{{YOUTUBE}}" target="_blank" rel="noopener noreferrer">Watch on YouTube (opens in a new tab)</a> · Audiovisual production: {{CREDIT}}.</p></section>
+<!-- END VIDEO_PUBLISHED -->
+
+<!-- BEGIN VIDEO_PLACEHOLDER -->
+<section class="m01-video" id="educational-video" aria-labelledby="video"><h2 id="video">Educational Video — Integrating Knowledge and Action</h2>{{INTRO}}<div class="video-slot" data-video-status="forthcoming"><p><strong>Under development.</strong> Educational video placeholder. No approved video is available yet.</p></div></section>
+<!-- END VIDEO_PLACEHOLDER -->
+
+<!-- BEGIN APPS -->
+<section aria-labelledby="apps"><h2 id="apps">{{HEADING}}</h2><ul class="related-list">{{ITEMS}}</ul></section>
+<!-- END APPS -->
+
+<!-- BEGIN APPS_PLACEHOLDER -->
+<section aria-labelledby="apps"><h2 id="apps">{{HEADING}}</h2><div class="under-development" data-slot="interactive-applications"><strong>Under development.</strong> Interactive applications placeholder. No approved interactive application is available yet.</div></section>
+<!-- END APPS_PLACEHOLDER -->

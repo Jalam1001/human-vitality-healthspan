@@ -92,7 +92,7 @@ def footer(rel):
       </ul>
     </nav>
     <p class="disclaimer"><strong>Educational disclaimer:</strong> Human Vitality is an educational and research resource. It is not a substitute for individualized medical diagnosis, advice or treatment. Consult a qualified health professional about personal health decisions.</p>
-    <p>© 2026 {AUTHOR}. Version 0.3.1 — Mental Performance maintenance release. <a href="https://github.com/Jalam1001/human-vitality-healthspan">Source on GitHub</a></p>
+    <p>© 2026 {AUTHOR}. Version 0.3.2 — Module architecture standardization. <a href="https://github.com/Jalam1001/human-vitality-healthspan">Source on GitHub</a></p>
   </div>
 </footer>'''
 
