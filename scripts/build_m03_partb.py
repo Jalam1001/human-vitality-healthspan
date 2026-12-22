@@ -36,6 +36,28 @@ def body_of(name):
     t = (M.SRC/name).read_text(encoding="utf-8")
     return M1.split_source(t)
 
+VERIFIED_NOTE = ("All 17 references (16 DOI links and 1 WHO publication link) were verified against Crossref, PubMed, "
+                 "DOI metadata and live HTTP checks on December 22, 2026.")
+NOTE_REPLACEMENTS = {
+    "action-references.source.html.txt": [
+        ("<aside>Editorial status: compiled from the existing article. Full external verification is pending; individual verification status is shown below. Search links are not direct publication records.</aside>",
+         "<aside>Editorial status: compiled from the existing article. " + VERIFIED_NOTE + "</aside>"),
+        ("<small>Source link retained; independent verification pending.</small>", "<small>Verified December 22, 2026.</small>"),
+    ],
+    "action-long.source.html.txt": [
+        ("<p>Working bibliography for this article; final bibliographic and link verification is reserved for the dedicated references deliverable.</p>",
+         "<p>Working bibliography for this article. " + VERIFIED_NOTE + "</p>"),
+    ],
+}
+
+def apply_note_replacements(src, body):
+    """Approved cleanup (Dec 22, 2026): replace only the verification-pending editorial notes; citations and URLs unchanged."""
+    for old_, new_ in NOTE_REPLACEMENTS.get(src, []):
+        n = body.count(old_)
+        assert n == (17 if old_.startswith("<small>") else 1), f"unexpected note count {n} in {src}"
+        body = body.replace(old_, new_)
+    return body
+
 def pubnav(kind, bottom=False):
     cls = "m01-pubnav m01-pubnav-bottom" if bottom else "m01-pubnav"
     cur = '<span aria-current="page">{}</span>'
@@ -80,7 +102,7 @@ def build_all():
             C3.subnav(fname),
             poster_b(),
             pubnav(kind),
-            f'<div class="hv-publication" data-source="{src}">{body}</div>',
+            f'<div class="hv-publication" data-source="{src}">{apply_note_replacements(src, body)}</div>',
             pubnav(kind, bottom=True),
             B.DISCLAIMER_NOTE])
         html = B.page(rel, n, title, desc, content, ["HV.00", "MENTAL", "M.03", nid], indexable=True, og_type="article")

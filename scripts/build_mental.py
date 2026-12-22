@@ -69,7 +69,8 @@ EXT = {
 def status_badge(n):
     s = n["publication_status"]
     if s == "under_development": return '<span class="badge badge-dev">Under development</span>'
-    if s == "initial_research_published": return '<span class="badge badge-live">Initial research published</span> <span class="badge badge-dev">Functional section under development</span>'
+    if s == "initial_research_published":  # M.03: Part A and Part B published (approved cleanup, Dec 22, 2026)
+        return '<span class="badge badge-live">Part A &amp; Part B published</span> <span class="badge badge-dev">Video &amp; apps under development</span>'
     return '<span class="badge badge-live">Published</span>'
 
 def meta_line(n):

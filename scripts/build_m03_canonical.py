@@ -25,16 +25,6 @@ def subnav(current):
     key = "index.html"
     for f in (SHORT, LONG, A_SHORT, A_LONG, A_REFS):
         if current == f or current.endswith("/" + f): key = f
-    if key in (SHORT, LONG):
-        # Part A publication pages keep their v0.3.2 sub-navigation unchanged (Part A is not modified).
-        pre = "./"
-        items = [(pre, "M.03 Learning and Adaptability overview", "index.html"),
-                 (SHORT, "Part A · Short form", SHORT),
-                 (LONG, "Part A · Long form", LONG),
-                 (LONG + "#references", "Part A · References", "references"),
-                 (pre + "#part-b", "Part B · Action (under development)", "part-b"),
-                 (pre + "#educational-video", "Educational video", "video")]
-        return C.subnav(MOD, items, key)
     pre = "" if landing else "./"
     items = [(pre + "index.html" if landing else "./", "M.03 Learning and Adaptability overview", "index.html"),
              (SHORT, "Part A · Short form", SHORT),

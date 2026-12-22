@@ -210,20 +210,9 @@ if _m3.exists():
     if 'class="toc"' in _h: errors.append('M.03 landing: table of contents present (M.01 canonical landing has none)')
     _order = [_h.find(x) for x in ['class="m01-nav"', '<div class="m01-parts">', 'id="educational-video"', 'id="apps"', 'id="related-knowledge"']]
     if _order != sorted(_order): errors.append(f'M.03 landing: section order differs from M.01 canonical order {_order}')
-for _f, _cur in [('reopening-learning-windows-short.html', 'reopening-learning-windows-short.html'), ('reopening-learning-windows.html', 'reopening-learning-windows.html')]:
-    _p = ROOT/'mental/m-03-learning-and-adaptability'/_f
-    if not _p.exists(): continue
-    _h = _p.read_text(encoding='utf-8')
-    _m = re.search(r'<nav class="m01-nav" aria-label="M\.03 Learning and Adaptability publications">(.*?)</nav>', _h, re.S)
-    if not _m: errors.append(f'M.03 {_f}: canonical module sub-navigation missing'); continue
-    for _lab in ['M.03 Learning and Adaptability overview', 'Part A · Short form', 'Part A · Long form', 'Part A · References', 'Part B · Action (under development)', 'Educational video']:
-        if _lab not in _m.group(1): errors.append(f'M.03 {_f}: sub-navigation missing "{_lab}"')
-    if f'href="{_cur}" aria-current="page"' not in _m.group(1): errors.append(f'M.03 {_f}: sub-navigation current page not marked')
-
-
-# M.03 Part B — Action integration: landing page and Part B pages carry the Part B sub-navigation; Part B sources verbatim
+# M.03 Part B — Action integration: landing page, Part A pages and Part B pages carry the Part B sub-navigation; Part B sources verbatim
 _PARTB = ['action-short.html', 'action.html', 'action-references.html']
-for _f in ['index.html'] + _PARTB:
+for _f in ['index.html', 'reopening-learning-windows-short.html', 'reopening-learning-windows.html'] + _PARTB:
     _p = ROOT/'mental/m-03-learning-and-adaptability'/_f
     if not _p.exists(): errors.append(f'M.03 Part B page missing {_f}'); continue
     _h = _p.read_text(encoding='utf-8')
@@ -244,7 +233,11 @@ for _src, _pub in [('action-short', 'action-short.html'), ('action-long', 'actio
     if not _sp.exists() or not _pp.exists(): errors.append(f'M.03 Part B {_pub}: source or page missing'); continue
     _t = _sp.read_text(encoding='utf-8'); _b = _t[re.search(r'<body[^>]*>', _t).end():_t.rfind('</body>')]
     _h = _pp.read_text(encoding='utf-8')
-    if _b not in _h: errors.append(f'M.03 Part B {_pub}: supplied content not preserved verbatim')
+    import build_m03_partb as _PB
+    _b = _PB.apply_note_replacements(f'{_src}.source.html.txt', _b)  # approved editorial-note cleanup
+    if _b not in _h: errors.append(f'M.03 Part B {_pub}: supplied content not preserved verbatim (apart from the approved editorial-note cleanup)')
+    for _bad in ['verification is pending', 'verification pending', 'Search links are not direct publication records', 'reserved for the dedicated references deliverable']:
+        if _bad in _h: errors.append(f'M.03 Part B {_pub}: verification-pending editorial note still present: {_bad}')
     if _h.count('<h1') != 1: errors.append(f'M.03 Part B {_pub}: expected exactly one h1, found {_h.count("<h1")}')
     if 'noindex' in _h: errors.append(f'M.03 Part B {_pub}: noindex')
     if 'physiological-preparation-for-learning.png' not in _h or 'og:image' not in _h: errors.append(f'M.03 Part B {_pub}: Part B poster or og:image missing')

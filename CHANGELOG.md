@@ -17,6 +17,11 @@ M.03 — Learning and Adaptability, Part B — Action: website integration (vers
 - Educational video and interactive application placeholders unchanged.
 - `scripts/validate.py` checks the Part B pages, their verbatim sources, the Part B sub-navigation and the removal of the Part B placeholders.
 
+### Changed — approved follow-up cleanup (December 22, 2026)
+- M.03 Part A publication pages (reopening-learning-windows-short.html, reopening-learning-windows.html): the module sub-navigation now lists Part B · Short form, Part B · Long form and Part B · References instead of "Part B · Action (under development)", matching the M.03 landing page and the Part B pages. Part A article text, poster and references unchanged.
+- M.03 Part B references page (action-references.html) and the working-bibliography note in the Part B long form (action.html): the "verification pending" editorial notes are replaced at build time with "All 17 references (16 DOI links and 1 WHO publication link) were verified against Crossref, PubMed, DOI metadata and live HTTP checks on December 22, 2026." (per-entry notes now read "Verified December 22, 2026."). The approved source files in content/m-03/ remain verbatim; all citations, URLs and article paragraphs are unchanged.
+- M.03 status badge on the M.03 landing page and the Mental Performance listing: "Initial research published · Functional section under development" replaced by "Part A & Part B published · Video & apps under development". Educational video and interactive application placeholders unchanged.
+
 ## [0.3.2] — 2026-12-21
 
 Module architecture standardization: M.01 Memory as the canonical module template.
