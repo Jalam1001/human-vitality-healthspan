@@ -71,6 +71,8 @@ def status_badge(n):
     if s == "under_development": return '<span class="badge badge-dev">Under development</span>'
     if s == "part_a_published":  # M.02: Part A and Part B published; video and apps under development
         return '<span class="badge badge-live">Part A &amp; Part B published</span> <span class="badge badge-dev">Video &amp; apps under development</span>'
+    if s == "part_a_knowledge_published":  # M.04: Part A published; Part B, video and apps under development
+        return '<span class="badge badge-live">Part A published</span> <span class="badge badge-dev">Part B, video &amp; apps under development</span>'
     if s == "initial_research_published":  # M.03: Part A and Part B published (approved cleanup, Dec 22, 2026)
         return '<span class="badge badge-live">Part A &amp; Part B published</span> <span class="badge badge-dev">Video &amp; apps under development</span>'
     return '<span class="badge badge-live">Published</span>'
@@ -349,11 +351,12 @@ def build_redirects():
 def build_all():
     build_landing()
     for k in MENTAL_IDS[1:]:
-        if k in ("M.02", "M.03"):
-            continue  # canonical module architecture (M.02: build_m02_canonical; M.03: build_m03_canonical)
+        if k in ("M.02", "M.03", "M.04"):
+            continue  # canonical module architecture (M.02: build_m02_canonical; M.03: build_m03_canonical; M.04: build_m04_canonical)
         build_section(B.BY[k])
     build_articles()
     import build_m02_canonical; build_m02_canonical.build_all()
+    import build_m04_canonical; build_m04_canonical.build_all()
     import build_m03_canonical; build_m03_canonical.build_landing()
     import build_m03_partb; build_m03_partb.build_all()
     build_redirects()

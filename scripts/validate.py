@@ -129,7 +129,7 @@ for p in mods:
     if 'Under development' not in h: errors.append(f'{p.relative_to(ROOT)}: missing Under development marker')
     if 'seq-nav' not in h: errors.append(f'{p.relative_to(ROOT)}: missing prev/next')
 for relp in MENTAL_SECTIONS:
-    if relp in ('mental/m-02-attention-and-concentration/index.html', 'mental/m-03-learning-and-adaptability/index.html'): continue  # canonical module architecture, checked below
+    if relp in ('mental/m-02-attention-and-concentration/index.html', 'mental/m-03-learning-and-adaptability/index.html', 'mental/m-04-reasoning-and-executive-function/index.html'): continue  # canonical module architecture, checked below
     p = ROOT/relp
     if not p.exists(): errors.append(f'Mental functional section missing {relp}'); continue
     h=p.read_text()
@@ -300,6 +300,44 @@ for _src, _pub in [('action-short', 'action-short.html'), ('action-long', 'actio
     if 'media/images/attention/developing-attentional-control.png' not in _h or 'og:image' not in _h: errors.append(f'M.02 Part B {_pub}: Part B poster or og:image missing')
 _m2pb = list((ROOT/'media/images/attention').glob('developing-attentional-control.*'))
 if len(_m2pb) != 1: errors.append(f'M.02 Part B poster should be stored once, found {len(_m2pb)}')
+
+
+# M.04 Reasoning and Executive Function — Part A — Knowledge integration (canonical module architecture)
+_M4 = ROOT/'mental/m-04-reasoning-and-executive-function'
+_m4 = _M4/'index.html'
+if not _m4.exists(): errors.append('M.04 landing missing')
+else:
+    _h = _m4.read_text(encoding='utf-8')
+    for _need in ['<div class="layout">', 'class="m01-nav"', '<div class="m01-parts">', 'class="m01-part-card part-a"', 'class="m01-part-card part-b"',
+                  'id="part-a"', 'id="part-b"', 'id="educational-video"', 'id="apps"', 'id="related-knowledge"', 'href="knowledge-short.html"',
+                  'href="knowledge.html"', 'href="knowledge-references.html"', 'Part A — Knowledge', 'Part B — Action',
+                  'media/images/reasoning/reasoning-and-executive-function.png', 'data-slot="poster"', 'data-slot="interactive-applications"',
+                  'data-video-status="forthcoming"', 'Part A published']:
+        if _need not in _h: errors.append(f'M.04 landing: canonical module element missing {_need}')
+    if 'noindex' in _h: errors.append('M.04 landing: published module should not be noindex')
+    if 'class="toc"' in _h: errors.append('M.04 landing: table of contents present (canonical landing has none)')
+    _order = [_h.find(x) for x in ['class="m01-nav"', '<div class="m01-parts">', 'id="educational-video"', 'id="apps"', 'id="related-knowledge"']]
+    if _order != sorted(_order): errors.append(f'M.04 landing: section order differs from canonical order {_order}')
+for _f in ['index.html', 'knowledge-short.html', 'knowledge.html', 'knowledge-references.html']:
+    _p = _M4/_f
+    if not _p.exists(): errors.append(f'M.04 page missing {_f}'); continue
+    _h = _p.read_text(encoding='utf-8')
+    _m = re.search(r'<nav class="m01-nav" aria-label="M\.04 Reasoning and Executive Function publications">(.*?)</nav>', _h, re.S)
+    if not _m: errors.append(f'M.04 {_f}: canonical module sub-navigation missing'); continue
+    for _lab in ['M.04 Reasoning and Executive Function overview', 'Part A · Short form', 'Part A · Long form', 'Part A · References', 'Part B · Action (under development)', 'Educational video']:
+        if _lab not in _m.group(1): errors.append(f'M.04 {_f}: sub-navigation missing "{_lab}"')
+    if f'href="{_f}" aria-current="page"' not in _m.group(1): errors.append(f'M.04 {_f}: sub-navigation current page not marked')
+    if _h.count('<h1') != 1: errors.append(f'M.04 {_f}: expected exactly one h1, found {_h.count("<h1")}')
+for _src, _pub in [('knowledge-short', 'knowledge-short.html'), ('knowledge-long', 'knowledge.html'), ('knowledge-references', 'knowledge-references.html')]:
+    _sp = ROOT/f'content/m-04/{_src}.source.html.txt'; _pp = _M4/_pub
+    if not _sp.exists() or not _pp.exists(): errors.append(f'M.04 Part A {_pub}: source or page missing'); continue
+    _t = _sp.read_text(encoding='utf-8'); _b = _t[re.search(r'<body[^>]*>', _t).end():_t.rfind('</body>')]
+    _h = _pp.read_text(encoding='utf-8')
+    if _b not in _h: errors.append(f'M.04 Part A {_pub}: supplied content not preserved verbatim')
+    if 'noindex' in _h: errors.append(f'M.04 Part A {_pub}: noindex')
+    if 'media/images/reasoning/reasoning-and-executive-function.png' not in _h or 'og:image' not in _h: errors.append(f'M.04 Part A {_pub}: poster or og:image missing')
+_m4p = list((ROOT/'media/images/reasoning').glob('reasoning-and-executive-function.*'))
+if len(_m4p) != 1: errors.append(f'M.04 Part A poster should be stored once, found {len(_m4p)}')
 
 # v0.3.1: no outdated v0.1.0 Mental labels/URLs outside redirect pages; footer version consistent
 OLD_URLS = ['m-03-cognitive-processing-speed', 'm-05-learning-and-neuroplasticity', 'm-06-emotional-and-psychological-well-being',

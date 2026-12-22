@@ -967,14 +967,14 @@
     {
       "id": "M.04",
       "title": "Reasoning and Executive Function",
-      "description": "Mental Performance functional objective M.04: Reasoning and Executive Function. Improve problem-solving, decision-making, planning and cognitive flexibility. Functional section under development.",
+      "description": "Mental Performance functional objective M.04: Reasoning and Executive Function. Improve problem-solving, decision-making, planning and cognitive flexibility. Part A — Knowledge published: The Neuroscience and Psychology of Human Reasoning (short and long forms, poster and references).",
       "node_type": "capability_module",
       "parent_node": "MENTAL",
       "canonical_url": "https://jalam1001.github.io/human-vitality-healthspan/mental/m-04-reasoning-and-executive-function/",
-      "publication_status": "under_development",
-      "indexable": false,
+      "publication_status": "part_a_knowledge_published",
+      "indexable": true,
       "created_date": "2026-12-18",
-      "last_updated_date": "2026-12-21",
+      "last_updated_date": "2026-12-22",
       "keywords": [
         "reasoning",
         "executive function",
@@ -994,7 +994,10 @@
         "K.09",
         "K.01",
         "K.06",
-        "M.02"
+        "M.02",
+        "M.04.A1",
+        "M.04.A2",
+        "M.04.A3"
       ],
       "relationship_types": [
         "is_associated_with",
@@ -1002,10 +1005,173 @@
       ],
       "research_references": [],
       "evidence_assessments": [],
-      "associated_media_and_applications": [],
+      "associated_media_and_applications": [
+        {
+          "id": "M.04.POSTER.A",
+          "type": "image",
+          "title": "Poster — Reasoning and Executive Function — How We Think, Decide and Solve Problems",
+          "status": "published",
+          "url": "https://jalam1001.github.io/human-vitality-healthspan/media/images/reasoning/reasoning-and-executive-function.png"
+        }
+      ],
       "sequence": 4,
-      "architecture": "mental_functional_section_six_part",
-      "objective": "Improve problem-solving, decision-making, planning and cognitive flexibility."
+      "architecture": "canonical_module_part_a_part_b",
+      "objective": "Improve problem-solving, decision-making, planning and cognitive flexibility.",
+      "publications": [
+        {
+          "id": "M.04.A1",
+          "title": "Reasoning and Executive Function — Short form (Part A — Knowledge)",
+          "url": "https://jalam1001.github.io/human-vitality-healthspan/mental/m-04-reasoning-and-executive-function/knowledge-short.html",
+          "level": "short",
+          "poster": "https://jalam1001.github.io/human-vitality-healthspan/media/images/reasoning/reasoning-and-executive-function.png"
+        },
+        {
+          "id": "M.04.A2",
+          "title": "Reasoning and Executive Function — Long form (Part A — Knowledge)",
+          "url": "https://jalam1001.github.io/human-vitality-healthspan/mental/m-04-reasoning-and-executive-function/knowledge.html",
+          "level": "long",
+          "poster": "https://jalam1001.github.io/human-vitality-healthspan/media/images/reasoning/reasoning-and-executive-function.png"
+        },
+        {
+          "id": "M.04.A3",
+          "title": "Reasoning and Executive Function — Scientific references (Part A — Knowledge)",
+          "url": "https://jalam1001.github.io/human-vitality-healthspan/mental/m-04-reasoning-and-executive-function/knowledge-references.html",
+          "level": "references"
+        },
+        {
+          "id": "M.04.POSTER.A",
+          "title": "Poster — Reasoning and Executive Function — How We Think, Decide and Solve Problems",
+          "url": "https://jalam1001.github.io/human-vitality-healthspan/media/images/reasoning/reasoning-and-executive-function.png",
+          "level": "poster"
+        }
+      ]
+    },
+    {
+      "id": "M.04.A1",
+      "title": "Reasoning and Executive Function — Short form (Part A — Knowledge)",
+      "description": "Short form of Reasoning and Executive Function, Part A — Knowledge of M.04 Reasoning and Executive Function.",
+      "node_type": "module_publication",
+      "parent_node": "M.04",
+      "canonical_url": "https://jalam1001.github.io/human-vitality-healthspan/mental/m-04-reasoning-and-executive-function/knowledge-short.html",
+      "publication_status": "published",
+      "indexable": true,
+      "created_date": "2026-12-22",
+      "last_updated_date": "2026-12-22",
+      "keywords": [
+        "reasoning",
+        "executive function",
+        "decision making",
+        "System 1",
+        "System 2",
+        "Kahneman",
+        "Tversky",
+        "M.04",
+        "Part A",
+        "short form"
+      ],
+      "tags": [
+        "mental",
+        "knowledge article",
+        "short"
+      ],
+      "related_nodes": [
+        "M.04"
+      ],
+      "relationship_types": [
+        "is_component_of"
+      ],
+      "research_references": [],
+      "evidence_assessments": [],
+      "associated_media_and_applications": [],
+      "og_image": "https://jalam1001.github.io/human-vitality-healthspan/media/images/reasoning/reasoning-and-executive-function.png",
+      "publication_level": "short",
+      "author": "Javed Alam"
+    },
+    {
+      "id": "M.04.A2",
+      "title": "Reasoning and Executive Function — Long form (Part A — Knowledge)",
+      "description": "Long form of Reasoning and Executive Function, Part A — Knowledge of M.04 Reasoning and Executive Function.",
+      "node_type": "module_publication",
+      "parent_node": "M.04",
+      "canonical_url": "https://jalam1001.github.io/human-vitality-healthspan/mental/m-04-reasoning-and-executive-function/knowledge.html",
+      "publication_status": "published",
+      "indexable": true,
+      "created_date": "2026-12-22",
+      "last_updated_date": "2026-12-22",
+      "keywords": [
+        "reasoning",
+        "executive function",
+        "prefrontal cortex",
+        "working memory",
+        "cognitive flexibility",
+        "heuristics",
+        "prospect theory",
+        "Ariely",
+        "metacognition",
+        "cognitive augmentation",
+        "M.04",
+        "Part A",
+        "long form"
+      ],
+      "tags": [
+        "mental",
+        "knowledge article",
+        "long"
+      ],
+      "related_nodes": [
+        "M.04"
+      ],
+      "relationship_types": [
+        "is_component_of"
+      ],
+      "research_references": [],
+      "evidence_assessments": [],
+      "associated_media_and_applications": [],
+      "og_image": "https://jalam1001.github.io/human-vitality-healthspan/media/images/reasoning/reasoning-and-executive-function.png",
+      "publication_level": "long",
+      "author": "Javed Alam"
+    },
+    {
+      "id": "M.04.A3",
+      "title": "Reasoning and Executive Function — Scientific references (Part A — Knowledge)",
+      "description": "Scientific references of Reasoning and Executive Function, Part A — Knowledge of M.04 Reasoning and Executive Function.",
+      "node_type": "module_publication",
+      "parent_node": "M.04",
+      "canonical_url": "https://jalam1001.github.io/human-vitality-healthspan/mental/m-04-reasoning-and-executive-function/knowledge-references.html",
+      "publication_status": "published",
+      "indexable": true,
+      "created_date": "2026-12-22",
+      "last_updated_date": "2026-12-22",
+      "keywords": [
+        "reasoning",
+        "executive function",
+        "references",
+        "Kahneman",
+        "Tversky",
+        "Ariely",
+        "Simon",
+        "Damasio",
+        "M.04",
+        "Part A",
+        "references"
+      ],
+      "tags": [
+        "mental",
+        "knowledge article",
+        "references"
+      ],
+      "related_nodes": [
+        "M.04"
+      ],
+      "relationship_types": [
+        "is_component_of"
+      ],
+      "research_references": [],
+      "evidence_assessments": [],
+      "associated_media_and_applications": [],
+      "og_image": "https://jalam1001.github.io/human-vitality-healthspan/media/images/reasoning/reasoning-and-executive-function.png",
+      "publication_level": "references",
+      "author": "Javed Alam"
     },
     {
       "id": "M.05",

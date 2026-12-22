@@ -1345,6 +1345,33 @@
       "evidence_qualifier": "contextual_topic_link",
       "note": "Contextual navigation link added in v0.3.0 (Mental Performance refactoring).",
       "origin": "editorial"
+    },
+    {
+      "id": "R.151",
+      "source": "M.04.A1",
+      "target": "M.04",
+      "type": "is_component_of",
+      "evidence_qualifier": "structural",
+      "note": "Part A — Knowledge publication (representation) of functional objective M.04.",
+      "origin": "architecture"
+    },
+    {
+      "id": "R.152",
+      "source": "M.04.A2",
+      "target": "M.04",
+      "type": "is_component_of",
+      "evidence_qualifier": "structural",
+      "note": "Part A — Knowledge publication (representation) of functional objective M.04.",
+      "origin": "architecture"
+    },
+    {
+      "id": "R.153",
+      "source": "M.04.A3",
+      "target": "M.04",
+      "type": "is_component_of",
+      "evidence_qualifier": "structural",
+      "note": "Part A — Knowledge publication (representation) of functional objective M.04.",
+      "origin": "architecture"
     }
   ]
 }
