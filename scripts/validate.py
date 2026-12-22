@@ -205,12 +205,12 @@ if _m3.exists():
     for _need in ['<div class="layout">', 'class="m01-nav"', '<div class="m01-parts">', 'class="m01-part-card part-a"', 'class="m01-part-card part-b"',
                   'id="part-a"', 'id="part-b"', 'id="educational-video"', 'id="apps"', 'id="related-knowledge"', 'href="reopening-learning-windows-short.html"',
                   'href="reopening-learning-windows.html"', 'href="reopening-learning-windows.html#references"', 'Part A — Knowledge', 'Part B — Action',
-                  'data-slot="poster"', 'data-slot="interactive-applications"', 'data-video-status="forthcoming"']:
+                  'physiological-preparation-for-learning.png', 'data-slot="interactive-applications"', 'data-video-status="forthcoming"']:
         if _need not in _h: errors.append(f'M.03 landing: canonical module element missing {_need}')
     if 'class="toc"' in _h: errors.append('M.03 landing: table of contents present (M.01 canonical landing has none)')
     _order = [_h.find(x) for x in ['class="m01-nav"', '<div class="m01-parts">', 'id="educational-video"', 'id="apps"', 'id="related-knowledge"']]
     if _order != sorted(_order): errors.append(f'M.03 landing: section order differs from M.01 canonical order {_order}')
-for _f, _cur in [('index.html', 'index.html'), ('reopening-learning-windows-short.html', 'reopening-learning-windows-short.html'), ('reopening-learning-windows.html', 'reopening-learning-windows.html')]:
+for _f, _cur in [('reopening-learning-windows-short.html', 'reopening-learning-windows-short.html'), ('reopening-learning-windows.html', 'reopening-learning-windows.html')]:
     _p = ROOT/'mental/m-03-learning-and-adaptability'/_f
     if not _p.exists(): continue
     _h = _p.read_text(encoding='utf-8')
@@ -219,6 +219,37 @@ for _f, _cur in [('index.html', 'index.html'), ('reopening-learning-windows-shor
     for _lab in ['M.03 Learning and Adaptability overview', 'Part A · Short form', 'Part A · Long form', 'Part A · References', 'Part B · Action (under development)', 'Educational video']:
         if _lab not in _m.group(1): errors.append(f'M.03 {_f}: sub-navigation missing "{_lab}"')
     if f'href="{_cur}" aria-current="page"' not in _m.group(1): errors.append(f'M.03 {_f}: sub-navigation current page not marked')
+
+
+# M.03 Part B — Action integration: landing page and Part B pages carry the Part B sub-navigation; Part B sources verbatim
+_PARTB = ['action-short.html', 'action.html', 'action-references.html']
+for _f in ['index.html'] + _PARTB:
+    _p = ROOT/'mental/m-03-learning-and-adaptability'/_f
+    if not _p.exists(): errors.append(f'M.03 Part B page missing {_f}'); continue
+    _h = _p.read_text(encoding='utf-8')
+    _m = re.search(r'<nav class="m01-nav" aria-label="M.03 Learning and Adaptability publications">(.*?)</nav>', _h, re.S)
+    if not _m: errors.append(f'M.03 {_f}: canonical module sub-navigation missing'); continue
+    for _lab in ['M.03 Learning and Adaptability overview', 'Part A · Short form', 'Part A · Long form', 'Part A · References',
+                 'Part B · Short form', 'Part B · Long form', 'Part B · References', 'Educational video']:
+        if _lab not in _m.group(1): errors.append(f'M.03 {_f}: sub-navigation missing "{_lab}"')
+    if 'under development' in _m.group(1): errors.append(f'M.03 {_f}: sub-navigation still marks Part B under development')
+    if f'href="{_f}" aria-current="page"' not in _m.group(1): errors.append(f'M.03 {_f}: sub-navigation current page not marked')
+    if _f == 'index.html':
+        _pb = _h[_h.find('class="m01-part-card part-b"'):_h.find('id="educational-video"')]
+        if 'Under development' in _pb or 'placeholder' in _pb: errors.append('M.03 landing: Part B card still contains a placeholder')
+        for _need in ['href="action-short.html"', 'href="action.html"', 'href="action-references.html"']:
+            if _need not in _pb: errors.append(f'M.03 landing: Part B card missing {_need}')
+for _src, _pub in [('action-short', 'action-short.html'), ('action-long', 'action.html'), ('action-references', 'action-references.html')]:
+    _sp = ROOT/f'content/m-03/{_src}.source.html.txt'; _pp = ROOT/'mental/m-03-learning-and-adaptability'/_pub
+    if not _sp.exists() or not _pp.exists(): errors.append(f'M.03 Part B {_pub}: source or page missing'); continue
+    _t = _sp.read_text(encoding='utf-8'); _b = _t[re.search(r'<body[^>]*>', _t).end():_t.rfind('</body>')]
+    _h = _pp.read_text(encoding='utf-8')
+    if _b not in _h: errors.append(f'M.03 Part B {_pub}: supplied content not preserved verbatim')
+    if _h.count('<h1') != 1: errors.append(f'M.03 Part B {_pub}: expected exactly one h1, found {_h.count("<h1")}')
+    if 'noindex' in _h: errors.append(f'M.03 Part B {_pub}: noindex')
+    if 'physiological-preparation-for-learning.png' not in _h or 'og:image' not in _h: errors.append(f'M.03 Part B {_pub}: Part B poster or og:image missing')
+_pbp = list((ROOT/'media/images/learning').glob('physiological-preparation-for-learning.*'))
+if len(_pbp) != 1: errors.append(f'M.03 Part B poster should be stored once, found {len(_pbp)}')
 
 # v0.3.1: no outdated v0.1.0 Mental labels/URLs outside redirect pages; footer version consistent
 OLD_URLS = ['m-03-cognitive-processing-speed', 'm-05-learning-and-neuroplasticity', 'm-06-emotional-and-psychological-well-being',

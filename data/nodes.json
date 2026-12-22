@@ -330,7 +330,7 @@
     {
       "id": "M.03",
       "title": "Learning and Adaptability",
-      "description": "Mental Performance functional objective M.03: Learning and Adaptability. Improve learning capacity, skill acquisition, behavioral adaptation and experience-dependent neuroplasticity. Initial research published: Reopening the Brain's Learning Windows (short and long forms, poster and references); the functional section itself is under development.",
+      "description": "Mental Performance functional objective M.03: Learning and Adaptability. Improve learning capacity, skill acquisition, behavioral adaptation and experience-dependent neuroplasticity. Initial research published: Reopening the Brain's Learning Windows (short and long forms, poster and references); Part B — Action published: Harnessing Neuroplasticity (short and long forms, poster and references).",
       "node_type": "capability_module",
       "parent_node": "MENTAL",
       "canonical_url": "https://jalam1001.github.io/human-vitality-healthspan/mental/m-03-learning-and-adaptability/",
@@ -363,7 +363,10 @@
         "M.03.R1",
         "M.03.R2",
         "M.08",
-        "M.09"
+        "M.09",
+        "M.03.B1",
+        "M.03.B2",
+        "M.03.B3"
       ],
       "relationship_types": [
         "is_associated_with",
@@ -378,6 +381,13 @@
           "title": "Poster — Reopening the Brain's Learning Windows",
           "status": "published",
           "url": "https://jalam1001.github.io/human-vitality-healthspan/media/images/learning/reopening-learning-windows.png"
+        },
+        {
+          "id": "M.03.POSTER.B",
+          "type": "image",
+          "title": "Poster — M.03 Learning and Adaptability — Part B: Action: Physiological Preparation for Learning",
+          "status": "published",
+          "url": "https://jalam1001.github.io/human-vitality-healthspan/media/images/learning/physiological-preparation-for-learning.png"
         }
       ],
       "sequence": 3,
@@ -408,6 +418,32 @@
           "id": "M.03.POSTER",
           "title": "Poster — Reopening the Brain's Learning Windows",
           "url": "https://jalam1001.github.io/human-vitality-healthspan/media/images/learning/reopening-learning-windows.png",
+          "level": "poster"
+        },
+        {
+          "id": "M.03.B1",
+          "title": "Harnessing Neuroplasticity — Short form (Part B — Action)",
+          "url": "https://jalam1001.github.io/human-vitality-healthspan/mental/m-03-learning-and-adaptability/action-short.html",
+          "level": "short",
+          "poster": "https://jalam1001.github.io/human-vitality-healthspan/media/images/learning/physiological-preparation-for-learning.png"
+        },
+        {
+          "id": "M.03.B2",
+          "title": "Harnessing Neuroplasticity — Long form (Part B — Action)",
+          "url": "https://jalam1001.github.io/human-vitality-healthspan/mental/m-03-learning-and-adaptability/action.html",
+          "level": "long",
+          "poster": "https://jalam1001.github.io/human-vitality-healthspan/media/images/learning/physiological-preparation-for-learning.png"
+        },
+        {
+          "id": "M.03.B3",
+          "title": "Harnessing Neuroplasticity — Scientific references (Part B — Action)",
+          "url": "https://jalam1001.github.io/human-vitality-healthspan/mental/m-03-learning-and-adaptability/action-references.html",
+          "level": "references"
+        },
+        {
+          "id": "M.03.POSTER.B",
+          "title": "Poster — M.03 Learning and Adaptability — Part B: Action: Physiological Preparation for Learning",
+          "url": "https://jalam1001.github.io/human-vitality-healthspan/media/images/learning/physiological-preparation-for-learning.png",
           "level": "poster"
         }
       ],
@@ -497,6 +533,123 @@
       "associated_media_and_applications": [],
       "og_image": "https://jalam1001.github.io/human-vitality-healthspan/media/images/learning/reopening-learning-windows.png",
       "publication_level": "long",
+      "author": "Javed Alam"
+    },
+    {
+      "id": "M.03.B1",
+      "title": "Harnessing Neuroplasticity — Short form (Part B — Action)",
+      "description": "Short form of Harnessing Neuroplasticity: An Action Plan for Lifelong Learning and Adaptability, Part B — Action of M.03 Learning and Adaptability.",
+      "node_type": "module_publication",
+      "parent_node": "M.03",
+      "canonical_url": "https://jalam1001.github.io/human-vitality-healthspan/mental/m-03-learning-and-adaptability/action-short.html",
+      "publication_status": "published",
+      "indexable": true,
+      "created_date": "2026-12-22",
+      "last_updated_date": "2026-12-22",
+      "keywords": [
+        "harnessing neuroplasticity",
+        "learning and adaptability",
+        "action plan",
+        "physiological preparation for learning",
+        "neuroplasticity",
+        "M.03",
+        "Part B",
+        "short form"
+      ],
+      "tags": [
+        "mental",
+        "action guide",
+        "short"
+      ],
+      "related_nodes": [
+        "M.03"
+      ],
+      "relationship_types": [
+        "is_component_of"
+      ],
+      "research_references": [],
+      "evidence_assessments": [],
+      "associated_media_and_applications": [],
+      "og_image": "https://jalam1001.github.io/human-vitality-healthspan/media/images/learning/physiological-preparation-for-learning.png",
+      "publication_level": "short",
+      "author": "Javed Alam"
+    },
+    {
+      "id": "M.03.B2",
+      "title": "Harnessing Neuroplasticity — Long form (Part B — Action)",
+      "description": "Long form of Harnessing Neuroplasticity: An Action Plan for Lifelong Learning and Adaptability, Part B — Action of M.03 Learning and Adaptability.",
+      "node_type": "module_publication",
+      "parent_node": "M.03",
+      "canonical_url": "https://jalam1001.github.io/human-vitality-healthspan/mental/m-03-learning-and-adaptability/action.html",
+      "publication_status": "published",
+      "indexable": true,
+      "created_date": "2026-12-22",
+      "last_updated_date": "2026-12-22",
+      "keywords": [
+        "harnessing neuroplasticity",
+        "learning and adaptability",
+        "action plan",
+        "physiological preparation for learning",
+        "neuroplasticity",
+        "M.03",
+        "Part B",
+        "long form"
+      ],
+      "tags": [
+        "mental",
+        "action guide",
+        "long"
+      ],
+      "related_nodes": [
+        "M.03"
+      ],
+      "relationship_types": [
+        "is_component_of"
+      ],
+      "research_references": [],
+      "evidence_assessments": [],
+      "associated_media_and_applications": [],
+      "og_image": "https://jalam1001.github.io/human-vitality-healthspan/media/images/learning/physiological-preparation-for-learning.png",
+      "publication_level": "long",
+      "author": "Javed Alam"
+    },
+    {
+      "id": "M.03.B3",
+      "title": "Harnessing Neuroplasticity — Scientific references (Part B — Action)",
+      "description": "Scientific references for Harnessing Neuroplasticity, Part B — Action of M.03 Learning and Adaptability.",
+      "node_type": "module_publication",
+      "parent_node": "M.03",
+      "canonical_url": "https://jalam1001.github.io/human-vitality-healthspan/mental/m-03-learning-and-adaptability/action-references.html",
+      "publication_status": "published",
+      "indexable": true,
+      "created_date": "2026-12-22",
+      "last_updated_date": "2026-12-22",
+      "keywords": [
+        "harnessing neuroplasticity",
+        "learning and adaptability",
+        "action plan",
+        "physiological preparation for learning",
+        "neuroplasticity",
+        "M.03",
+        "Part B",
+        "references"
+      ],
+      "tags": [
+        "mental",
+        "action guide",
+        "references"
+      ],
+      "related_nodes": [
+        "M.03"
+      ],
+      "relationship_types": [
+        "is_component_of"
+      ],
+      "research_references": [],
+      "evidence_assessments": [],
+      "associated_media_and_applications": [],
+      "og_image": "https://jalam1001.github.io/human-vitality-healthspan/media/images/learning/physiological-preparation-for-learning.png",
+      "publication_level": "references",
       "author": "Javed Alam"
     },
     {

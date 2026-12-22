@@ -351,4 +351,5 @@ def build_all():
         build_section(B.BY[k])
     build_articles()
     import build_m03_canonical; build_m03_canonical.build_landing()
+    import build_m03_partb; build_m03_partb.build_all()
     build_redirects()
