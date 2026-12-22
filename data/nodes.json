@@ -285,14 +285,14 @@
     {
       "id": "M.02",
       "title": "Attention and Concentration",
-      "description": "Mental Performance functional objective M.02: Attention and Concentration. Improve sustained attention, concentration and resistance to distraction. Functional section under development.",
+      "description": "Mental Performance functional objective M.02: Attention and Concentration. Improve sustained attention, concentration and resistance to distraction. Part A — Knowledge published: The Science of Attention and Concentration (short and long forms, poster and references); Part B — Action under development.",
       "node_type": "capability_module",
       "parent_node": "MENTAL",
       "canonical_url": "https://jalam1001.github.io/human-vitality-healthspan/mental/m-02-attention-and-concentration/",
-      "publication_status": "under_development",
-      "indexable": false,
+      "publication_status": "part_a_published",
+      "indexable": true,
       "created_date": "2026-12-18",
-      "last_updated_date": "2026-12-21",
+      "last_updated_date": "2026-12-22",
       "keywords": [
         "attention",
         "concentration",
@@ -311,7 +311,10 @@
         "K.14",
         "K.10",
         "M.04",
-        "A.02"
+        "A.02",
+        "M.02.A1",
+        "M.02.A2",
+        "M.02.A3"
       ],
       "relationship_types": [
         "has_practical_resource",
@@ -321,11 +324,164 @@
       "research_references": [],
       "evidence_assessments": [],
       "associated_media_and_applications": [
-        "A.02"
+        "A.02",
+        {
+          "id": "M.02.POSTER.A",
+          "type": "image",
+          "title": "Poster — M.02 Attention and Concentration — Part A: Knowledge – The Science and Deeper Understanding",
+          "status": "published",
+          "url": "https://jalam1001.github.io/human-vitality-healthspan/media/images/attention/understanding-attention.png"
+        }
       ],
       "sequence": 2,
-      "architecture": "mental_functional_section_six_part",
-      "objective": "Improve sustained attention, concentration and resistance to distraction."
+      "architecture": "canonical_module_part_a_part_b",
+      "objective": "Improve sustained attention, concentration and resistance to distraction.",
+      "publications": [
+        {
+          "id": "M.02.A1",
+          "title": "The Science of Attention and Concentration — Short form (Part A — Knowledge)",
+          "url": "https://jalam1001.github.io/human-vitality-healthspan/mental/m-02-attention-and-concentration/knowledge-short.html",
+          "level": "short",
+          "poster": "https://jalam1001.github.io/human-vitality-healthspan/media/images/attention/understanding-attention.png"
+        },
+        {
+          "id": "M.02.A2",
+          "title": "The Science of Attention and Concentration — Long form (Part A — Knowledge)",
+          "url": "https://jalam1001.github.io/human-vitality-healthspan/mental/m-02-attention-and-concentration/knowledge.html",
+          "level": "long",
+          "poster": "https://jalam1001.github.io/human-vitality-healthspan/media/images/attention/understanding-attention.png"
+        },
+        {
+          "id": "M.02.A3",
+          "title": "The Science of Attention and Concentration — Scientific references (Part A — Knowledge)",
+          "url": "https://jalam1001.github.io/human-vitality-healthspan/mental/m-02-attention-and-concentration/m02-knowledge-references.html",
+          "level": "references"
+        },
+        {
+          "id": "M.02.POSTER.A",
+          "title": "Poster — M.02 Attention and Concentration — Part A: Knowledge – The Science and Deeper Understanding",
+          "url": "https://jalam1001.github.io/human-vitality-healthspan/media/images/attention/understanding-attention.png",
+          "level": "poster"
+        }
+      ],
+      "og_image": "https://jalam1001.github.io/human-vitality-healthspan/media/images/attention/understanding-attention.png"
+    },
+    {
+      "id": "M.02.A1",
+      "title": "The Science of Attention and Concentration — Short form (Part A — Knowledge)",
+      "description": "Short form of The Science of Attention and Concentration, Part A — Knowledge of M.02 Attention and Concentration.",
+      "node_type": "module_publication",
+      "parent_node": "M.02",
+      "canonical_url": "https://jalam1001.github.io/human-vitality-healthspan/mental/m-02-attention-and-concentration/knowledge-short.html",
+      "publication_status": "published",
+      "indexable": true,
+      "created_date": "2026-12-22",
+      "last_updated_date": "2026-12-22",
+      "keywords": [
+        "attention",
+        "concentration",
+        "attention networks",
+        "mind wandering",
+        "Idries Shah",
+        "M.02",
+        "Part A",
+        "short form"
+      ],
+      "tags": [
+        "mental",
+        "knowledge article",
+        "short"
+      ],
+      "related_nodes": [
+        "M.02"
+      ],
+      "relationship_types": [
+        "is_component_of"
+      ],
+      "research_references": [],
+      "evidence_assessments": [],
+      "associated_media_and_applications": [],
+      "og_image": "https://jalam1001.github.io/human-vitality-healthspan/media/images/attention/understanding-attention.png",
+      "publication_level": "short",
+      "author": "Javed Alam"
+    },
+    {
+      "id": "M.02.A2",
+      "title": "The Science of Attention and Concentration — Long form (Part A — Knowledge)",
+      "description": "Long form of The Science of Attention and Concentration, Part A — Knowledge of M.02 Attention and Concentration.",
+      "node_type": "module_publication",
+      "parent_node": "M.02",
+      "canonical_url": "https://jalam1001.github.io/human-vitality-healthspan/mental/m-02-attention-and-concentration/knowledge.html",
+      "publication_status": "published",
+      "indexable": true,
+      "created_date": "2026-12-22",
+      "last_updated_date": "2026-12-22",
+      "keywords": [
+        "attention",
+        "concentration",
+        "attention networks",
+        "mind wandering",
+        "Idries Shah",
+        "M.02",
+        "Part A",
+        "long form"
+      ],
+      "tags": [
+        "mental",
+        "knowledge article",
+        "long"
+      ],
+      "related_nodes": [
+        "M.02"
+      ],
+      "relationship_types": [
+        "is_component_of"
+      ],
+      "research_references": [],
+      "evidence_assessments": [],
+      "associated_media_and_applications": [],
+      "og_image": "https://jalam1001.github.io/human-vitality-healthspan/media/images/attention/understanding-attention.png",
+      "publication_level": "long",
+      "author": "Javed Alam"
+    },
+    {
+      "id": "M.02.A3",
+      "title": "The Science of Attention and Concentration — Scientific references (Part A — Knowledge)",
+      "description": "Scientific references for The Science of Attention and Concentration, Part A — Knowledge of M.02 Attention and Concentration.",
+      "node_type": "module_publication",
+      "parent_node": "M.02",
+      "canonical_url": "https://jalam1001.github.io/human-vitality-healthspan/mental/m-02-attention-and-concentration/m02-knowledge-references.html",
+      "publication_status": "published",
+      "indexable": true,
+      "created_date": "2026-12-22",
+      "last_updated_date": "2026-12-22",
+      "keywords": [
+        "attention",
+        "concentration",
+        "attention networks",
+        "mind wandering",
+        "Idries Shah",
+        "M.02",
+        "Part A",
+        "references"
+      ],
+      "tags": [
+        "mental",
+        "knowledge article",
+        "references"
+      ],
+      "related_nodes": [
+        "M.02"
+      ],
+      "relationship_types": [
+        "is_component_of"
+      ],
+      "research_references": [],
+      "evidence_assessments": [],
+      "associated_media_and_applications": [],
+      "og_image": "https://jalam1001.github.io/human-vitality-healthspan/media/images/attention/understanding-attention.png",
+      "publication_level": "references",
+      "author": "Javed Alam"
     },
     {
       "id": "M.03",

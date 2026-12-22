@@ -1014,6 +1014,33 @@
       "origin": "existing_application"
     },
     {
+      "id": "R.145",
+      "source": "M.02.A1",
+      "target": "M.02",
+      "type": "is_component_of",
+      "evidence_qualifier": "structural",
+      "note": "Part A — Knowledge publication (representation) of functional objective M.02.",
+      "origin": "architecture"
+    },
+    {
+      "id": "R.146",
+      "source": "M.02.A2",
+      "target": "M.02",
+      "type": "is_component_of",
+      "evidence_qualifier": "structural",
+      "note": "Part A — Knowledge publication (representation) of functional objective M.02.",
+      "origin": "architecture"
+    },
+    {
+      "id": "R.147",
+      "source": "M.02.A3",
+      "target": "M.02",
+      "type": "is_component_of",
+      "evidence_qualifier": "structural",
+      "note": "Part A — Knowledge publication (representation) of functional objective M.02.",
+      "origin": "architecture"
+    },
+    {
       "id": "R.114",
       "source": "A.03",
       "target": "K.01",
