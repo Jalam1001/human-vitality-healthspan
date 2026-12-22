@@ -285,7 +285,7 @@
     {
       "id": "M.02",
       "title": "Attention and Concentration",
-      "description": "Mental Performance functional objective M.02: Attention and Concentration. Improve sustained attention, concentration and resistance to distraction. Part A — Knowledge published: The Science of Attention and Concentration (short and long forms, poster and references); Part B — Action under development.",
+      "description": "Mental Performance functional objective M.02: Attention and Concentration. Improve sustained attention, concentration and resistance to distraction. Part A — Knowledge published: The Science of Attention and Concentration (short and long forms, poster and references); Part B — Action published: Developing Attentional Control (short and long forms, poster and references).",
       "node_type": "capability_module",
       "parent_node": "MENTAL",
       "canonical_url": "https://jalam1001.github.io/human-vitality-healthspan/mental/m-02-attention-and-concentration/",
@@ -314,7 +314,10 @@
         "A.02",
         "M.02.A1",
         "M.02.A2",
-        "M.02.A3"
+        "M.02.A3",
+        "M.02.B1",
+        "M.02.B2",
+        "M.02.B3"
       ],
       "relationship_types": [
         "has_practical_resource",
@@ -331,6 +334,13 @@
           "title": "Poster — M.02 Attention and Concentration — Part A: Knowledge – The Science and Deeper Understanding",
           "status": "published",
           "url": "https://jalam1001.github.io/human-vitality-healthspan/media/images/attention/understanding-attention.png"
+        },
+        {
+          "id": "M.02.POSTER.B",
+          "type": "image",
+          "title": "Poster — M.02 Attention and Concentration — Part B: Action – Developing Attentional Control",
+          "status": "published",
+          "url": "https://jalam1001.github.io/human-vitality-healthspan/media/images/attention/developing-attentional-control.png"
         }
       ],
       "sequence": 2,
@@ -361,6 +371,32 @@
           "id": "M.02.POSTER.A",
           "title": "Poster — M.02 Attention and Concentration — Part A: Knowledge – The Science and Deeper Understanding",
           "url": "https://jalam1001.github.io/human-vitality-healthspan/media/images/attention/understanding-attention.png",
+          "level": "poster"
+        },
+        {
+          "id": "M.02.B1",
+          "title": "Developing Attentional Control — Short form (Part B — Action)",
+          "url": "https://jalam1001.github.io/human-vitality-healthspan/mental/m-02-attention-and-concentration/action-short.html",
+          "level": "short",
+          "poster": "https://jalam1001.github.io/human-vitality-healthspan/media/images/attention/developing-attentional-control.png"
+        },
+        {
+          "id": "M.02.B2",
+          "title": "Developing Attentional Control — Long form (Part B — Action)",
+          "url": "https://jalam1001.github.io/human-vitality-healthspan/mental/m-02-attention-and-concentration/action.html",
+          "level": "long",
+          "poster": "https://jalam1001.github.io/human-vitality-healthspan/media/images/attention/developing-attentional-control.png"
+        },
+        {
+          "id": "M.02.B3",
+          "title": "Developing Attentional Control — Scientific references (Part B — Action)",
+          "url": "https://jalam1001.github.io/human-vitality-healthspan/mental/m-02-attention-and-concentration/m02-action-references.html",
+          "level": "references"
+        },
+        {
+          "id": "M.02.POSTER.B",
+          "title": "Poster — M.02 Attention and Concentration — Part B: Action – Developing Attentional Control",
+          "url": "https://jalam1001.github.io/human-vitality-healthspan/media/images/attention/developing-attentional-control.png",
           "level": "poster"
         }
       ],
@@ -480,6 +516,126 @@
       "evidence_assessments": [],
       "associated_media_and_applications": [],
       "og_image": "https://jalam1001.github.io/human-vitality-healthspan/media/images/attention/understanding-attention.png",
+      "publication_level": "references",
+      "author": "Javed Alam"
+    },
+    {
+      "id": "M.02.B1",
+      "title": "Developing Attentional Control — Short form (Part B — Action)",
+      "description": "Short form of Developing Attentional Control, Part B — Action of M.02 Attention and Concentration.",
+      "node_type": "module_publication",
+      "parent_node": "M.02",
+      "canonical_url": "https://jalam1001.github.io/human-vitality-healthspan/mental/m-02-attention-and-concentration/action-short.html",
+      "publication_status": "published",
+      "indexable": true,
+      "created_date": "2026-12-22",
+      "last_updated_date": "2026-12-22",
+      "keywords": [
+        "developing attentional control",
+        "attention",
+        "concentration",
+        "action plan",
+        "attentional control",
+        "Idries Shah",
+        "M.02",
+        "Part B",
+        "short form"
+      ],
+      "tags": [
+        "mental",
+        "action guide",
+        "short"
+      ],
+      "related_nodes": [
+        "M.02"
+      ],
+      "relationship_types": [
+        "is_component_of"
+      ],
+      "research_references": [],
+      "evidence_assessments": [],
+      "associated_media_and_applications": [],
+      "og_image": "https://jalam1001.github.io/human-vitality-healthspan/media/images/attention/developing-attentional-control.png",
+      "publication_level": "short",
+      "author": "Javed Alam"
+    },
+    {
+      "id": "M.02.B2",
+      "title": "Developing Attentional Control — Long form (Part B — Action)",
+      "description": "Long form of Developing Attentional Control, Part B — Action of M.02 Attention and Concentration.",
+      "node_type": "module_publication",
+      "parent_node": "M.02",
+      "canonical_url": "https://jalam1001.github.io/human-vitality-healthspan/mental/m-02-attention-and-concentration/action.html",
+      "publication_status": "published",
+      "indexable": true,
+      "created_date": "2026-12-22",
+      "last_updated_date": "2026-12-22",
+      "keywords": [
+        "developing attentional control",
+        "attention",
+        "concentration",
+        "action plan",
+        "attentional control",
+        "Idries Shah",
+        "M.02",
+        "Part B",
+        "long form"
+      ],
+      "tags": [
+        "mental",
+        "action guide",
+        "long"
+      ],
+      "related_nodes": [
+        "M.02"
+      ],
+      "relationship_types": [
+        "is_component_of"
+      ],
+      "research_references": [],
+      "evidence_assessments": [],
+      "associated_media_and_applications": [],
+      "og_image": "https://jalam1001.github.io/human-vitality-healthspan/media/images/attention/developing-attentional-control.png",
+      "publication_level": "long",
+      "author": "Javed Alam"
+    },
+    {
+      "id": "M.02.B3",
+      "title": "Developing Attentional Control — Scientific references (Part B — Action)",
+      "description": "Scientific references for Developing Attentional Control, Part B — Action of M.02 Attention and Concentration.",
+      "node_type": "module_publication",
+      "parent_node": "M.02",
+      "canonical_url": "https://jalam1001.github.io/human-vitality-healthspan/mental/m-02-attention-and-concentration/m02-action-references.html",
+      "publication_status": "published",
+      "indexable": true,
+      "created_date": "2026-12-22",
+      "last_updated_date": "2026-12-22",
+      "keywords": [
+        "developing attentional control",
+        "attention",
+        "concentration",
+        "action plan",
+        "attentional control",
+        "Idries Shah",
+        "M.02",
+        "Part B",
+        "references"
+      ],
+      "tags": [
+        "mental",
+        "action guide",
+        "references"
+      ],
+      "related_nodes": [
+        "M.02"
+      ],
+      "relationship_types": [
+        "is_component_of"
+      ],
+      "research_references": [],
+      "evidence_assessments": [],
+      "associated_media_and_applications": [],
+      "og_image": "https://jalam1001.github.io/human-vitality-healthspan/media/images/attention/developing-attentional-control.png",
       "publication_level": "references",
       "author": "Javed Alam"
     },

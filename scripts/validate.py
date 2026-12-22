@@ -254,20 +254,20 @@ else:
     for _need in ['<div class="layout">', 'class="m01-nav"', '<div class="m01-parts">', 'class="m01-part-card part-a"', 'class="m01-part-card part-b"',
                   'id="part-a"', 'id="part-b"', 'id="educational-video"', 'id="apps"', 'id="related-knowledge"', 'href="knowledge-short.html"',
                   'href="knowledge.html"', 'href="m02-knowledge-references.html"', 'Part A — Knowledge', 'Part B — Action',
-                  'media/images/attention/understanding-attention.png', 'data-slot="poster"', 'data-slot="interactive-applications"',
-                  'data-video-status="forthcoming"', 'Part A published']:
+                  'media/images/attention/understanding-attention.png', 'media/images/attention/developing-attentional-control.png', 'data-slot="interactive-applications"',
+                  'data-video-status="forthcoming"', 'Part A &amp; Part B published']:
         if _need not in _h: errors.append(f'M.02 landing: canonical module element missing {_need}')
     if 'noindex' in _h: errors.append('M.02 landing: published module should not be noindex')
     if 'class="toc"' in _h: errors.append('M.02 landing: table of contents present (canonical landing has none)')
     _order = [_h.find(x) for x in ['class="m01-nav"', '<div class="m01-parts">', 'id="educational-video"', 'id="apps"', 'id="related-knowledge"']]
     if _order != sorted(_order): errors.append(f'M.02 landing: section order differs from canonical order {_order}')
-for _f in ['index.html', 'knowledge-short.html', 'knowledge.html', 'm02-knowledge-references.html']:
+for _f in ['index.html', 'knowledge-short.html', 'knowledge.html', 'm02-knowledge-references.html', 'action-short.html', 'action.html', 'm02-action-references.html']:
     _p = _M2/_f
     if not _p.exists(): errors.append(f'M.02 page missing {_f}'); continue
     _h = _p.read_text(encoding='utf-8')
     _m = re.search(r'<nav class="m01-nav" aria-label="M\.02 Attention and Concentration publications">(.*?)</nav>', _h, re.S)
     if not _m: errors.append(f'M.02 {_f}: canonical module sub-navigation missing'); continue
-    for _lab in ['M.02 Attention and Concentration overview', 'Part A · Short form', 'Part A · Long form', 'Part A · References', 'Part B · Action (under development)', 'Educational video']:
+    for _lab in ['M.02 Attention and Concentration overview', 'Part A · Short form', 'Part A · Long form', 'Part A · References', 'Part B · Short form', 'Part B · Long form', 'Part B · References', 'Educational video']:
         if _lab not in _m.group(1): errors.append(f'M.02 {_f}: sub-navigation missing "{_lab}"')
     if f'href="{_f}" aria-current="page"' not in _m.group(1): errors.append(f'M.02 {_f}: sub-navigation current page not marked')
     if _h.count('<h1') != 1: errors.append(f'M.02 {_f}: expected exactly one h1, found {_h.count("<h1")}')
@@ -281,6 +281,25 @@ for _src, _pub in [('knowledge-short', 'knowledge-short.html'), ('knowledge-long
     if 'media/images/attention/understanding-attention.png' not in _h or 'og:image' not in _h: errors.append(f'M.02 Part A {_pub}: poster or og:image missing')
 _m2p = list((ROOT/'media/images/attention').glob('understanding-attention.*'))
 if len(_m2p) != 1: errors.append(f'M.02 Part A poster should be stored once, found {len(_m2p)}')
+
+
+# M.02 Part B — Action integration: Part B card live; Part B sources verbatim
+if _m2.exists():
+    _h = _m2.read_text(encoding='utf-8')
+    _pb = _h[_h.find('class="m01-part-card part-b"'):_h.find('id="educational-video"')]
+    if 'Under development' in _pb or 'placeholder' in _pb: errors.append('M.02 landing: Part B card still contains a placeholder')
+    for _need in ['href="action-short.html"', 'href="action.html"', 'href="m02-action-references.html"', 'developing-attentional-control.png']:
+        if _need not in _pb: errors.append(f'M.02 landing: Part B card missing {_need}')
+for _src, _pub in [('action-short', 'action-short.html'), ('action-long', 'action.html'), ('action-references', 'm02-action-references.html')]:
+    _sp = ROOT/f'content/m-02/{_src}.source.html.txt'; _pp = _M2/_pub
+    if not _sp.exists() or not _pp.exists(): errors.append(f'M.02 Part B {_pub}: source or page missing'); continue
+    _t = _sp.read_text(encoding='utf-8'); _b = _t[re.search(r'<body[^>]*>', _t).end():_t.rfind('</body>')]
+    _h = _pp.read_text(encoding='utf-8')
+    if _b not in _h: errors.append(f'M.02 Part B {_pub}: supplied content not preserved verbatim')
+    if 'noindex' in _h: errors.append(f'M.02 Part B {_pub}: noindex')
+    if 'media/images/attention/developing-attentional-control.png' not in _h or 'og:image' not in _h: errors.append(f'M.02 Part B {_pub}: Part B poster or og:image missing')
+_m2pb = list((ROOT/'media/images/attention').glob('developing-attentional-control.*'))
+if len(_m2pb) != 1: errors.append(f'M.02 Part B poster should be stored once, found {len(_m2pb)}')
 
 # v0.3.1: no outdated v0.1.0 Mental labels/URLs outside redirect pages; footer version consistent
 OLD_URLS = ['m-03-cognitive-processing-speed', 'm-05-learning-and-neuroplasticity', 'm-06-emotional-and-psychological-well-being',

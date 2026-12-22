@@ -9,7 +9,7 @@ Part A — Knowledge publications, generated from the approved sources stored ve
   m02-knowledge-references.html   references  (knowledge-references.source.html.txt)
 The references are published as their own page: the approved short and long forms link to "m02-knowledge-references.html",
 so keeping that filename preserves the supplied links verbatim.
-Part B — Action, the educational video and interactive applications are clearly labelled placeholders.
+Part B — Action links the approved poster, short form, long form and references; the educational video and interactive applications are clearly labelled placeholders.
 No intellectual content is generated here.
 """
 import sys, pathlib
@@ -32,23 +32,36 @@ POSTER_ALT = ("Poster — M.02 Attention and Concentration — Part A: Knowledge
               "aging and neuroplasticity, and key takeaways.")
 MOD = {"id": "M.02", "title": "Attention and Concentration", "rel": REL}
 
+B_SHORT, B_LONG, B_REFS = "action-short.html", "action.html", "m02-action-references.html"
+POSTER_B = "media/images/attention/developing-attentional-control.png"
+PBW, PBH = 1536, 1024
+POSTER_B_LABEL = "Poster — M.02 Attention and Concentration — Part B: Action – Developing Attentional Control"
+POSTER_B_ALT = ("Poster — M.02 Attention and Concentration — Part B: Action – Developing Attentional Control. A practical plan for daily life: the goal "
+                "(stronger focus, less distraction, deeper learning, more mental energy), physiological preparation, mental preparation, attention training, "
+                "progressive challenge, environmental optimization, Idries Shah's complementary perspective, measurement, daily practice and weekly review, and key takeaway.")
+
 def subnav(current):
     landing = current == "index.html"
-    key = current if current in (K_SHORT, K_LONG, K_REFS) else "index.html"
+    key = current if current in (K_SHORT, K_LONG, K_REFS, B_SHORT, B_LONG, B_REFS) else "index.html"
     pre = "" if landing else "./"
     items = [(pre + "index.html" if landing else "./", "M.02 Attention and Concentration overview", "index.html"),
              (K_SHORT, "Part A · Short form", K_SHORT),
              (K_LONG, "Part A · Long form", K_LONG),
              (K_REFS, "Part A · References", K_REFS),
-             (pre + "#part-b", "Part B · Action (under development)", "part-b"),
+             (B_SHORT, "Part B · Short form", B_SHORT),
+             (B_LONG, "Part B · Long form", B_LONG),
+             (B_REFS, "Part B · References", B_REFS),
              (pre + "#educational-video", "Educational video", "video")]
     return C.subnav(MOD, items, key)
 
 def poster():
     return C.poster("../../" + POSTER, PW, PH, POSTER_LABEL, POSTER_ALT)
 
-def social(html):
-    return M1.add_social(html, B.BASE + POSTER).replace('content="M.01 Memory poster by Javed Alam"', f'content="{E(POSTER_LABEL)}"')
+def poster_b():
+    return C.poster("../../" + POSTER_B, PBW, PBH, POSTER_B_LABEL, POSTER_B_ALT)
+
+def social(html, img=POSTER, label=POSTER_LABEL):
+    return M1.add_social(html, B.BASE + img).replace('content="M.01 Memory poster by Javed Alam"', f'content="{E(label)}"')
 
 def build_landing():
     n = dict(B.BY["M.02"]); rel = REL; r = B.depth_root(rel)
@@ -56,12 +69,10 @@ def build_landing():
         (K_SHORT, "Short Form — The Science of Attention and Concentration", None),
         (K_LONG, "Long Form — The Science of Attention and Concentration", None),
         (K_REFS, "Scientific References", None)])
-    card_b = C.part_card("b", "Part B — Action: Attention and Concentration in Practice", C.poster_placeholder("Part B — Action"), [
-        (None, "Poster — Part B", "Awaiting approved poster."),
-        (None, "Short Form — Part B", "Awaiting approved content."),
-        (None, "Long Form — Part B", "Awaiting approved content."),
-        (None, "Scientific References — Part B", "Awaiting approved references.")])
-    card_b = card_b.replace('</h2>', '</h2><p class="under-development"><strong>Under development.</strong> Part B — Action is awaiting approved content. No action plan is published here yet.</p>', 1)
+    card_b = C.part_card("b", "Part B — Action: Developing Attentional Control", poster_b(), [
+        (B_SHORT, "Short Form — Developing Attentional Control", None),
+        (B_LONG, "Long Form — Developing Attentional Control", None),
+        (B_REFS, "Scientific References", None)])
     video = C.video_placeholder('<p>The educational video will integrate both branches of M.02 — Attention and Concentration: '
                                 'the scientific understanding of attention and concentration (Part A — Knowledge) and its practical assessment and improvement (Part B — Action).</p>')
     apps = C.apps_placeholder("Attention and concentration applications")
@@ -75,13 +86,13 @@ def build_landing():
                f'<p><a href="{r}navigation/knowledge-map.html">See M.02 on the Knowledge Map</a></p></section>')
     lede = ('<p class="lede">M.02 — Attention and Concentration is organized in two complementary parts. '
             '<strong>Part A — Knowledge</strong> presents the scientific understanding of attention and concentration; '
-            '<strong>Part B — Action</strong> will present assessment, practical interventions and applications. Each part provides a visual poster, a short form, a long form and scientific references. '
+            '<strong>Part B — Action</strong> presents assessment, practical interventions and applications. Each part provides a visual poster, a short form, a long form and scientific references. '
             'You may enter at any level.</p>'
             '<p class="lede">' + E(M.OBJECTIVES["M.02"]) + '</p>')
     body = C.landing(MOD, M.meta_line(n), subnav("index.html"), lede, card_a, card_b, video, apps, related, "Mental Performance · Capability module")
     title = "M.02 Attention and Concentration — Mental Performance | Human Vitality"
     desc = ("M.02 Attention and Concentration, in the canonical Part A — Knowledge / Part B — Action module architecture: "
-            "The Science of Attention and Concentration (poster, short form, long form and references) in Part A; Part B awaiting approved content.")
+            "The Science of Attention and Concentration (poster, short form, long form and references) in Part A; Developing Attentional Control (poster, short form, long form and references) in Part B.")
     html = B.page(rel, n, title, desc, body, ["HV.00", "MENTAL", "M.02"], indexable=True, og_type="article")
     B.write(rel, social(html))
 
@@ -132,6 +143,52 @@ def build_publications():
         html = B.page(rel, n, title, desc, content, ["HV.00", "MENTAL", "M.02", nid], indexable=True, og_type="article")
         B.write(rel, social(html))
 
+def pubnav_b(kind, bottom=False):
+    cls = "m01-pubnav m01-pubnav-bottom" if bottom else "m01-pubnav"
+    cur = '<span aria-current="page">{}</span>'
+    cross = [f'<a class="btn-link" href="{K_SHORT}">Go to Part A — Knowledge: Short form</a>', f'<a href="{K_LONG}">Part A Long form</a>']
+    if kind == "short":
+        label = "Part B — Action · Short form"
+        links = [cur.format("Short form"), f'<a class="btn-link" href="{B_LONG}">Read the long-form action guide →</a>', f'<a href="{B_REFS}">Scientific references</a>'] + cross + ['<a href="./">M.02 — Attention and Concentration</a>']
+    elif kind == "long":
+        label = "Part B — Action · Long form"
+        links = [f'<a href="{B_SHORT}">Short form</a>', cur.format("Long form"), f'<a href="{B_REFS}">Scientific references</a>'] + cross + ['<a href="./">M.02 — Attention and Concentration</a>']
+    else:
+        label = "Part B — Action · Scientific references"
+        links = [f'<a href="{B_SHORT}">Short form</a>', f'<a href="{B_LONG}">Long form</a>', cur.format("Scientific references"), '<a href="./">M.02 — Attention and Concentration</a>']
+    head = "" if bottom else f'<p class="m01-part">{label}</p>'
+    return f'<nav class="{cls}" aria-label="{label} navigation">{head}<p>' + " · ".join(links) + "</p></nav>"
+
+PAGES_B = [
+    ("short", B_SHORT, "action-short.source.html.txt", "M.02.B1",
+     "Developing Attentional Control — Short Form | M.02 Attention and Concentration, Part B — Action | Human Vitality",
+     "Short form of Developing Attentional Control (M.02 Attention and Concentration, Part B — Action): preparing the brain and mind, training attention, gradual challenge, environment, psychological autonomy, measuring progress and daily habit."),
+    ("long", B_LONG, "action-long.source.html.txt", "M.02.B2",
+     "Developing Attentional Control — Long Form | M.02 Attention and Concentration, Part B — Action | Human Vitality",
+     "Long form of Developing Attentional Control (M.02 Attention and Concentration, Part B — Action): physiological and mental preparation, training the forms of attention, progressive challenge and transfer, environmental and digital optimization, psychological autonomy, assessment and daily practice."),
+    ("refs", B_REFS, "action-references.source.html.txt", "M.02.B3",
+     "Scientific References | M.02 Attention and Concentration, Part B — Action | Human Vitality",
+     "Scientific references for Developing Attentional Control (M.02 Attention and Concentration, Part B — Action), including complementary psychological and philosophical sources."),
+]
+
+def build_part_b():
+    for kind, fname, src, nid, title, desc in PAGES_B:
+        rel = REL + fname
+        n = dict(B.BY[nid])
+        styles, body = M1.split_source((SRC/src).read_text(encoding="utf-8"))
+        css = "\n".join(M1.scope_css(s) for s in styles)
+        content = "\n".join([
+            f'<style class="hv-publication-style">\n/* Supplied publication styles, scoped to .hv-publication */\n{css}\n</style>',
+            subnav(fname),
+            poster_b(),
+            pubnav_b(kind),
+            f'<div class="hv-publication" data-source="{src}">{body}</div>',
+            pubnav_b(kind, bottom=True),
+            B.DISCLAIMER_NOTE])
+        html = B.page(rel, n, title, desc, content, ["HV.00", "MENTAL", "M.02", nid], indexable=True, og_type="article")
+        B.write(rel, social(html, POSTER_B, POSTER_B_LABEL))
+
 def build_all():
     build_landing()
     build_publications()
+    build_part_b()
