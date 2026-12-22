@@ -9,7 +9,7 @@ Part A — Knowledge publications, generated from the approved sources stored ve
   m02-knowledge-references.html   references  (knowledge-references.source.html.txt)
 The references are published as their own page: the approved short and long forms link to "m02-knowledge-references.html",
 so keeping that filename preserves the supplied links verbatim.
-Part B — Action links the approved poster, short form, long form and references; the educational video and interactive applications are clearly labelled placeholders.
+Part B — Action links the approved poster, short form, long form and references; the educational video (YouTube lpjI2YWsHTA) is embedded; interactive applications are a clearly labelled placeholder.
 No intellectual content is generated here.
 """
 import sys, pathlib
@@ -39,6 +39,14 @@ POSTER_B_LABEL = "Poster — M.02 Attention and Concentration — Part B: Action
 POSTER_B_ALT = ("Poster — M.02 Attention and Concentration — Part B: Action – Developing Attentional Control. A practical plan for daily life: the goal "
                 "(stronger focus, less distraction, deeper learning, more mental energy), physiological preparation, mental preparation, attention training, "
                 "progressive challenge, environmental optimization, Idries Shah's complementary perspective, measurement, daily practice and weekly review, and key takeaway.")
+
+VIDEO_CHAPTERS = [
+    ("0:00", "Who controls your attention?"), ("0:43", "What is attention, really?"), ("2:01", "How many kinds of attention?"),
+    ("3:04", "Inside the brain: networks and chemistry"), ("4:33", "Is a wandering mind the enemy?"), ("5:27", "Why does the body decide?"),
+    ("6:38", "The phone test: count your switches"), ("7:40", "Can attention be trained at any age?"), ("9:25", "The Shah turn: attention we seek"),
+    ("11:22", "Part B: prepare the instrument"), ("13:58", "The training: select, sustain, switch, observe"),
+    ("16:26", "Autonomy, measurement, and the four weeks"),
+]
 
 def subnav(current):
     landing = current == "index.html"
@@ -73,8 +81,23 @@ def build_landing():
         (B_SHORT, "Short Form — Developing Attentional Control", None),
         (B_LONG, "Long Form — Developing Attentional Control", None),
         (B_REFS, "Scientific References", None)])
-    video = C.video_placeholder('<p>The educational video will integrate both branches of M.02 — Attention and Concentration: '
-                                'the scientific understanding of attention and concentration (Part A — Knowledge) and its practical assessment and improvement (Part B — Action).</p>')
+    # Educational video published on YouTube (December 22, 2026). Description paragraphs and chapters are Javed Alam's YouTube text, verbatim;
+    # the hashtags are omitted.
+    video_intro = "".join([
+        '<p>This educational video integrates both branches of M.02 — Attention and Concentration: the scientific understanding of attention and concentration (Part A — Knowledge) and its practical assessment and improvement (Part B — Action).</p>',
+        '<div class="video-description">',
+        '<p>Attention is a limited resource. Every day something is spending it: a task, a worry, a notification, a face on a screen. If you do not choose where it goes, someone else will happily choose for you.</p>',
+        "<p>Part A explains how attention works: its forms, the brain networks and chemistry behind it, mind wandering, sleep, stress and exercise, the real cost of task switching, aging and trainability — and Idries Shah's complementary view of attention as something we seek, give and exchange.</p>",
+        '<p>Part B is the practice: a baseline week, physiological and mental preparation, training selective, sustained, executive and open attention in progressive intervals, environment and digital design, an attention diary, honest measurement, and a four-week progression.</p>',
+        '<p>English narration with Hindi subtitles.</p>',
+        '<p>Educational film, not medical advice. Sudden, progressive or impairing concentration problems deserve professional assessment.</p>',
+        '<p>Who is spending your attention right now?</p>',
+        '<details class="video-chapters"><summary>Chapters</summary><ol class="related-list">' + "".join(
+            f'<li><span class="node-id">{E(t)}</span>{E(c)}</li>' for t, c in VIDEO_CHAPTERS) + '</ol></details>',
+        '</div>'])
+    video = C.video_published(video_intro, "https://www.youtube-nocookie.com/embed/lpjI2YWsHTA",
+                              "Who Controls Your Attention — You, or Your Phone? | M.02 Attention and Concentration (Educational Video)",
+                              "https://youtu.be/lpjI2YWsHTA", "Javed Alam (@jalam1001) / Human Vitality")
     apps = C.apps_placeholder("Attention and concentration applications")
     def rl(i):
         o = B.BY[i]; ext = ' class="ext" rel="noopener"' if o.get("external") else ""

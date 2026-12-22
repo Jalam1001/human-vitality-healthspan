@@ -255,7 +255,7 @@ else:
                   'id="part-a"', 'id="part-b"', 'id="educational-video"', 'id="apps"', 'id="related-knowledge"', 'href="knowledge-short.html"',
                   'href="knowledge.html"', 'href="m02-knowledge-references.html"', 'Part A — Knowledge', 'Part B — Action',
                   'media/images/attention/understanding-attention.png', 'media/images/attention/developing-attentional-control.png', 'data-slot="interactive-applications"',
-                  'data-video-status="forthcoming"', 'Part A &amp; Part B published']:
+                  'data-video-status="published"', 'youtube-nocookie.com/embed/lpjI2YWsHTA', 'Part A, Part B &amp; educational video published']:
         if _need not in _h: errors.append(f'M.02 landing: canonical module element missing {_need}')
     if 'noindex' in _h: errors.append('M.02 landing: published module should not be noindex')
     if 'class="toc"' in _h: errors.append('M.02 landing: table of contents present (canonical landing has none)')
@@ -302,6 +302,18 @@ _m2pb = list((ROOT/'media/images/attention').glob('developing-attentional-contro
 if len(_m2pb) != 1: errors.append(f'M.02 Part B poster should be stored once, found {len(_m2pb)}')
 
 
+# M.02 educational video: published embed, direct link, verbatim description, apps placeholder unchanged
+if _m2.exists():
+    _h = _m2.read_text(encoding='utf-8')
+    _v = _h[_h.find('<section class="m01-video"'):]
+    _v = _v[:_v.find('</section>')]
+    for _need in ['<iframe src="https://www.youtube-nocookie.com/embed/lpjI2YWsHTA"', 'allowfullscreen', 'loading="lazy"', 'referrerpolicy="strict-origin-when-cross-origin"',
+                  'href="https://youtu.be/lpjI2YWsHTA"', 'Javed Alam (@jalam1001) / Human Vitality', 'English narration with Hindi subtitles.',
+                  'Educational film, not medical advice. Sudden, progressive or impairing concentration problems deserve professional assessment.',
+                  'Who is spending your attention right now?', '<details class="video-chapters">']:
+        if _need not in _v: errors.append(f'M.02 educational video: missing {_need}')
+    if 'autoplay' in _v: errors.append('M.02 educational video: autoplay present')
+    if 'Under development' in _v: errors.append('M.02 educational video: placeholder still present')
 # M.04 Reasoning and Executive Function — Part A — Knowledge integration (canonical module architecture)
 _M4 = ROOT/'mental/m-04-reasoning-and-executive-function'
 _m4 = _M4/'index.html'

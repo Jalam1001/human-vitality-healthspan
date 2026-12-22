@@ -69,8 +69,8 @@ EXT = {
 def status_badge(n):
     s = n["publication_status"]
     if s == "under_development": return '<span class="badge badge-dev">Under development</span>'
-    if s == "part_a_published":  # M.02: Part A and Part B published; video and apps under development
-        return '<span class="badge badge-live">Part A &amp; Part B published</span> <span class="badge badge-dev">Video &amp; apps under development</span>'
+    if s == "part_a_published":  # M.02: Part A, Part B and educational video published; apps under development
+        return '<span class="badge badge-live">Part A, Part B &amp; educational video published</span> <span class="badge badge-dev">Interactive apps under development</span>'
     if s == "part_a_knowledge_published":  # M.04: Part A and Part B published; video and apps under development
         return '<span class="badge badge-live">Part A &amp; Part B published</span> <span class="badge badge-dev">Video &amp; apps under development</span>'
     if s == "initial_research_published":  # M.03: Part A and Part B published (approved cleanup, Dec 22, 2026)

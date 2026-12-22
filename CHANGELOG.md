@@ -65,6 +65,16 @@ M.03 — Learning and Adaptability, Part B — Action: website integration (vers
 - Educational video and interactive application placeholders unchanged. Footer version remains 0.3.2.
 - `scripts/validate.py` checks the Part B pages, their verbatim sources, the unified sub-navigation, the Part B card and the new status badge.
 
+### Added — M.02 Attention and Concentration, Educational Video (December 22, 2026)
+- M.02 educational video "Who Controls Your Attention — You, or Your Phone? | M.02 Attention and Concentration" (YouTube `lpjI2YWsHTA`, 19:19) embedded in the `#educational-video` section of the M.02 landing page, following the M.01 Memory pattern and the canonical template (`scripts/canonical_module.py`, `video_published`): responsive 16:9 privacy-enhanced `youtube-nocookie.com` iframe (no autoplay, lazy loading, fullscreen enabled), direct "Watch on YouTube" link to `https://youtu.be/lpjI2YWsHTA`, and credit Javed Alam (@jalam1001) / Human Vitality.
+- The video section shows Javed Alam's YouTube description verbatim (overview paragraphs, "English narration with Hindi subtitles.", the educational disclaimer and closing question) and the 12 chapters in a collapsible list; the hashtags are omitted. No video files are stored in the repository.
+- Metadata: `M.02.VIDEO` added to M.02 `associated_media_and_applications` in `data/nodes.json`.
+
+### Changed — M.02 Educational Video
+- M.02 status badge on the M.02 landing page and the Mental Performance listing: "Part A, Part B & educational video published · Interactive apps under development".
+- The M.02 sub-navigation already linked "Educational video" to `#educational-video` on all seven M.02 pages; unchanged. Interactive applications placeholder unchanged.
+- `scripts/validate.py` checks the published M.02 video embed, link, verbatim description and the new status badge.
+
 ## [0.3.2] — 2026-12-21
 
 Module architecture standardization: M.01 Memory as the canonical module template.
