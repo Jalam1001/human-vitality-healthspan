@@ -1372,6 +1372,33 @@
       "evidence_qualifier": "structural",
       "note": "Part A — Knowledge publication (representation) of functional objective M.04.",
       "origin": "architecture"
+    },
+    {
+      "id": "R.154",
+      "source": "M.04.B1",
+      "target": "M.04",
+      "type": "is_component_of",
+      "evidence_qualifier": "structural",
+      "note": "Part B — Action publication (representation) of functional objective M.04.",
+      "origin": "architecture"
+    },
+    {
+      "id": "R.155",
+      "source": "M.04.B2",
+      "target": "M.04",
+      "type": "is_component_of",
+      "evidence_qualifier": "structural",
+      "note": "Part B — Action publication (representation) of functional objective M.04.",
+      "origin": "architecture"
+    },
+    {
+      "id": "R.156",
+      "source": "M.04.B3",
+      "target": "M.04",
+      "type": "is_component_of",
+      "evidence_qualifier": "structural",
+      "note": "Part B — Action publication (representation) of functional objective M.04.",
+      "origin": "architecture"
     }
   ]
 }

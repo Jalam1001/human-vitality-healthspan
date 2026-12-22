@@ -8,10 +8,15 @@ Part A — Knowledge publications, generated from the approved sources stored ve
   knowledge.html              long form   (knowledge-long.source.html.txt)
   knowledge-references.html   references  (knowledge-references.source.html.txt)
 The supplied sources contain no internal cross-links between the three documents, so no supplied link depends on a filename.
-Part B — Action, the educational video and interactive applications are clearly labelled placeholders.
+Part B — Action publications "Developing the Ability to Think, Reason and Decide", from the approved sources stored verbatim in content/m-04/:
+  action-short.html           short form  (action-short.source.html.txt)
+  action.html                 long form   (action-long.source.html.txt)
+  action-references.html      references  (action-references.source.html.txt)
+The supplied Part B sources contain no internal cross-links, so no supplied link depends on a filename.
+The educational video and interactive applications are clearly labelled placeholders.
 No intellectual content is generated here.
 """
-import sys, pathlib
+import sys, pathlib, re
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import build as B
 import build_mental as M
@@ -30,26 +35,39 @@ POSTER_ALT = ("Poster — Reasoning and Executive Function — How We Think, Dec
               "intuition (fast) and analysis (slow) as two paths; sleep, exercise, nutrition, stress control and mindful awareness; "
               "the brain's control system, two modes of thinking, human decision-making, a dynamic, trainable brain, and AI as a cognitive partner; "
               "think clearly, question assumptions, recognize biases, make better decisions.")
+B_SHORT, B_LONG, B_REFS = "action-short.html", "action.html", "action-references.html"
+POSTER_B = "media/images/reasoning/think-reason-decide-act.png"
+PBW, PBH = 1536, 1024
+POSTER_B_LABEL = "Poster — Think · Reason · Decide · Act — A Practical Guide to Sharper Thinking and Better Decisions"
+POSTER_B_ALT = ("Poster — Think · Reason · Decide · Act — A Practical Guide to Sharper Thinking and Better Decisions (M.04 Reasoning and Executive Function, Part B — Action). "
+                "Reasoning (logical, analytical and creative thinking), problem-solving, plan and execute, intuition (experience, meditation and breathwork, calibrated with feedback), "
+                "thinking at the right pace, avoiding biases, evaluating risk, metacognition, using AI wisely, and the goal: better understanding, wiser decisions and greater independence in a complex world.")
+PART_B_NAME = "Developing the Ability to Think, Reason and Decide"
 MOD = {"id": "M.04", "title": "Reasoning and Executive Function", "rel": REL}
 PART_A_NAME = "The Neuroscience and Psychology of Human Reasoning"
 
 def subnav(current):
     landing = current == "index.html"
-    key = current if current in (K_SHORT, K_LONG, K_REFS) else "index.html"
+    key = current if current in (K_SHORT, K_LONG, K_REFS, B_SHORT, B_LONG, B_REFS) else "index.html"
     pre = "" if landing else "./"
     items = [(pre + "index.html" if landing else "./", "M.04 Reasoning and Executive Function overview", "index.html"),
              (K_SHORT, "Part A · Short form", K_SHORT),
              (K_LONG, "Part A · Long form", K_LONG),
              (K_REFS, "Part A · References", K_REFS),
-             (pre + "#part-b", "Part B · Action (under development)", "part-b"),
+             (B_SHORT, "Part B · Short form", B_SHORT),
+             (B_LONG, "Part B · Long form", B_LONG),
+             (B_REFS, "Part B · References", B_REFS),
              (pre + "#educational-video", "Educational video", "video")]
     return C.subnav(MOD, items, key)
+
+def poster_b():
+    return C.poster("../../" + POSTER_B, PBW, PBH, POSTER_B_LABEL, POSTER_B_ALT)
 
 def poster():
     return C.poster("../../" + POSTER, PW, PH, POSTER_LABEL, POSTER_ALT)
 
-def social(html):
-    return M1.add_social(html, B.BASE + POSTER).replace('content="M.01 Memory poster by Javed Alam"', f'content="{E(POSTER_LABEL)}"')
+def social(html, img=POSTER, label=POSTER_LABEL):
+    return M1.add_social(html, B.BASE + img).replace('content="M.01 Memory poster by Javed Alam"', f'content="{E(label)}"')
 
 def build_landing():
     n = dict(B.BY["M.04"]); rel = REL; r = B.depth_root(rel)
@@ -57,12 +75,10 @@ def build_landing():
         (K_SHORT, "Short Form — " + PART_A_NAME, None),
         (K_LONG, "Long Form — " + PART_A_NAME, None),
         (K_REFS, "Scientific References", None)])
-    card_b = C.part_card("b", "Part B — Action: Reasoning and Executive Function in Practice", C.poster_placeholder("Part B — Action"), [
-        (None, "Poster — Part B", "Awaiting approved poster."),
-        (None, "Short Form — Part B", "Awaiting approved content."),
-        (None, "Long Form — Part B", "Awaiting approved content."),
-        (None, "Scientific References — Part B", "Awaiting approved references.")])
-    card_b = card_b.replace('</h2>', '</h2><p class="under-development"><strong>Under development.</strong> Part B — Action is awaiting approved content. No action plan is published here yet.</p>', 1)
+    card_b = C.part_card("b", "Part B — Action: " + PART_B_NAME, poster_b(), [
+        (B_SHORT, "Short Form — " + PART_B_NAME, None),
+        (B_LONG, "Long Form — " + PART_B_NAME, None),
+        (B_REFS, "Scientific References", None)])
     video = C.video_placeholder('<p>The educational video will integrate both branches of M.04 — Reasoning and Executive Function: '
                                 'the scientific understanding of reasoning and executive function (Part A — Knowledge) and its practical assessment and improvement (Part B — Action).</p>')
     apps = C.apps_placeholder("Reasoning and executive function applications")
@@ -75,13 +91,13 @@ def build_landing():
                f'<p><a href="{r}navigation/knowledge-map.html">See M.04 on the Knowledge Map</a></p></section>')
     lede = ('<p class="lede">M.04 — Reasoning and Executive Function is organized in two complementary parts. '
             '<strong>Part A — Knowledge</strong> presents the scientific understanding of reasoning and executive function; '
-            '<strong>Part B — Action</strong> will present assessment, practical interventions and applications. Each part provides a visual poster, a short form, a long form and scientific references. '
+            '<strong>Part B — Action</strong> presents assessment, practical interventions and applications. Each part provides a visual poster, a short form, a long form and scientific references. '
             'You may enter at any level.</p>'
             '<p class="lede">' + E(M.OBJECTIVES["M.04"]) + '</p>')
     body = C.landing(MOD, M.meta_line(n), subnav("index.html"), lede, card_a, card_b, video, apps, related, "Mental Performance · Capability module")
     title = "M.04 Reasoning and Executive Function — Mental Performance | Human Vitality"
     desc = ("M.04 Reasoning and Executive Function, in the canonical Part A — Knowledge / Part B — Action module architecture: "
-            + PART_A_NAME + " (poster, short form, long form and references) in Part A; Part B awaiting approved content.")
+            + PART_A_NAME + " (poster, short form, long form and references) in Part A; " + PART_B_NAME + " (poster, short form, long form and references) in Part B.")
     html = B.page(rel, n, title, desc, body, ["HV.00", "MENTAL", "M.04"], indexable=True, og_type="article")
     B.write(rel, social(html))
 
@@ -132,6 +148,61 @@ def build_publications():
         html = B.page(rel, n, title, desc, content, ["HV.00", "MENTAL", "M.04", nid], indexable=True, og_type="article")
         B.write(rel, social(html))
 
+def pubnav_b(kind, bottom=False):
+    cls = "m01-pubnav m01-pubnav-bottom" if bottom else "m01-pubnav"
+    cur = '<span aria-current="page">{}</span>'
+    cross = [f'<a class="btn-link" href="{K_SHORT}">Go to Part A — Knowledge: Short form</a>', f'<a href="{K_LONG}">Part A Long form</a>']
+    if kind == "short":
+        label = "Part B — Action · Short form"
+        links = [cur.format("Short form"), f'<a class="btn-link" href="{B_LONG}">Read the long-form action guide →</a>', f'<a href="{B_REFS}">Scientific references</a>'] + cross + ['<a href="./">M.04 — Reasoning and Executive Function</a>']
+    elif kind == "long":
+        label = "Part B — Action · Long form"
+        links = [f'<a href="{B_SHORT}">Short form</a>', cur.format("Long form"), f'<a href="{B_REFS}">Scientific references</a>'] + cross + ['<a href="./">M.04 — Reasoning and Executive Function</a>']
+    else:
+        label = "Part B — Action · Scientific references"
+        links = [f'<a href="{B_SHORT}">Short form</a>', f'<a href="{B_LONG}">Long form</a>', cur.format("Scientific references"), '<a href="./">M.04 — Reasoning and Executive Function</a>']
+    head = "" if bottom else f'<p class="m01-part">{label}</p>'
+    return f'<nav class="{cls}" aria-label="{label} navigation">{head}<p>' + " · ".join(links) + "</p></nav>"
+
+PAGES_B = [
+    ("short", B_SHORT, "action-short.source.html.txt", "M.04.B1",
+     "Developing the Ability to Think, Reason and Decide — Short Form | M.04 Reasoning and Executive Function, Part B — Action | Human Vitality",
+     "Short form of M.04 Reasoning and Executive Function, Part B — Action: developing logical, analytical and creative reasoning, intuition, Kahneman and Tversky as a practical framework, metacognition, AI as a cognitive prosthesis, and evaluating progress."),
+    ("long", B_LONG, "action-long.source.html.txt", "M.04.B2",
+     "Developing the Ability to Think, Reason and Decide — Long Form | M.04 Reasoning and Executive Function, Part B — Action | Human Vitality",
+     "Long form of M.04 Reasoning and Executive Function, Part B — Action: reasoning in everyday life, logical, analytical and creative reasoning, systematic problem-solving, planning, intuition, cognitive biases, risk, metacognition, AI as a cognitive prosthesis, daily practice and measuring progress."),
+    ("refs", B_REFS, "action-references.source.html.txt", "M.04.B3",
+     "Scientific References | M.04 Reasoning and Executive Function, Part B — Action | Human Vitality",
+     "Scientific references for M.04 Reasoning and Executive Function, Part B — Action: reasoning, problem-solving, intuition, meditation, breathwork, decision-making, metacognition and AI-assisted cognitive development."),
+]
+
+def split_part_b_source(text):
+    """Like M1.split_source, but also accepts the approved Part B long form, which has no <head>/<body> tags:
+    its content (including its interactive expected-value script) follows </style> directly and ends before </html>."""
+    if re.search(r"<body[^>]*>", text):
+        return M1.split_source(text)
+    styles = re.findall(r"<style[^>]*>([\s\S]*?)</style>", text)
+    body = text[text.rindex("</style>") + len("</style>"): text.rfind("</html>")]
+    return styles, body
+
+def build_part_b():
+    for kind, fname, src, nid, title, desc in PAGES_B:
+        rel = REL + fname
+        n = dict(B.BY[nid])
+        styles, body = split_part_b_source((SRC/src).read_text(encoding="utf-8"))
+        css = "\n".join(M1.scope_css(s) for s in styles)
+        content = "\n".join([
+            f'<style class="hv-publication-style">\n/* Supplied publication styles, scoped to .hv-publication */\n{css}\n</style>',
+            subnav(fname),
+            poster_b(),
+            pubnav_b(kind),
+            f'<div class="hv-publication" data-source="{src}">{body}</div>',
+            pubnav_b(kind, bottom=True),
+            B.DISCLAIMER_NOTE])
+        html = B.page(rel, n, title, desc, content, ["HV.00", "MENTAL", "M.04", nid], indexable=True, og_type="article")
+        B.write(rel, social(html, POSTER_B, POSTER_B_LABEL))
+
 def build_all():
     build_landing()
     build_publications()
+    build_part_b()

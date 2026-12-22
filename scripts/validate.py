@@ -311,20 +311,20 @@ else:
     for _need in ['<div class="layout">', 'class="m01-nav"', '<div class="m01-parts">', 'class="m01-part-card part-a"', 'class="m01-part-card part-b"',
                   'id="part-a"', 'id="part-b"', 'id="educational-video"', 'id="apps"', 'id="related-knowledge"', 'href="knowledge-short.html"',
                   'href="knowledge.html"', 'href="knowledge-references.html"', 'Part A — Knowledge', 'Part B — Action',
-                  'media/images/reasoning/reasoning-and-executive-function.png', 'data-slot="poster"', 'data-slot="interactive-applications"',
-                  'data-video-status="forthcoming"', 'Part A published']:
+                  'media/images/reasoning/reasoning-and-executive-function.png', 'media/images/reasoning/think-reason-decide-act.png', 'data-slot="interactive-applications"',
+                  'data-video-status="forthcoming"', 'Part A &amp; Part B published']:
         if _need not in _h: errors.append(f'M.04 landing: canonical module element missing {_need}')
     if 'noindex' in _h: errors.append('M.04 landing: published module should not be noindex')
     if 'class="toc"' in _h: errors.append('M.04 landing: table of contents present (canonical landing has none)')
     _order = [_h.find(x) for x in ['class="m01-nav"', '<div class="m01-parts">', 'id="educational-video"', 'id="apps"', 'id="related-knowledge"']]
     if _order != sorted(_order): errors.append(f'M.04 landing: section order differs from canonical order {_order}')
-for _f in ['index.html', 'knowledge-short.html', 'knowledge.html', 'knowledge-references.html']:
+for _f in ['index.html', 'knowledge-short.html', 'knowledge.html', 'knowledge-references.html', 'action-short.html', 'action.html', 'action-references.html']:
     _p = _M4/_f
     if not _p.exists(): errors.append(f'M.04 page missing {_f}'); continue
     _h = _p.read_text(encoding='utf-8')
     _m = re.search(r'<nav class="m01-nav" aria-label="M\.04 Reasoning and Executive Function publications">(.*?)</nav>', _h, re.S)
     if not _m: errors.append(f'M.04 {_f}: canonical module sub-navigation missing'); continue
-    for _lab in ['M.04 Reasoning and Executive Function overview', 'Part A · Short form', 'Part A · Long form', 'Part A · References', 'Part B · Action (under development)', 'Educational video']:
+    for _lab in ['M.04 Reasoning and Executive Function overview', 'Part A · Short form', 'Part A · Long form', 'Part A · References', 'Part B · Short form', 'Part B · Long form', 'Part B · References', 'Educational video']:
         if _lab not in _m.group(1): errors.append(f'M.04 {_f}: sub-navigation missing "{_lab}"')
     if f'href="{_f}" aria-current="page"' not in _m.group(1): errors.append(f'M.04 {_f}: sub-navigation current page not marked')
     if _h.count('<h1') != 1: errors.append(f'M.04 {_f}: expected exactly one h1, found {_h.count("<h1")}')
@@ -412,3 +412,25 @@ for w in warnings: print('WARN', w)
 for e in errors: print('ERROR', e)
 print('RESULT:', 'PASS' if not errors else f'FAIL ({len(errors)} errors)')
 sys.exit(1 if errors else 0)
+
+# M.04 Part B — Action integration: Part B card live; Part B sources verbatim
+if _m4.exists():
+    _h = _m4.read_text(encoding='utf-8')
+    _pb = _h[_h.find('class="m01-part-card part-b"'):_h.find('id="educational-video"')]
+    if 'Under development' in _pb or 'placeholder' in _pb: errors.append('M.04 landing: Part B card still contains a placeholder')
+    for _need in ['href="action-short.html"', 'href="action.html"', 'href="action-references.html"', 'think-reason-decide-act.png']:
+        if _need not in _pb: errors.append(f'M.04 landing: Part B card missing {_need}')
+    for _need in ['data-slot="interactive-applications"', 'data-video-status="forthcoming"']:
+        if _need not in _h: errors.append(f'M.04 landing: video/apps placeholder missing {_need}')
+for _src, _pub in [('action-short', 'action-short.html'), ('action-long', 'action.html'), ('action-references', 'action-references.html')]:
+    _sp = ROOT/f'content/m-04/{_src}.source.html.txt'; _pp = _M4/_pub
+    if not _sp.exists() or not _pp.exists(): errors.append(f'M.04 Part B {_pub}: source or page missing'); continue
+    _t = _sp.read_text(encoding='utf-8')
+    _m = re.search(r'<body[^>]*>', _t)
+    _b = _t[_m.end():_t.rfind('</body>')] if _m else _t[_t.rindex('</style>') + len('</style>'):_t.rfind('</html>')]
+    _h = _pp.read_text(encoding='utf-8')
+    if _b not in _h: errors.append(f'M.04 Part B {_pub}: supplied content not preserved verbatim')
+    if 'noindex' in _h: errors.append(f'M.04 Part B {_pub}: noindex')
+    if 'media/images/reasoning/think-reason-decide-act.png' not in _h or 'og:image' not in _h: errors.append(f'M.04 Part B {_pub}: Part B poster or og:image missing')
+_m4pb = list((ROOT/'media/images/reasoning').glob('think-reason-decide-act.*'))
+if len(_m4pb) != 1: errors.append(f'M.04 Part B poster should be stored once, found {len(_m4pb)}')

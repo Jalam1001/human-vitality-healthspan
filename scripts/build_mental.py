@@ -71,8 +71,8 @@ def status_badge(n):
     if s == "under_development": return '<span class="badge badge-dev">Under development</span>'
     if s == "part_a_published":  # M.02: Part A and Part B published; video and apps under development
         return '<span class="badge badge-live">Part A &amp; Part B published</span> <span class="badge badge-dev">Video &amp; apps under development</span>'
-    if s == "part_a_knowledge_published":  # M.04: Part A published; Part B, video and apps under development
-        return '<span class="badge badge-live">Part A published</span> <span class="badge badge-dev">Part B, video &amp; apps under development</span>'
+    if s == "part_a_knowledge_published":  # M.04: Part A and Part B published; video and apps under development
+        return '<span class="badge badge-live">Part A &amp; Part B published</span> <span class="badge badge-dev">Video &amp; apps under development</span>'
     if s == "initial_research_published":  # M.03: Part A and Part B published (approved cleanup, Dec 22, 2026)
         return '<span class="badge badge-live">Part A &amp; Part B published</span> <span class="badge badge-dev">Video &amp; apps under development</span>'
     return '<span class="badge badge-live">Published</span>'
