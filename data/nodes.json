@@ -979,7 +979,7 @@
     {
       "id": "M.04",
       "title": "Reasoning and Executive Function",
-      "description": "Mental Performance functional objective M.04: Reasoning and Executive Function. Improve problem-solving, decision-making, planning and cognitive flexibility. Part A — Knowledge published: The Neuroscience and Psychology of Human Reasoning (short and long forms, poster and references). Part B — Action published: Developing the Ability to Think, Reason and Decide (short and long forms, poster and references).",
+      "description": "Mental Performance functional objective M.04: Reasoning and Executive Function. Improve problem-solving, decision-making, planning and cognitive flexibility. Part A — Knowledge published: The Neuroscience and Psychology of Human Reasoning (short and long forms, poster and references). Part B — Action published: Developing the Ability to Think, Reason and Decide (short and long forms, poster and references). Educational video published: Why Smart People Make Foolish Decisions | M.04 Reasoning and Executive Function (YouTube, Javed Alam).",
       "node_type": "capability_module",
       "parent_node": "MENTAL",
       "canonical_url": "https://jalam1001.github.io/human-vitality-healthspan/mental/m-04-reasoning-and-executive-function/",
@@ -1034,6 +1034,18 @@
           "title": "Poster — Think · Reason · Decide · Act — A Practical Guide to Sharper Thinking and Better Decisions",
           "status": "published",
           "url": "https://jalam1001.github.io/human-vitality-healthspan/media/images/reasoning/think-reason-decide-act.png"
+        },
+        {
+          "id": "M.04.VIDEO",
+          "type": "video",
+          "title": "Why Smart People Make Foolish Decisions | M.04 Reasoning and Executive Function",
+          "status": "published",
+          "url": "https://youtu.be/GejfJkw8VnM",
+          "embed_url": "https://www.youtube-nocookie.com/embed/GejfJkw8VnM",
+          "page": "https://jalam1001.github.io/human-vitality-healthspan/mental/m-04-reasoning-and-executive-function/#educational-video",
+          "duration": "20:06",
+          "upload_date": "2026-12-23",
+          "production_credit": "Javed Alam (@jalam1001) / Human Vitality"
         }
       ],
       "sequence": 4,

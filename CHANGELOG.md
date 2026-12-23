@@ -75,6 +75,16 @@ M.03 — Learning and Adaptability, Part B — Action: website integration (vers
 - The M.02 sub-navigation already linked "Educational video" to `#educational-video` on all seven M.02 pages; unchanged. Interactive applications placeholder unchanged.
 - `scripts/validate.py` checks the published M.02 video embed, link, verbatim description and the new status badge.
 
+### Added — M.04 Reasoning and Executive Function, Educational Video (December 23, 2026)
+- M.04 educational video "Why Smart People Make Foolish Decisions | M.04 Reasoning and Executive Function" (YouTube `GejfJkw8VnM`, 20:06) embedded in the existing `#educational-video` section of the M.04 landing page, following the M.01 Memory and M.02 Attention and Concentration pattern and the canonical template (`scripts/canonical_module.py`, `video_published`): responsive 16:9 privacy-enhanced `youtube-nocookie.com` iframe (no autoplay, lazy loading, fullscreen enabled), direct "Watch on YouTube" link to `https://youtu.be/GejfJkw8VnM`, and credit Javed Alam (@jalam1001) / Human Vitality.
+- The video section shows Javed Alam's YouTube description verbatim (overview paragraphs, "English narration with Hindi subtitles.", the educational disclaimer and closing question) and the 12 chapters in a collapsible list; the hashtags are omitted. No video files are stored in the repository.
+- Metadata: `M.04.VIDEO` added to M.04 `associated_media_and_applications` in `data/nodes.json`.
+
+### Changed — M.04 Educational Video
+- M.04 status badge on the M.04 landing page and the Mental Performance listing: "Part A, Part B & educational video published · Interactive apps under development".
+- The M.04 sub-navigation already linked "Educational video" to `#educational-video` on all seven M.04 pages; unchanged. Interactive applications placeholder unchanged.
+- `scripts/validate.py` checks the published M.04 video embed, link, verbatim description, single video section and the new status badge.
+
 ## [0.3.2] — 2026-12-21
 
 Module architecture standardization: M.01 Memory as the canonical module template.

@@ -324,7 +324,7 @@ else:
                   'id="part-a"', 'id="part-b"', 'id="educational-video"', 'id="apps"', 'id="related-knowledge"', 'href="knowledge-short.html"',
                   'href="knowledge.html"', 'href="knowledge-references.html"', 'Part A — Knowledge', 'Part B — Action',
                   'media/images/reasoning/reasoning-and-executive-function.png', 'media/images/reasoning/think-reason-decide-act.png', 'data-slot="interactive-applications"',
-                  'data-video-status="forthcoming"', 'Part A &amp; Part B published']:
+                  'data-video-status="published"', 'youtube-nocookie.com/embed/GejfJkw8VnM', 'Part A, Part B &amp; educational video published']:
         if _need not in _h: errors.append(f'M.04 landing: canonical module element missing {_need}')
     if 'noindex' in _h: errors.append('M.04 landing: published module should not be noindex')
     if 'class="toc"' in _h: errors.append('M.04 landing: table of contents present (canonical landing has none)')
@@ -351,6 +351,20 @@ for _src, _pub in [('knowledge-short', 'knowledge-short.html'), ('knowledge-long
 _m4p = list((ROOT/'media/images/reasoning').glob('reasoning-and-executive-function.*'))
 if len(_m4p) != 1: errors.append(f'M.04 Part A poster should be stored once, found {len(_m4p)}')
 
+# M.04 educational video: published embed, direct link, verbatim description, apps placeholder unchanged
+if _m4.exists():
+    _h = _m4.read_text(encoding='utf-8')
+    if _h.count('id="educational-video"') != 1: errors.append('M.04 landing: expected exactly one #educational-video section')
+    _v = _h[_h.find('<section class="m01-video"'):]
+    _v = _v[:_v.find('</section>')]
+    for _need in ['<iframe src="https://www.youtube-nocookie.com/embed/GejfJkw8VnM"', 'allowfullscreen', 'loading="lazy"', 'referrerpolicy="strict-origin-when-cross-origin"',
+                  'allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"',
+                  'href="https://youtu.be/GejfJkw8VnM"', 'Javed Alam (@jalam1001) / Human Vitality', 'English narration with Hindi subtitles.',
+                  'Educational film, not medical advice.', 'What evidence would change your mind?', '<details class="video-chapters">']:
+        if _need not in _v: errors.append(f'M.04 educational video: missing {_need}')
+    if 'autoplay' in _v: errors.append('M.04 educational video: autoplay present')
+    if 'Under development' in _v: errors.append('M.04 educational video: placeholder still present')
+    if 'data-slot="interactive-applications"' not in _h: errors.append('M.04 landing: interactive applications placeholder missing')
 # v0.3.1: no outdated v0.1.0 Mental labels/URLs outside redirect pages; footer version consistent
 OLD_URLS = ['m-03-cognitive-processing-speed', 'm-05-learning-and-neuroplasticity', 'm-06-emotional-and-psychological-well-being',
             'm-07-sensory-and-perceptual-performance', 'm-08-cognitive-aging-and-neurological-decline']

@@ -13,7 +13,7 @@ Part B — Action publications "Developing the Ability to Think, Reason and Deci
   action.html                 long form   (action-long.source.html.txt)
   action-references.html      references  (action-references.source.html.txt)
 The supplied Part B sources contain no internal cross-links, so no supplied link depends on a filename.
-The educational video and interactive applications are clearly labelled placeholders.
+The educational video (YouTube GejfJkw8VnM) is embedded; interactive applications are a clearly labelled placeholder.
 No intellectual content is generated here.
 """
 import sys, pathlib, re
@@ -45,6 +45,13 @@ POSTER_B_ALT = ("Poster — Think · Reason · Decide · Act — A Practical Gui
 PART_B_NAME = "Developing the Ability to Think, Reason and Decide"
 MOD = {"id": "M.04", "title": "Reasoning and Executive Function", "rel": REL}
 PART_A_NAME = "The Neuroscience and Psychology of Human Reasoning"
+
+VIDEO_CHAPTERS = [
+    ("0:00", "Why smart people make foolish decisions"), ("1:09", "Inside the brain: a network, not a throne"), ("3:00", "Four ways to reason, two speeds of thought"),
+    ("4:46", "Shortcuts that bend judgment"), ("6:12", "Losses hurt more than gains please"), ("7:57", "Emotion, sleep, and the body underneath"),
+    ("9:51", "Aging, plasticity, and watching your own mind"), ("11:27", "Part B: think, reason, decide, act"), ("13:07", "Intuition calibrated, biases countered"),
+    ("14:56", "Risk, numbers, and the decision journal"), ("16:23", "AI as a cognitive prosthesis"), ("17:59", "Daily practice and clearer thinking"),
+]
 
 def subnav(current):
     landing = current == "index.html"
@@ -79,8 +86,23 @@ def build_landing():
         (B_SHORT, "Short Form — " + PART_B_NAME, None),
         (B_LONG, "Long Form — " + PART_B_NAME, None),
         (B_REFS, "Scientific References", None)])
-    video = C.video_placeholder('<p>The educational video will integrate both branches of M.04 — Reasoning and Executive Function: '
-                                'the scientific understanding of reasoning and executive function (Part A — Knowledge) and its practical assessment and improvement (Part B — Action).</p>')
+    # Educational video published on YouTube (December 23, 2026). Description paragraphs and chapters are Javed Alam's YouTube text, verbatim;
+    # the hashtags are omitted.
+    video_intro = "".join([
+        '<p>This educational video integrates both branches of M.04 — Reasoning and Executive Function: the scientific understanding of reasoning and executive function (Part A — Knowledge) and its practical assessment and improvement (Part B — Action).</p>',
+        '<div class="video-description">',
+        "<p>A bat and a ball cost $1.10 together, and the bat costs $1 more than the ball. If you answered ten cents, this film is for you. Smart brains answer wrongly, fast, and with confidence — and now we know a great deal about why.</p>",
+        "<p>Part A explains how reasoning works: the prefrontal network, working memory, inhibitory control and cognitive flexibility, four forms of reasoning, Kahneman and Tversky on fast and slow thinking, cognitive biases, Prospect Theory and loss aversion, emotion, sleep and the body underneath, aging, neuroplasticity and metacognition — with the scientific cautions kept honest, including where popular claims have not replicated.</p>",
+        "<p>Part B is the practice: logical, analytical and creative reasoning in everyday life, systematic problem-solving and planning, calibrating intuition, countering biases, evaluating risk, keeping a decision journal, and using AI as a cognitive prosthesis without surrendering your judgment.</p>",
+        "<p>English narration with Hindi subtitles.</p>",
+        "<p>Educational film, not medical advice.</p>",
+        "<p>What evidence would change your mind?</p>",
+        '<details class="video-chapters"><summary>Chapters</summary><ol class="related-list">' + "".join(
+            f'<li><span class="node-id">{E(t)}</span>{E(c)}</li>' for t, c in VIDEO_CHAPTERS) + '</ol></details>',
+        '</div>'])
+    video = C.video_published(video_intro, "https://www.youtube-nocookie.com/embed/GejfJkw8VnM",
+                              "Why Smart People Make Foolish Decisions | M.04 Reasoning and Executive Function (Educational Video)",
+                              "https://youtu.be/GejfJkw8VnM", "Javed Alam (@jalam1001) / Human Vitality")
     apps = C.apps_placeholder("Reasoning and executive function applications")
     def rl(i):
         o = B.BY[i]; ext = ' class="ext" rel="noopener"' if o.get("external") else ""
