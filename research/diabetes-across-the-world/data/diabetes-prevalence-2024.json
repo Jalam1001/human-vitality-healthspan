@@ -1,0 +1,2243 @@
+{
+ "title": "Diabetes prevalence, age-standardized, adults aged 20-79, 2024",
+ "indicator": {
+  "id": "SH.STA.DIAB.ZS",
+  "name": "Diabetes prevalence (% of population ages 20 to 79)",
+  "definition": "Diabetes prevalence refers to the percentage of people ages 20-79 who have type 1 or type 2 diabetes. It is calculated by adjusting to a standard population age-structure.",
+  "source_organization": "Diabetes Atlas, International Diabetes Federation",
+  "database": "World Development Indicators"
+ },
+ "original_provider": "International Diabetes Federation, IDF Diabetes Atlas, 11th edition (2025)",
+ "reference_year": 2024,
+ "age_range": "Adults aged 20-79 years",
+ "age_standardization": "Age-standardized (IDF: age-adjusted comparative prevalence), standardized to the age structure of the world population",
+ "retrieved": "2026-12-25",
+ "world_bank_last_updated": "2026-12-16",
+ "sources": {
+  "world_bank_api": "https://api.worldbank.org/v2/country/all/indicator/SH.STA.DIAB.ZS?format=json&date=2024&per_page=400",
+  "world_bank_indicator": "https://data.worldbank.org/indicator/SH.STA.DIAB.ZS",
+  "idf_diabetes_atlas": "https://diabetesatlas.org/"
+ },
+ "missing_data_treatment": "Countries and economies without a published 2024 value are stored as null and shown as 'No data available' (gray on the map). They are never shown as zero and are not ranked.",
+ "counts": {
+  "countries_and_economies": 217,
+  "with_value": 209,
+  "missing": 8,
+  "aggregates_excluded": 49
+ },
+ "aggregates_excluded": [
+  "AFE",
+  "AFW",
+  "ARB",
+  "CEB",
+  "CSS",
+  "EAP",
+  "EAR",
+  "EAS",
+  "ECA",
+  "ECS",
+  "EMU",
+  "EUU",
+  "FCV",
+  "HPC",
+  "IBD",
+  "IBT",
+  "IDA",
+  "IDB",
+  "IDX",
+  "LAC",
+  "LCN",
+  "LDC",
+  "LMY",
+  "LTE",
+  "MEA",
+  "MIC",
+  "MNA",
+  "NAC",
+  "OED",
+  "OSS",
+  "PRE",
+  "PSS",
+  "PST",
+  "SAS",
+  "SSA",
+  "SSF",
+  "SST",
+  "TEA",
+  "TEC",
+  "TLA",
+  "TMN",
+  "TSA",
+  "TSS",
+  "WLD",
+  "High income",
+  "Low income",
+  "Lower middle income",
+  "Not classified",
+  "Upper middle income"
+ ],
+ "countries": [
+  {
+   "iso3": "ABW",
+   "iso2": "AW",
+   "name": "Aruba",
+   "world_bank_name": "Aruba",
+   "value": 4.6,
+   "year": 2024,
+   "status": "available",
+   "rank": 187
+  },
+  {
+   "iso3": "AFG",
+   "iso2": "AF",
+   "name": "Afghanistan",
+   "world_bank_name": "Afghanistan",
+   "value": 11.7,
+   "year": 2024,
+   "status": "available",
+   "rank": 59
+  },
+  {
+   "iso3": "AGO",
+   "iso2": "AO",
+   "name": "Angola",
+   "world_bank_name": "Angola",
+   "value": 4.9,
+   "year": 2024,
+   "status": "available",
+   "rank": 180
+  },
+  {
+   "iso3": "ALB",
+   "iso2": "AL",
+   "name": "Albania",
+   "world_bank_name": "Albania",
+   "value": 10.6,
+   "year": 2024,
+   "status": "available",
+   "rank": 70
+  },
+  {
+   "iso3": "AND",
+   "iso2": "AD",
+   "name": "Andorra",
+   "world_bank_name": "Andorra",
+   "value": 10.1,
+   "year": 2024,
+   "status": "available",
+   "rank": 84
+  },
+  {
+   "iso3": "ARE",
+   "iso2": "AE",
+   "name": "United Arab Emirates",
+   "world_bank_name": "United Arab Emirates",
+   "value": 20.7,
+   "year": 2024,
+   "status": "available",
+   "rank": 14
+  },
+  {
+   "iso3": "ARG",
+   "iso2": "AR",
+   "name": "Argentina",
+   "world_bank_name": "Argentina",
+   "value": 14,
+   "year": 2024,
+   "status": "available",
+   "rank": 37
+  },
+  {
+   "iso3": "ARM",
+   "iso2": "AM",
+   "name": "Armenia",
+   "world_bank_name": "Armenia",
+   "value": 7.7,
+   "year": 2024,
+   "status": "available",
+   "rank": 120
+  },
+  {
+   "iso3": "ASM",
+   "iso2": "AS",
+   "name": "American Samoa",
+   "world_bank_name": "American Samoa",
+   "value": null,
+   "year": 2024,
+   "status": "missing"
+  },
+  {
+   "iso3": "ATG",
+   "iso2": "AG",
+   "name": "Antigua and Barbuda",
+   "world_bank_name": "Antigua and Barbuda",
+   "value": 11.6,
+   "year": 2024,
+   "status": "available",
+   "rank": 60
+  },
+  {
+   "iso3": "AUS",
+   "iso2": "AU",
+   "name": "Australia",
+   "world_bank_name": "Australia",
+   "value": 7.4,
+   "year": 2024,
+   "status": "available",
+   "rank": 134
+  },
+  {
+   "iso3": "AUT",
+   "iso2": "AT",
+   "name": "Austria",
+   "world_bank_name": "Austria",
+   "value": 5.4,
+   "year": 2024,
+   "status": "available",
+   "rank": 171
+  },
+  {
+   "iso3": "AZE",
+   "iso2": "AZ",
+   "name": "Azerbaijan",
+   "world_bank_name": "Azerbaijan",
+   "value": 10.2,
+   "year": 2024,
+   "status": "available",
+   "rank": 81
+  },
+  {
+   "iso3": "BDI",
+   "iso2": "BI",
+   "name": "Burundi",
+   "world_bank_name": "Burundi",
+   "value": 4.3,
+   "year": 2024,
+   "status": "available",
+   "rank": 195
+  },
+  {
+   "iso3": "BEL",
+   "iso2": "BE",
+   "name": "Belgium",
+   "world_bank_name": "Belgium",
+   "value": 5.9,
+   "year": 2024,
+   "status": "available",
+   "rank": 163
+  },
+  {
+   "iso3": "BEN",
+   "iso2": "BJ",
+   "name": "Benin",
+   "world_bank_name": "Benin",
+   "value": 8.1,
+   "year": 2024,
+   "status": "available",
+   "rank": 110
+  },
+  {
+   "iso3": "BFA",
+   "iso2": "BF",
+   "name": "Burkina Faso",
+   "world_bank_name": "Burkina Faso",
+   "value": 4.5,
+   "year": 2024,
+   "status": "available",
+   "rank": 192
+  },
+  {
+   "iso3": "BGD",
+   "iso2": "BD",
+   "name": "Bangladesh",
+   "world_bank_name": "Bangladesh",
+   "value": 13.2,
+   "year": 2024,
+   "status": "available",
+   "rank": 45
+  },
+  {
+   "iso3": "BGR",
+   "iso2": "BG",
+   "name": "Bulgaria",
+   "world_bank_name": "Bulgaria",
+   "value": 7.4,
+   "year": 2024,
+   "status": "available",
+   "rank": 134
+  },
+  {
+   "iso3": "BHR",
+   "iso2": "BH",
+   "name": "Bahrain",
+   "world_bank_name": "Bahrain",
+   "value": 22.1,
+   "year": 2024,
+   "status": "available",
+   "rank": 10
+  },
+  {
+   "iso3": "BHS",
+   "iso2": "BS",
+   "name": "Bahamas",
+   "world_bank_name": "Bahamas, The",
+   "value": 8.9,
+   "year": 2024,
+   "status": "available",
+   "rank": 100
+  },
+  {
+   "iso3": "BIH",
+   "iso2": "BA",
+   "name": "Bosnia and Herzegovina",
+   "world_bank_name": "Bosnia and Herzegovina",
+   "value": 10.3,
+   "year": 2024,
+   "status": "available",
+   "rank": 78
+  },
+  {
+   "iso3": "BLR",
+   "iso2": "BY",
+   "name": "Belarus",
+   "world_bank_name": "Belarus",
+   "value": 5.1,
+   "year": 2024,
+   "status": "available",
+   "rank": 176
+  },
+  {
+   "iso3": "BLZ",
+   "iso2": "BZ",
+   "name": "Belize",
+   "world_bank_name": "Belize",
+   "value": 14.1,
+   "year": 2024,
+   "status": "available",
+   "rank": 35
+  },
+  {
+   "iso3": "BMU",
+   "iso2": "BM",
+   "name": "Bermuda",
+   "world_bank_name": "Bermuda",
+   "value": 13.4,
+   "year": 2024,
+   "status": "available",
+   "rank": 42
+  },
+  {
+   "iso3": "BOL",
+   "iso2": "BO",
+   "name": "Bolivia",
+   "world_bank_name": "Bolivia",
+   "value": 3.4,
+   "year": 2024,
+   "status": "available",
+   "rank": 200
+  },
+  {
+   "iso3": "BRA",
+   "iso2": "BR",
+   "name": "Brazil",
+   "world_bank_name": "Brazil",
+   "value": 10.6,
+   "year": 2024,
+   "status": "available",
+   "rank": 70
+  },
+  {
+   "iso3": "BRB",
+   "iso2": "BB",
+   "name": "Barbados",
+   "world_bank_name": "Barbados",
+   "value": 13.2,
+   "year": 2024,
+   "status": "available",
+   "rank": 45
+  },
+  {
+   "iso3": "BRN",
+   "iso2": "BN",
+   "name": "Brunei",
+   "world_bank_name": "Brunei Darussalam",
+   "value": 13.7,
+   "year": 2024,
+   "status": "available",
+   "rank": 40
+  },
+  {
+   "iso3": "BTN",
+   "iso2": "BT",
+   "name": "Bhutan",
+   "world_bank_name": "Bhutan",
+   "value": 12,
+   "year": 2024,
+   "status": "available",
+   "rank": 55
+  },
+  {
+   "iso3": "BWA",
+   "iso2": "BW",
+   "name": "Botswana",
+   "world_bank_name": "Botswana",
+   "value": 4.6,
+   "year": 2024,
+   "status": "available",
+   "rank": 187
+  },
+  {
+   "iso3": "CAF",
+   "iso2": "CF",
+   "name": "Central African Republic",
+   "world_bank_name": "Central African Republic",
+   "value": 7.6,
+   "year": 2024,
+   "status": "available",
+   "rank": 125
+  },
+  {
+   "iso3": "CAN",
+   "iso2": "CA",
+   "name": "Canada",
+   "world_bank_name": "Canada",
+   "value": 7.7,
+   "year": 2024,
+   "status": "available",
+   "rank": 120
+  },
+  {
+   "iso3": "CHE",
+   "iso2": "CH",
+   "name": "Switzerland",
+   "world_bank_name": "Switzerland",
+   "value": 5.3,
+   "year": 2024,
+   "status": "available",
+   "rank": 172
+  },
+  {
+   "iso3": "CHI",
+   "iso2": "JG",
+   "name": "Channel Islands",
+   "world_bank_name": "Channel Islands",
+   "value": null,
+   "year": 2024,
+   "status": "missing"
+  },
+  {
+   "iso3": "CHL",
+   "iso2": "CL",
+   "name": "Chile",
+   "world_bank_name": "Chile",
+   "value": 12.2,
+   "year": 2024,
+   "status": "available",
+   "rank": 53
+  },
+  {
+   "iso3": "CHN",
+   "iso2": "CN",
+   "name": "China",
+   "world_bank_name": "China",
+   "value": 11.9,
+   "year": 2024,
+   "status": "available",
+   "rank": 57
+  },
+  {
+   "iso3": "CIV",
+   "iso2": "CI",
+   "name": "Côte d'Ivoire",
+   "world_bank_name": "Cote d'Ivoire",
+   "value": 5,
+   "year": 2024,
+   "status": "available",
+   "rank": 177
+  },
+  {
+   "iso3": "CMR",
+   "iso2": "CM",
+   "name": "Cameroon",
+   "world_bank_name": "Cameroon",
+   "value": 6.9,
+   "year": 2024,
+   "status": "available",
+   "rank": 145
+  },
+  {
+   "iso3": "COD",
+   "iso2": "CD",
+   "name": "DR Congo",
+   "world_bank_name": "Congo, Dem. Rep.",
+   "value": 7.7,
+   "year": 2024,
+   "status": "available",
+   "rank": 120
+  },
+  {
+   "iso3": "COG",
+   "iso2": "CG",
+   "name": "Congo",
+   "world_bank_name": "Congo, Rep.",
+   "value": 8.1,
+   "year": 2024,
+   "status": "available",
+   "rank": 110
+  },
+  {
+   "iso3": "COL",
+   "iso2": "CO",
+   "name": "Colombia",
+   "world_bank_name": "Colombia",
+   "value": 8.4,
+   "year": 2024,
+   "status": "available",
+   "rank": 106
+  },
+  {
+   "iso3": "COM",
+   "iso2": "KM",
+   "name": "Comoros",
+   "world_bank_name": "Comoros",
+   "value": 10.8,
+   "year": 2024,
+   "status": "available",
+   "rank": 68
+  },
+  {
+   "iso3": "CPV",
+   "iso2": "CV",
+   "name": "Cabo Verde",
+   "world_bank_name": "Cabo Verde",
+   "value": 6.8,
+   "year": 2024,
+   "status": "available",
+   "rank": 150
+  },
+  {
+   "iso3": "CRI",
+   "iso2": "CR",
+   "name": "Costa Rica",
+   "world_bank_name": "Costa Rica",
+   "value": 9.8,
+   "year": 2024,
+   "status": "available",
+   "rank": 89
+  },
+  {
+   "iso3": "CUB",
+   "iso2": "CU",
+   "name": "Cuba",
+   "world_bank_name": "Cuba",
+   "value": 9.4,
+   "year": 2024,
+   "status": "available",
+   "rank": 94
+  },
+  {
+   "iso3": "CUW",
+   "iso2": "CW",
+   "name": "Curacao",
+   "world_bank_name": "Curacao",
+   "value": 13.4,
+   "year": 2024,
+   "status": "available",
+   "rank": 42
+  },
+  {
+   "iso3": "CYM",
+   "iso2": "KY",
+   "name": "Cayman Islands",
+   "world_bank_name": "Cayman Islands",
+   "value": 11.1,
+   "year": 2024,
+   "status": "available",
+   "rank": 65
+  },
+  {
+   "iso3": "CYP",
+   "iso2": "CY",
+   "name": "Cyprus",
+   "world_bank_name": "Cyprus",
+   "value": 10,
+   "year": 2024,
+   "status": "available",
+   "rank": 86
+  },
+  {
+   "iso3": "CZE",
+   "iso2": "CZ",
+   "name": "Czechia",
+   "world_bank_name": "Czechia",
+   "value": 7.6,
+   "year": 2024,
+   "status": "available",
+   "rank": 125
+  },
+  {
+   "iso3": "DEU",
+   "iso2": "DE",
+   "name": "Germany",
+   "world_bank_name": "Germany",
+   "value": 7.8,
+   "year": 2024,
+   "status": "available",
+   "rank": 118
+  },
+  {
+   "iso3": "DJI",
+   "iso2": "DJ",
+   "name": "Djibouti",
+   "world_bank_name": "Djibouti",
+   "value": 6.5,
+   "year": 2024,
+   "status": "available",
+   "rank": 156
+  },
+  {
+   "iso3": "DMA",
+   "iso2": "DM",
+   "name": "Dominica",
+   "world_bank_name": "Dominica",
+   "value": 12.9,
+   "year": 2024,
+   "status": "available",
+   "rank": 48
+  },
+  {
+   "iso3": "DNK",
+   "iso2": "DK",
+   "name": "Denmark",
+   "world_bank_name": "Denmark",
+   "value": 6.4,
+   "year": 2024,
+   "status": "available",
+   "rank": 158
+  },
+  {
+   "iso3": "DOM",
+   "iso2": "DO",
+   "name": "Dominican Republic",
+   "world_bank_name": "Dominican Republic",
+   "value": 17.6,
+   "year": 2024,
+   "status": "available",
+   "rank": 25
+  },
+  {
+   "iso3": "DZA",
+   "iso2": "DZ",
+   "name": "Algeria",
+   "world_bank_name": "Algeria",
+   "value": 17.5,
+   "year": 2024,
+   "status": "available",
+   "rank": 26
+  },
+  {
+   "iso3": "ECU",
+   "iso2": "EC",
+   "name": "Ecuador",
+   "world_bank_name": "Ecuador",
+   "value": 4.9,
+   "year": 2024,
+   "status": "available",
+   "rank": 180
+  },
+  {
+   "iso3": "EGY",
+   "iso2": "EG",
+   "name": "Egypt",
+   "world_bank_name": "Egypt, Arab Rep.",
+   "value": 22.4,
+   "year": 2024,
+   "status": "available",
+   "rank": 9
+  },
+  {
+   "iso3": "ERI",
+   "iso2": "ER",
+   "name": "Eritrea",
+   "world_bank_name": "Eritrea",
+   "value": 4.4,
+   "year": 2024,
+   "status": "available",
+   "rank": 193
+  },
+  {
+   "iso3": "ESP",
+   "iso2": "ES",
+   "name": "Spain",
+   "world_bank_name": "Spain",
+   "value": 9.7,
+   "year": 2024,
+   "status": "available",
+   "rank": 91
+  },
+  {
+   "iso3": "EST",
+   "iso2": "EE",
+   "name": "Estonia",
+   "world_bank_name": "Estonia",
+   "value": 6.9,
+   "year": 2024,
+   "status": "available",
+   "rank": 145
+  },
+  {
+   "iso3": "ETH",
+   "iso2": "ET",
+   "name": "Ethiopia",
+   "world_bank_name": "Ethiopia",
+   "value": 4.4,
+   "year": 2024,
+   "status": "available",
+   "rank": 193
+  },
+  {
+   "iso3": "FIN",
+   "iso2": "FI",
+   "name": "Finland",
+   "world_bank_name": "Finland",
+   "value": 6.9,
+   "year": 2024,
+   "status": "available",
+   "rank": 145
+  },
+  {
+   "iso3": "FJI",
+   "iso2": "FJ",
+   "name": "Fiji",
+   "world_bank_name": "Fiji",
+   "value": 16.6,
+   "year": 2024,
+   "status": "available",
+   "rank": 28
+  },
+  {
+   "iso3": "FRA",
+   "iso2": "FR",
+   "name": "France",
+   "world_bank_name": "France",
+   "value": 6.5,
+   "year": 2024,
+   "status": "available",
+   "rank": 156
+  },
+  {
+   "iso3": "FRO",
+   "iso2": "FO",
+   "name": "Faroe Islands",
+   "world_bank_name": "Faroe Islands",
+   "value": 5.3,
+   "year": 2024,
+   "status": "available",
+   "rank": 172
+  },
+  {
+   "iso3": "FSM",
+   "iso2": "FM",
+   "name": "Micronesia",
+   "world_bank_name": "Micronesia, Fed. Sts.",
+   "value": 19.2,
+   "year": 2024,
+   "status": "available",
+   "rank": 21
+  },
+  {
+   "iso3": "GAB",
+   "iso2": "GA",
+   "name": "Gabon",
+   "world_bank_name": "Gabon",
+   "value": 8.5,
+   "year": 2024,
+   "status": "available",
+   "rank": 104
+  },
+  {
+   "iso3": "GBR",
+   "iso2": "GB",
+   "name": "United Kingdom",
+   "world_bank_name": "United Kingdom",
+   "value": 7.4,
+   "year": 2024,
+   "status": "available",
+   "rank": 134
+  },
+  {
+   "iso3": "GEO",
+   "iso2": "GE",
+   "name": "Georgia",
+   "world_bank_name": "Georgia",
+   "value": 6.7,
+   "year": 2024,
+   "status": "available",
+   "rank": 152
+  },
+  {
+   "iso3": "GHA",
+   "iso2": "GH",
+   "name": "Ghana",
+   "world_bank_name": "Ghana",
+   "value": 2.7,
+   "year": 2024,
+   "status": "available",
+   "rank": 206
+  },
+  {
+   "iso3": "GIB",
+   "iso2": "GI",
+   "name": "Gibraltar",
+   "world_bank_name": "Gibraltar",
+   "value": null,
+   "year": 2024,
+   "status": "missing"
+  },
+  {
+   "iso3": "GIN",
+   "iso2": "GN",
+   "name": "Guinea",
+   "world_bank_name": "Guinea",
+   "value": 4.6,
+   "year": 2024,
+   "status": "available",
+   "rank": 187
+  },
+  {
+   "iso3": "GMB",
+   "iso2": "GM",
+   "name": "Gambia",
+   "world_bank_name": "Gambia, The",
+   "value": 5.5,
+   "year": 2024,
+   "status": "available",
+   "rank": 169
+  },
+  {
+   "iso3": "GNB",
+   "iso2": "GW",
+   "name": "Guinea-Bissau",
+   "world_bank_name": "Guinea-Bissau",
+   "value": 4.8,
+   "year": 2024,
+   "status": "available",
+   "rank": 182
+  },
+  {
+   "iso3": "GNQ",
+   "iso2": "GQ",
+   "name": "Equatorial Guinea",
+   "world_bank_name": "Equatorial Guinea",
+   "value": 8.2,
+   "year": 2024,
+   "status": "available",
+   "rank": 108
+  },
+  {
+   "iso3": "GRC",
+   "iso2": "GR",
+   "name": "Greece",
+   "world_bank_name": "Greece",
+   "value": 8,
+   "year": 2024,
+   "status": "available",
+   "rank": 115
+  },
+  {
+   "iso3": "GRD",
+   "iso2": "GD",
+   "name": "Grenada",
+   "world_bank_name": "Grenada",
+   "value": 11.3,
+   "year": 2024,
+   "status": "available",
+   "rank": 63
+  },
+  {
+   "iso3": "GRL",
+   "iso2": "GL",
+   "name": "Greenland",
+   "world_bank_name": "Greenland",
+   "value": 4.3,
+   "year": 2024,
+   "status": "available",
+   "rank": 195
+  },
+  {
+   "iso3": "GTM",
+   "iso2": "GT",
+   "name": "Guatemala",
+   "world_bank_name": "Guatemala",
+   "value": 13.2,
+   "year": 2024,
+   "status": "available",
+   "rank": 45
+  },
+  {
+   "iso3": "GUM",
+   "iso2": "GU",
+   "name": "Guam",
+   "world_bank_name": "Guam",
+   "value": 20.3,
+   "year": 2024,
+   "status": "available",
+   "rank": 16
+  },
+  {
+   "iso3": "GUY",
+   "iso2": "GY",
+   "name": "Guyana",
+   "world_bank_name": "Guyana",
+   "value": 16.4,
+   "year": 2024,
+   "status": "available",
+   "rank": 30
+  },
+  {
+   "iso3": "HKG",
+   "iso2": "HK",
+   "name": "Hong Kong SAR, China",
+   "world_bank_name": "Hong Kong SAR, China",
+   "value": 8.2,
+   "year": 2024,
+   "status": "available",
+   "rank": 108
+  },
+  {
+   "iso3": "HND",
+   "iso2": "HN",
+   "name": "Honduras",
+   "world_bank_name": "Honduras",
+   "value": 5,
+   "year": 2024,
+   "status": "available",
+   "rank": 177
+  },
+  {
+   "iso3": "HRV",
+   "iso2": "HR",
+   "name": "Croatia",
+   "world_bank_name": "Croatia",
+   "value": 10.5,
+   "year": 2024,
+   "status": "available",
+   "rank": 72
+  },
+  {
+   "iso3": "HTI",
+   "iso2": "HT",
+   "name": "Haiti",
+   "world_bank_name": "Haiti",
+   "value": 8.5,
+   "year": 2024,
+   "status": "available",
+   "rank": 104
+  },
+  {
+   "iso3": "HUN",
+   "iso2": "HU",
+   "name": "Hungary",
+   "world_bank_name": "Hungary",
+   "value": 8.3,
+   "year": 2024,
+   "status": "available",
+   "rank": 107
+  },
+  {
+   "iso3": "IDN",
+   "iso2": "ID",
+   "name": "Indonesia",
+   "world_bank_name": "Indonesia",
+   "value": 11.3,
+   "year": 2024,
+   "status": "available",
+   "rank": 63
+  },
+  {
+   "iso3": "IMN",
+   "iso2": "IM",
+   "name": "Isle of Man",
+   "world_bank_name": "Isle of Man",
+   "value": 7.5,
+   "year": 2024,
+   "status": "available",
+   "rank": 128
+  },
+  {
+   "iso3": "IND",
+   "iso2": "IN",
+   "name": "India",
+   "world_bank_name": "India",
+   "value": 10.5,
+   "year": 2024,
+   "status": "available",
+   "rank": 72
+  },
+  {
+   "iso3": "IRL",
+   "iso2": "IE",
+   "name": "Ireland",
+   "world_bank_name": "Ireland",
+   "value": 3.6,
+   "year": 2024,
+   "status": "available",
+   "rank": 199
+  },
+  {
+   "iso3": "IRN",
+   "iso2": "IR",
+   "name": "Iran",
+   "world_bank_name": "Iran, Islamic Rep.",
+   "value": 9,
+   "year": 2024,
+   "status": "available",
+   "rank": 99
+  },
+  {
+   "iso3": "IRQ",
+   "iso2": "IQ",
+   "name": "Iraq",
+   "world_bank_name": "Iraq",
+   "value": 13.4,
+   "year": 2024,
+   "status": "available",
+   "rank": 42
+  },
+  {
+   "iso3": "ISL",
+   "iso2": "IS",
+   "name": "Iceland",
+   "world_bank_name": "Iceland",
+   "value": 6.9,
+   "year": 2024,
+   "status": "available",
+   "rank": 145
+  },
+  {
+   "iso3": "ISR",
+   "iso2": "IL",
+   "name": "Israel",
+   "world_bank_name": "Israel",
+   "value": 10.1,
+   "year": 2024,
+   "status": "available",
+   "rank": 84
+  },
+  {
+   "iso3": "ITA",
+   "iso2": "IT",
+   "name": "Italy",
+   "world_bank_name": "Italy",
+   "value": 7.7,
+   "year": 2024,
+   "status": "available",
+   "rank": 120
+  },
+  {
+   "iso3": "JAM",
+   "iso2": "JM",
+   "name": "Jamaica",
+   "world_bank_name": "Jamaica",
+   "value": 12.5,
+   "year": 2024,
+   "status": "available",
+   "rank": 50
+  },
+  {
+   "iso3": "JOR",
+   "iso2": "JO",
+   "name": "Jordan",
+   "world_bank_name": "Jordan",
+   "value": 20.5,
+   "year": 2024,
+   "status": "available",
+   "rank": 15
+  },
+  {
+   "iso3": "JPN",
+   "iso2": "JP",
+   "name": "Japan",
+   "world_bank_name": "Japan",
+   "value": 8.1,
+   "year": 2024,
+   "status": "available",
+   "rank": 110
+  },
+  {
+   "iso3": "KAZ",
+   "iso2": "KZ",
+   "name": "Kazakhstan",
+   "world_bank_name": "Kazakhstan",
+   "value": 6.8,
+   "year": 2024,
+   "status": "available",
+   "rank": 150
+  },
+  {
+   "iso3": "KEN",
+   "iso2": "KE",
+   "name": "Kenya",
+   "world_bank_name": "Kenya",
+   "value": 3.1,
+   "year": 2024,
+   "status": "available",
+   "rank": 203
+  },
+  {
+   "iso3": "KGZ",
+   "iso2": "KG",
+   "name": "Kyrgyzstan",
+   "world_bank_name": "Kyrgyz Republic",
+   "value": 7.6,
+   "year": 2024,
+   "status": "available",
+   "rank": 125
+  },
+  {
+   "iso3": "KHM",
+   "iso2": "KH",
+   "name": "Cambodia",
+   "world_bank_name": "Cambodia",
+   "value": 7.5,
+   "year": 2024,
+   "status": "available",
+   "rank": 128
+  },
+  {
+   "iso3": "KIR",
+   "iso2": "KI",
+   "name": "Kiribati",
+   "world_bank_name": "Kiribati",
+   "value": 24.6,
+   "year": 2024,
+   "status": "available",
+   "rank": 5
+  },
+  {
+   "iso3": "KNA",
+   "iso2": "KN",
+   "name": "St. Kitts and Nevis",
+   "world_bank_name": "St. Kitts and Nevis",
+   "value": 13.8,
+   "year": 2024,
+   "status": "available",
+   "rank": 38
+  },
+  {
+   "iso3": "KOR",
+   "iso2": "KR",
+   "name": "South Korea",
+   "world_bank_name": "Korea, Rep.",
+   "value": 9.6,
+   "year": 2024,
+   "status": "available",
+   "rank": 92
+  },
+  {
+   "iso3": "KWT",
+   "iso2": "KW",
+   "name": "Kuwait",
+   "world_bank_name": "Kuwait",
+   "value": 25.6,
+   "year": 2024,
+   "status": "available",
+   "rank": 3
+  },
+  {
+   "iso3": "LAO",
+   "iso2": "LA",
+   "name": "Laos",
+   "world_bank_name": "Lao PDR",
+   "value": 6.7,
+   "year": 2024,
+   "status": "available",
+   "rank": 152
+  },
+  {
+   "iso3": "LBN",
+   "iso2": "LB",
+   "name": "Lebanon",
+   "world_bank_name": "Lebanon",
+   "value": 12.3,
+   "year": 2024,
+   "status": "available",
+   "rank": 52
+  },
+  {
+   "iso3": "LBR",
+   "iso2": "LR",
+   "name": "Liberia",
+   "world_bank_name": "Liberia",
+   "value": 9.2,
+   "year": 2024,
+   "status": "available",
+   "rank": 97
+  },
+  {
+   "iso3": "LBY",
+   "iso2": "LY",
+   "name": "Libya",
+   "world_bank_name": "Libya",
+   "value": 15.8,
+   "year": 2024,
+   "status": "available",
+   "rank": 33
+  },
+  {
+   "iso3": "LCA",
+   "iso2": "LC",
+   "name": "St. Lucia",
+   "world_bank_name": "St. Lucia",
+   "value": 11.4,
+   "year": 2024,
+   "status": "available",
+   "rank": 61
+  },
+  {
+   "iso3": "LIE",
+   "iso2": "LI",
+   "name": "Liechtenstein",
+   "world_bank_name": "Liechtenstein",
+   "value": 7.2,
+   "year": 2024,
+   "status": "available",
+   "rank": 139
+  },
+  {
+   "iso3": "LKA",
+   "iso2": "LK",
+   "name": "Sri Lanka",
+   "world_bank_name": "Sri Lanka",
+   "value": 10.2,
+   "year": 2024,
+   "status": "available",
+   "rank": 81
+  },
+  {
+   "iso3": "LSO",
+   "iso2": "LS",
+   "name": "Lesotho",
+   "world_bank_name": "Lesotho",
+   "value": 6.2,
+   "year": 2024,
+   "status": "available",
+   "rank": 161
+  },
+  {
+   "iso3": "LTU",
+   "iso2": "LT",
+   "name": "Lithuania",
+   "world_bank_name": "Lithuania",
+   "value": 7.5,
+   "year": 2024,
+   "status": "available",
+   "rank": 128
+  },
+  {
+   "iso3": "LUX",
+   "iso2": "LU",
+   "name": "Luxembourg",
+   "world_bank_name": "Luxembourg",
+   "value": 5.8,
+   "year": 2024,
+   "status": "available",
+   "rank": 165
+  },
+  {
+   "iso3": "LVA",
+   "iso2": "LV",
+   "name": "Latvia",
+   "world_bank_name": "Latvia",
+   "value": 7.1,
+   "year": 2024,
+   "status": "available",
+   "rank": 141
+  },
+  {
+   "iso3": "MAC",
+   "iso2": "MO",
+   "name": "Macao SAR, China",
+   "world_bank_name": "Macao SAR, China",
+   "value": 8.1,
+   "year": 2024,
+   "status": "available",
+   "rank": 110
+  },
+  {
+   "iso3": "MAF",
+   "iso2": "MF",
+   "name": "St. Martin (French part)",
+   "world_bank_name": "St. Martin (French part)",
+   "value": null,
+   "year": 2024,
+   "status": "missing"
+  },
+  {
+   "iso3": "MAR",
+   "iso2": "MA",
+   "name": "Morocco",
+   "world_bank_name": "Morocco",
+   "value": 11.9,
+   "year": 2024,
+   "status": "available",
+   "rank": 57
+  },
+  {
+   "iso3": "MCO",
+   "iso2": "MC",
+   "name": "Monaco",
+   "world_bank_name": "Monaco",
+   "value": 6.9,
+   "year": 2024,
+   "status": "available",
+   "rank": 145
+  },
+  {
+   "iso3": "MDA",
+   "iso2": "MD",
+   "name": "Moldova",
+   "world_bank_name": "Moldova",
+   "value": 6.3,
+   "year": 2024,
+   "status": "available",
+   "rank": 160
+  },
+  {
+   "iso3": "MDG",
+   "iso2": "MG",
+   "name": "Madagascar",
+   "world_bank_name": "Madagascar",
+   "value": 4.6,
+   "year": 2024,
+   "status": "available",
+   "rank": 187
+  },
+  {
+   "iso3": "MDV",
+   "iso2": "MV",
+   "name": "Maldives",
+   "world_bank_name": "Maldives",
+   "value": 9.5,
+   "year": 2024,
+   "status": "available",
+   "rank": 93
+  },
+  {
+   "iso3": "MEX",
+   "iso2": "MX",
+   "name": "Mexico",
+   "world_bank_name": "Mexico",
+   "value": 16.4,
+   "year": 2024,
+   "status": "available",
+   "rank": 30
+  },
+  {
+   "iso3": "MHL",
+   "iso2": "MH",
+   "name": "Marshall Islands",
+   "world_bank_name": "Marshall Islands",
+   "value": 25.7,
+   "year": 2024,
+   "status": "available",
+   "rank": 2
+  },
+  {
+   "iso3": "MKD",
+   "iso2": "MK",
+   "name": "North Macedonia",
+   "world_bank_name": "North Macedonia",
+   "value": 7.4,
+   "year": 2024,
+   "status": "available",
+   "rank": 134
+  },
+  {
+   "iso3": "MLI",
+   "iso2": "ML",
+   "name": "Mali",
+   "world_bank_name": "Mali",
+   "value": 4.8,
+   "year": 2024,
+   "status": "available",
+   "rank": 182
+  },
+  {
+   "iso3": "MLT",
+   "iso2": "MT",
+   "name": "Malta",
+   "world_bank_name": "Malta",
+   "value": 10,
+   "year": 2024,
+   "status": "available",
+   "rank": 86
+  },
+  {
+   "iso3": "MMR",
+   "iso2": "MM",
+   "name": "Myanmar",
+   "world_bank_name": "Myanmar",
+   "value": 6.7,
+   "year": 2024,
+   "status": "available",
+   "rank": 152
+  },
+  {
+   "iso3": "MNE",
+   "iso2": "ME",
+   "name": "Montenegro",
+   "world_bank_name": "Montenegro",
+   "value": 10.7,
+   "year": 2024,
+   "status": "available",
+   "rank": 69
+  },
+  {
+   "iso3": "MNG",
+   "iso2": "MN",
+   "name": "Mongolia",
+   "world_bank_name": "Mongolia",
+   "value": 10.3,
+   "year": 2024,
+   "status": "available",
+   "rank": 78
+  },
+  {
+   "iso3": "MNP",
+   "iso2": "MP",
+   "name": "Northern Mariana Islands",
+   "world_bank_name": "Northern Mariana Islands",
+   "value": null,
+   "year": 2024,
+   "status": "missing"
+  },
+  {
+   "iso3": "MOZ",
+   "iso2": "MZ",
+   "name": "Mozambique",
+   "world_bank_name": "Mozambique",
+   "value": 3,
+   "year": 2024,
+   "status": "available",
+   "rank": 204
+  },
+  {
+   "iso3": "MRT",
+   "iso2": "MR",
+   "name": "Mauritania",
+   "world_bank_name": "Mauritania",
+   "value": 5.2,
+   "year": 2024,
+   "status": "available",
+   "rank": 175
+  },
+  {
+   "iso3": "MUS",
+   "iso2": "MU",
+   "name": "Mauritius",
+   "world_bank_name": "Mauritius",
+   "value": 20.1,
+   "year": 2024,
+   "status": "available",
+   "rank": 17
+  },
+  {
+   "iso3": "MWI",
+   "iso2": "MW",
+   "name": "Malawi",
+   "world_bank_name": "Malawi",
+   "value": 5.7,
+   "year": 2024,
+   "status": "available",
+   "rank": 168
+  },
+  {
+   "iso3": "MYS",
+   "iso2": "MY",
+   "name": "Malaysia",
+   "world_bank_name": "Malaysia",
+   "value": 21.1,
+   "year": 2024,
+   "status": "available",
+   "rank": 13
+  },
+  {
+   "iso3": "NAM",
+   "iso2": "NA",
+   "name": "Namibia",
+   "world_bank_name": "Namibia",
+   "value": 5.3,
+   "year": 2024,
+   "status": "available",
+   "rank": 172
+  },
+  {
+   "iso3": "NCL",
+   "iso2": "NC",
+   "name": "New Caledonia",
+   "world_bank_name": "New Caledonia",
+   "value": 22,
+   "year": 2024,
+   "status": "available",
+   "rank": 11
+  },
+  {
+   "iso3": "NER",
+   "iso2": "NE",
+   "name": "Niger",
+   "world_bank_name": "Niger",
+   "value": 4.1,
+   "year": 2024,
+   "status": "available",
+   "rank": 197
+  },
+  {
+   "iso3": "NGA",
+   "iso2": "NG",
+   "name": "Nigeria",
+   "world_bank_name": "Nigeria",
+   "value": 3,
+   "year": 2024,
+   "status": "available",
+   "rank": 204
+  },
+  {
+   "iso3": "NIC",
+   "iso2": "NI",
+   "name": "Nicaragua",
+   "world_bank_name": "Nicaragua",
+   "value": 10.4,
+   "year": 2024,
+   "status": "available",
+   "rank": 76
+  },
+  {
+   "iso3": "NLD",
+   "iso2": "NL",
+   "name": "Netherlands",
+   "world_bank_name": "Netherlands",
+   "value": 5,
+   "year": 2024,
+   "status": "available",
+   "rank": 177
+  },
+  {
+   "iso3": "NOR",
+   "iso2": "NO",
+   "name": "Norway",
+   "world_bank_name": "Norway",
+   "value": 4.8,
+   "year": 2024,
+   "status": "available",
+   "rank": 182
+  },
+  {
+   "iso3": "NPL",
+   "iso2": "NP",
+   "name": "Nepal",
+   "world_bank_name": "Nepal",
+   "value": 7.7,
+   "year": 2024,
+   "status": "available",
+   "rank": 120
+  },
+  {
+   "iso3": "NRU",
+   "iso2": "NR",
+   "name": "Nauru",
+   "world_bank_name": "Naoero",
+   "value": 21.8,
+   "year": 2024,
+   "status": "available",
+   "rank": 12
+  },
+  {
+   "iso3": "NZL",
+   "iso2": "NZ",
+   "name": "New Zealand",
+   "world_bank_name": "New Zealand",
+   "value": 6.7,
+   "year": 2024,
+   "status": "available",
+   "rank": 152
+  },
+  {
+   "iso3": "OMN",
+   "iso2": "OM",
+   "name": "Oman",
+   "world_bank_name": "Oman",
+   "value": 17,
+   "year": 2024,
+   "status": "available",
+   "rank": 27
+  },
+  {
+   "iso3": "PAK",
+   "iso2": "PK",
+   "name": "Pakistan",
+   "world_bank_name": "Pakistan",
+   "value": 31.4,
+   "year": 2024,
+   "status": "available",
+   "rank": 1
+  },
+  {
+   "iso3": "PAN",
+   "iso2": "PA",
+   "name": "Panama",
+   "world_bank_name": "Panama",
+   "value": 11.1,
+   "year": 2024,
+   "status": "available",
+   "rank": 65
+  },
+  {
+   "iso3": "PER",
+   "iso2": "PE",
+   "name": "Peru",
+   "world_bank_name": "Peru",
+   "value": 6.4,
+   "year": 2024,
+   "status": "available",
+   "rank": 158
+  },
+  {
+   "iso3": "PHL",
+   "iso2": "PH",
+   "name": "Philippines",
+   "world_bank_name": "Philippines",
+   "value": 7.5,
+   "year": 2024,
+   "status": "available",
+   "rank": 128
+  },
+  {
+   "iso3": "PLW",
+   "iso2": "PW",
+   "name": "Palau",
+   "world_bank_name": "Palau",
+   "value": 19.3,
+   "year": 2024,
+   "status": "available",
+   "rank": 20
+  },
+  {
+   "iso3": "PNG",
+   "iso2": "PG",
+   "name": "Papua New Guinea",
+   "world_bank_name": "Papua New Guinea",
+   "value": 14.1,
+   "year": 2024,
+   "status": "available",
+   "rank": 35
+  },
+  {
+   "iso3": "POL",
+   "iso2": "PL",
+   "name": "Poland",
+   "world_bank_name": "Poland",
+   "value": 8.1,
+   "year": 2024,
+   "status": "available",
+   "rank": 110
+  },
+  {
+   "iso3": "PRI",
+   "iso2": "PR",
+   "name": "Puerto Rico",
+   "world_bank_name": "Puerto Rico (US)",
+   "value": 10.9,
+   "year": 2024,
+   "status": "available",
+   "rank": 67
+  },
+  {
+   "iso3": "PRK",
+   "iso2": "KP",
+   "name": "North Korea",
+   "world_bank_name": "Korea, Dem. People's Rep.",
+   "value": 9.9,
+   "year": 2024,
+   "status": "available",
+   "rank": 88
+  },
+  {
+   "iso3": "PRT",
+   "iso2": "PT",
+   "name": "Portugal",
+   "world_bank_name": "Portugal",
+   "value": 10.5,
+   "year": 2024,
+   "status": "available",
+   "rank": 72
+  },
+  {
+   "iso3": "PRY",
+   "iso2": "PY",
+   "name": "Paraguay",
+   "world_bank_name": "Paraguay",
+   "value": 9.4,
+   "year": 2024,
+   "status": "available",
+   "rank": 94
+  },
+  {
+   "iso3": "PSE",
+   "iso2": "PS",
+   "name": "Palestine",
+   "world_bank_name": "West Bank and Gaza",
+   "value": 15.5,
+   "year": 2024,
+   "status": "available",
+   "rank": 34
+  },
+  {
+   "iso3": "PYF",
+   "iso2": "PF",
+   "name": "French Polynesia",
+   "world_bank_name": "French Polynesia",
+   "value": 22.8,
+   "year": 2024,
+   "status": "available",
+   "rank": 8
+  },
+  {
+   "iso3": "QAT",
+   "iso2": "QA",
+   "name": "Qatar",
+   "world_bank_name": "Qatar",
+   "value": 24.6,
+   "year": 2024,
+   "status": "available",
+   "rank": 5
+  },
+  {
+   "iso3": "ROU",
+   "iso2": "RO",
+   "name": "Romania",
+   "world_bank_name": "Romania",
+   "value": 7.5,
+   "year": 2024,
+   "status": "available",
+   "rank": 128
+  },
+  {
+   "iso3": "RUS",
+   "iso2": "RU",
+   "name": "Russia",
+   "world_bank_name": "Russian Federation",
+   "value": 5.9,
+   "year": 2024,
+   "status": "available",
+   "rank": 163
+  },
+  {
+   "iso3": "RWA",
+   "iso2": "RW",
+   "name": "Rwanda",
+   "world_bank_name": "Rwanda",
+   "value": 2.1,
+   "year": 2024,
+   "status": "available",
+   "rank": 208
+  },
+  {
+   "iso3": "SAU",
+   "iso2": "SA",
+   "name": "Saudi Arabia",
+   "world_bank_name": "Saudi Arabia",
+   "value": 23.1,
+   "year": 2024,
+   "status": "available",
+   "rank": 7
+  },
+  {
+   "iso3": "SDN",
+   "iso2": "SD",
+   "name": "Sudan",
+   "world_bank_name": "Sudan",
+   "value": 19,
+   "year": 2024,
+   "status": "available",
+   "rank": 22
+  },
+  {
+   "iso3": "SEN",
+   "iso2": "SN",
+   "name": "Senegal",
+   "world_bank_name": "Senegal",
+   "value": 3.8,
+   "year": 2024,
+   "status": "available",
+   "rank": 198
+  },
+  {
+   "iso3": "SGP",
+   "iso2": "SG",
+   "name": "Singapore",
+   "world_bank_name": "Singapore",
+   "value": 11.4,
+   "year": 2024,
+   "status": "available",
+   "rank": 61
+  },
+  {
+   "iso3": "SLB",
+   "iso2": "SB",
+   "name": "Solomon Islands",
+   "world_bank_name": "Solomon Islands",
+   "value": 12,
+   "year": 2024,
+   "status": "available",
+   "rank": 55
+  },
+  {
+   "iso3": "SLE",
+   "iso2": "SL",
+   "name": "Sierra Leone",
+   "world_bank_name": "Sierra Leone",
+   "value": 4.8,
+   "year": 2024,
+   "status": "available",
+   "rank": 182
+  },
+  {
+   "iso3": "SLV",
+   "iso2": "SV",
+   "name": "El Salvador",
+   "world_bank_name": "El Salvador",
+   "value": 12.7,
+   "year": 2024,
+   "status": "available",
+   "rank": 49
+  },
+  {
+   "iso3": "SMR",
+   "iso2": "SM",
+   "name": "San Marino",
+   "world_bank_name": "San Marino",
+   "value": 8.6,
+   "year": 2024,
+   "status": "available",
+   "rank": 101
+  },
+  {
+   "iso3": "SOM",
+   "iso2": "SO",
+   "name": "Somalia, Fed. Rep.",
+   "world_bank_name": "Somalia, Fed. Rep.",
+   "value": 5.8,
+   "year": 2024,
+   "status": "available",
+   "rank": 165
+  },
+  {
+   "iso3": "SRB",
+   "iso2": "RS",
+   "name": "Serbia",
+   "world_bank_name": "Serbia",
+   "value": 10.5,
+   "year": 2024,
+   "status": "available",
+   "rank": 72
+  },
+  {
+   "iso3": "SSD",
+   "iso2": "SS",
+   "name": "South Sudan",
+   "world_bank_name": "South Sudan",
+   "value": 4.6,
+   "year": 2024,
+   "status": "available",
+   "rank": 187
+  },
+  {
+   "iso3": "STP",
+   "iso2": "ST",
+   "name": "São Tomé and Príncipe",
+   "world_bank_name": "Sao Tome and Principe",
+   "value": 12.1,
+   "year": 2024,
+   "status": "available",
+   "rank": 54
+  },
+  {
+   "iso3": "SUR",
+   "iso2": "SR",
+   "name": "Suriname",
+   "world_bank_name": "Suriname",
+   "value": 13.8,
+   "year": 2024,
+   "status": "available",
+   "rank": 38
+  },
+  {
+   "iso3": "SVK",
+   "iso2": "SK",
+   "name": "Slovakia",
+   "world_bank_name": "Slovak Republic",
+   "value": 7.1,
+   "year": 2024,
+   "status": "available",
+   "rank": 141
+  },
+  {
+   "iso3": "SVN",
+   "iso2": "SI",
+   "name": "Slovenia",
+   "world_bank_name": "Slovenia",
+   "value": 7,
+   "year": 2024,
+   "status": "available",
+   "rank": 144
+  },
+  {
+   "iso3": "SWE",
+   "iso2": "SE",
+   "name": "Sweden",
+   "world_bank_name": "Sweden",
+   "value": 5.8,
+   "year": 2024,
+   "status": "available",
+   "rank": 165
+  },
+  {
+   "iso3": "SWZ",
+   "iso2": "SZ",
+   "name": "Eswatini",
+   "world_bank_name": "Eswatini",
+   "value": 7.9,
+   "year": 2024,
+   "status": "available",
+   "rank": 117
+  },
+  {
+   "iso3": "SXM",
+   "iso2": "SX",
+   "name": "Sint Maarten (Dutch part)",
+   "world_bank_name": "Sint Maarten (Dutch part)",
+   "value": null,
+   "year": 2024,
+   "status": "missing"
+  },
+  {
+   "iso3": "SYC",
+   "iso2": "SC",
+   "name": "Seychelles",
+   "world_bank_name": "Seychelles",
+   "value": 9.3,
+   "year": 2024,
+   "status": "available",
+   "rank": 96
+  },
+  {
+   "iso3": "SYR",
+   "iso2": "SY",
+   "name": "Syria",
+   "world_bank_name": "Syrian Arab Republic",
+   "value": 19,
+   "year": 2024,
+   "status": "available",
+   "rank": 22
+  },
+  {
+   "iso3": "TCA",
+   "iso2": "TC",
+   "name": "Turks and Caicos Islands",
+   "world_bank_name": "Turks and Caicos Islands",
+   "value": null,
+   "year": 2024,
+   "status": "missing"
+  },
+  {
+   "iso3": "TCD",
+   "iso2": "TD",
+   "name": "Chad",
+   "world_bank_name": "Chad",
+   "value": 7.3,
+   "year": 2024,
+   "status": "available",
+   "rank": 138
+  },
+  {
+   "iso3": "TGO",
+   "iso2": "TG",
+   "name": "Togo",
+   "world_bank_name": "Togo",
+   "value": 4.8,
+   "year": 2024,
+   "status": "available",
+   "rank": 182
+  },
+  {
+   "iso3": "THA",
+   "iso2": "TH",
+   "name": "Thailand",
+   "world_bank_name": "Thailand",
+   "value": 10.2,
+   "year": 2024,
+   "status": "available",
+   "rank": 81
+  },
+  {
+   "iso3": "TJK",
+   "iso2": "TJ",
+   "name": "Tajikistan",
+   "world_bank_name": "Tajikistan",
+   "value": 8,
+   "year": 2024,
+   "status": "available",
+   "rank": 115
+  },
+  {
+   "iso3": "TKM",
+   "iso2": "TM",
+   "name": "Turkmenistan",
+   "world_bank_name": "Turkmenistan",
+   "value": 7.1,
+   "year": 2024,
+   "status": "available",
+   "rank": 141
+  },
+  {
+   "iso3": "TLS",
+   "iso2": "TL",
+   "name": "Timor-Leste",
+   "world_bank_name": "Timor-Leste",
+   "value": 3.2,
+   "year": 2024,
+   "status": "available",
+   "rank": 202
+  },
+  {
+   "iso3": "TON",
+   "iso2": "TO",
+   "name": "Tonga",
+   "world_bank_name": "Tonga",
+   "value": 19.6,
+   "year": 2024,
+   "status": "available",
+   "rank": 19
+  },
+  {
+   "iso3": "TTO",
+   "iso2": "TT",
+   "name": "Trinidad and Tobago",
+   "world_bank_name": "Trinidad and Tobago",
+   "value": 12.4,
+   "year": 2024,
+   "status": "available",
+   "rank": 51
+  },
+  {
+   "iso3": "TUN",
+   "iso2": "TN",
+   "name": "Tunisia",
+   "world_bank_name": "Tunisia",
+   "value": 16,
+   "year": 2024,
+   "status": "available",
+   "rank": 32
+  },
+  {
+   "iso3": "TUR",
+   "iso2": "TR",
+   "name": "Türkiye",
+   "world_bank_name": "Turkiye",
+   "value": 16.5,
+   "year": 2024,
+   "status": "available",
+   "rank": 29
+  },
+  {
+   "iso3": "TUV",
+   "iso2": "TV",
+   "name": "Tuvalu",
+   "world_bank_name": "Tuvalu",
+   "value": 19,
+   "year": 2024,
+   "status": "available",
+   "rank": 22
+  },
+  {
+   "iso3": "TZA",
+   "iso2": "TZ",
+   "name": "Tanzania",
+   "world_bank_name": "Tanzania",
+   "value": 9.8,
+   "year": 2024,
+   "status": "available",
+   "rank": 89
+  },
+  {
+   "iso3": "UGA",
+   "iso2": "UG",
+   "name": "Uganda",
+   "world_bank_name": "Uganda",
+   "value": 2.2,
+   "year": 2024,
+   "status": "available",
+   "rank": 207
+  },
+  {
+   "iso3": "UKR",
+   "iso2": "UA",
+   "name": "Ukraine",
+   "world_bank_name": "Ukraine",
+   "value": 6,
+   "year": 2024,
+   "status": "available",
+   "rank": 162
+  },
+  {
+   "iso3": "URY",
+   "iso2": "UY",
+   "name": "Uruguay",
+   "world_bank_name": "Uruguay",
+   "value": 7.8,
+   "year": 2024,
+   "status": "available",
+   "rank": 118
+  },
+  {
+   "iso3": "USA",
+   "iso2": "US",
+   "name": "United States (USA)",
+   "world_bank_name": "United States",
+   "value": 13.7,
+   "year": 2024,
+   "status": "available",
+   "rank": 40
+  },
+  {
+   "iso3": "UZB",
+   "iso2": "UZ",
+   "name": "Uzbekistan",
+   "world_bank_name": "Uzbekistan",
+   "value": 7.5,
+   "year": 2024,
+   "status": "available",
+   "rank": 128
+  },
+  {
+   "iso3": "VCT",
+   "iso2": "VC",
+   "name": "St. Vincent and the Grenadines",
+   "world_bank_name": "St. Vincent and the Grenadines",
+   "value": 8.6,
+   "year": 2024,
+   "status": "available",
+   "rank": 101
+  },
+  {
+   "iso3": "VEN",
+   "iso2": "VE",
+   "name": "Venezuela",
+   "world_bank_name": "Venezuela, RB",
+   "value": 8.6,
+   "year": 2024,
+   "status": "available",
+   "rank": 101
+  },
+  {
+   "iso3": "VGB",
+   "iso2": "VG",
+   "name": "British Virgin Islands",
+   "world_bank_name": "British Virgin Islands",
+   "value": null,
+   "year": 2024,
+   "status": "missing"
+  },
+  {
+   "iso3": "VIR",
+   "iso2": "VI",
+   "name": "U.S. Virgin Islands",
+   "world_bank_name": "Virgin Islands (U.S.)",
+   "value": 9.1,
+   "year": 2024,
+   "status": "available",
+   "rank": 98
+  },
+  {
+   "iso3": "VNM",
+   "iso2": "VN",
+   "name": "Vietnam",
+   "world_bank_name": "Viet Nam",
+   "value": 3.4,
+   "year": 2024,
+   "status": "available",
+   "rank": 200
+  },
+  {
+   "iso3": "VUT",
+   "iso2": "VU",
+   "name": "Vanuatu",
+   "world_bank_name": "Vanuatu",
+   "value": 19.7,
+   "year": 2024,
+   "status": "available",
+   "rank": 18
+  },
+  {
+   "iso3": "WSM",
+   "iso2": "WS",
+   "name": "Samoa",
+   "world_bank_name": "Samoa",
+   "value": 25.4,
+   "year": 2024,
+   "status": "available",
+   "rank": 4
+  },
+  {
+   "iso3": "XKX",
+   "iso2": "XK",
+   "name": "Kosovo",
+   "world_bank_name": "Kosovo",
+   "value": 10.4,
+   "year": 2024,
+   "status": "available",
+   "rank": 76
+  },
+  {
+   "iso3": "YEM",
+   "iso2": "YE",
+   "name": "Yemen",
+   "world_bank_name": "Yemen, Rep.",
+   "value": 5.5,
+   "year": 2024,
+   "status": "available",
+   "rank": 169
+  },
+  {
+   "iso3": "ZAF",
+   "iso2": "ZA",
+   "name": "South Africa",
+   "world_bank_name": "South Africa",
+   "value": 7.2,
+   "year": 2024,
+   "status": "available",
+   "rank": 139
+  },
+  {
+   "iso3": "ZMB",
+   "iso2": "ZM",
+   "name": "Zambia",
+   "world_bank_name": "Zambia",
+   "value": 10.3,
+   "year": 2024,
+   "status": "available",
+   "rank": 78
+  },
+  {
+   "iso3": "ZWE",
+   "iso2": "ZW",
+   "name": "Zimbabwe",
+   "world_bank_name": "Zimbabwe",
+   "value": 1.5,
+   "year": 2024,
+   "status": "available",
+   "rank": 209
+  }
+ ]
+}

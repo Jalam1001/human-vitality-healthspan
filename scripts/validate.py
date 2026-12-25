@@ -434,6 +434,63 @@ if broken: errors += [f'broken link: {b}' for b in broken]
 print(f'Pages checked: {len(pages)}; internal links/resources checked: {internal_checked}; broken: {len(broken)}')
 print(f'Physical capability modules: {len(mods)}; Mental functional sections (M.02-M.10): {len(MENTAL_SECTIONS)}; supporting knowledge nodes: {len(kn)}; metadata nodes: {len(data["nodes"])}; relationships: {len(rels["relationships"])}')
 print(f'Sitemap URLs ({len(locs)}): ' + ', '.join(sorted(u.replace(BASE,"/") for u in locs)))
+
+# ---- Research Articles & Interactive Data: Diabetes Across the World ----
+_rd = ROOT/'research/diabetes-across-the-world'
+_art = _rd/'index.html'
+_snap_p = _rd/'data/diabetes-prevalence-2024.json'
+_chart = _rd/'diabetes-prevalence-flags-2024.png'
+_atlas = _rd/'diabetes_atlas_v3.html'
+for _p in (_art, _snap_p, _chart, _atlas, ROOT/'research/index.html'):
+    if not _p.exists(): errors.append(f'research: missing {_p.relative_to(ROOT)}')
+if _art.exists() and _snap_p.exists():
+    _h = _art.read_text(encoding='utf-8')
+    if not re.search(r'<h1>Diabetes Across the World</h1>\s*<figure class="hv-poster research-lead">\s*<a [^>]*>\s*<img [^>]*diabetes-prevalence-flags-2024\.png', _h):
+        errors.append('research article: lead chart is not immediately below <h1>Diabetes Across the World</h1>')
+    _intro = ("Diabetes is a global health challenge, but its prevalence varies considerably across countries. "
+              "Absolute patient counts are strongly influenced by population size and therefore provide limited insight into comparative prevalence. "
+              "This article presents standardized diabetes prevalence through a comparative country chart and an interactive world map, "
+              "allowing readers to explore geographical differences using a consistent data source.")
+    if _intro not in _h: errors.append('research article: PRD introduction text missing or altered')
+    if 'diabetes_atlas_v3.html' not in _h or '<iframe' not in _h: errors.append('research article: atlas iframe missing')
+    for _need in ['og:image', 'og:image:width', 'og:image:height', 'og:image:alt', 'twitter:card" content="summary_large_image', 'twitter:image', 'December 25, 2026', 'https://diabetesatlas.org/', 'https://data.worldbank.org/indicator/SH.STA.DIAB.ZS', 'https://api.worldbank.org/v2/country/all/indicator/SH.STA.DIAB.ZS']:
+        if _need not in _h: errors.append(f'research article: missing {_need}')
+    if 'noindex' in _h: errors.append('research article: noindex')
+    _snap = json.loads(_snap_p.read_text(encoding='utf-8'))
+    _by = {c['iso3']: c for c in _snap['countries']}
+    if any(c['value'] == 0 for c in _snap['countries']): errors.append('snapshot: zero value present')
+    if any(a in _by for a in _snap.get('aggregates_excluded', [])): errors.append('snapshot: aggregate included among countries')
+    _sel = ["PAK","EGY","USA","TUR","CHN","MEX","THA","JPN","BGD","BRA","DEU","IDN","IND","IRN","RUS"]
+    _labels = {"USA":"USA","TUR":"Türkiye","EGY":"Egypt","IRN":"Iran","RUS":"Russia"}
+    for _iso in _sel:
+        _c = _by.get(_iso)
+        if not _c or _c['value'] is None:
+            errors.append(f'chart country {_iso} missing from snapshot'); continue
+        _lab = _labels.get(_iso, _c['name'])
+        if f'<td>{_lab}</td><td>{_c["value"]:.1f}%</td>' not in _h:
+            errors.append(f'research article: chart table value for {_lab} does not match snapshot {_c["value"]}')
+    if _atlas.exists():
+        _a = _atlas.read_text(encoding='utf-8')
+        if 'data/diabetes-prevalence-2024.json' not in _a: errors.append('atlas: does not load local snapshot')
+        if "fetch('https://api.worldbank.org" in _a: errors.append('atlas: still fetches live API')
+    _rej = ['13.74','11.34','11.16','10.98','10.43','10.38','8.88','8.70','8.00','7.84','7.67','7.21','6.19','5.96','5.23']
+    for _p in (_art, _atlas, ROOT/'research/index.html', _snap_p):
+        if _p.exists():
+            _t = _p.read_text(encoding='utf-8')
+            for _r in _rej:
+                if re.search(r'(?<![\d.])' + re.escape(_r) + r'\s*%', _t):
+                    errors.append(f'{_p.relative_to(ROOT)}: rejected video-derived value {_r}%')
+    for _p in sorted(ROOT.rglob('*.html')):
+        if 'templates' in _p.parts or _p.name == 'diabetes_atlas_v3.html': continue
+        if 'Research Articles &amp; Interactive Data</a></li>' not in _p.read_text(encoding='utf-8'):
+            errors.append(f'{_p.relative_to(ROOT)}: main navigation lacks Research Articles & Interactive Data')
+    if BASE + 'research/diabetes-across-the-world/' not in (ROOT/'sitemap.xml').read_text():
+        errors.append('sitemap: research article missing')
+    if _chart.exists():
+        _b = _chart.read_bytes()
+        _w = int.from_bytes(_b[16:20], 'big'); _hh = int.from_bytes(_b[20:24], 'big')
+        if _w < 1080 or _hh < 1920: errors.append(f'chart: resolution too low {_w}x{_hh}')
+
 for w in warnings: print('WARN', w)
 for e in errors: print('ERROR', e)
 print('RESULT:', 'PASS' if not errors else f'FAIL ({len(errors)} errors)')

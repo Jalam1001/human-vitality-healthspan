@@ -2579,15 +2579,15 @@
     },
     {
       "id": "RESEARCH",
-      "title": "Research Library",
-      "description": "Infrastructure for scientific papers, abstracts, summaries and evidence assessments.",
+      "title": "Research Articles & Interactive Data",
+      "description": "Research articles and interactive data visualizations, including Diabetes Across the World.",
       "node_type": "research_collection",
       "parent_node": "HV.00",
       "canonical_url": "https://jalam1001.github.io/human-vitality-healthspan/research/",
-      "publication_status": "under_development",
-      "indexable": false,
+      "publication_status": "published",
+      "indexable": true,
       "created_date": "2026-12-18",
-      "last_updated_date": "2026-12-18",
+      "last_updated_date": "2026-12-25",
       "keywords": [
         "research evidence",
         "scientific papers"

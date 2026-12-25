@@ -63,6 +63,7 @@ def header(rel, current_id):
         <li><a class="home-link" href="{r}"{cur("HV.00")}>Home</a></li>
         <li><a class="branch-mental-link" href="{r}mental/"{cur("MENTAL") if current_id=="MENTAL" else ""}>Mental Performance</a></li>
         <li><a class="branch-physical-link" href="{r}physical/"{cur("PHYSICAL") if current_id=="PHYSICAL" else ""}>Physical Performance</a></li>
+        <li><a class="utility" href="{r}research/"{cur("RESEARCH")}>Research Articles &amp; Interactive Data</a></li>
         <li class="sep" aria-hidden="true"></li>
         <li><a class="utility" href="{r}navigation/"{cur("NAV.INDEX")}>Master Index</a></li>
         <li><a class="utility" href="{r}navigation/knowledge-map.html"{cur("NAV.MAP")}>Knowledge Map</a></li>
@@ -180,7 +181,7 @@ def page(rel, n, title, desc, body, trail, extra_js=(), indexable=None, article=
 {js}
 </head>
 <body class="{branch_class(n)}" data-root="{r}" data-base="{BASE}" data-node-id="{n["id"]}">
-{header(rel, n["id"] if n["id"] in ("HV.00","MENTAL","PHYSICAL","NAV.INDEX","NAV.MAP","NAV.SEARCH") else "")}
+{header(rel, n["id"] if n["id"] in ("HV.00","MENTAL","PHYSICAL","NAV.INDEX","NAV.MAP","NAV.SEARCH","RESEARCH") else "")}
 {breadcrumbs(rel, trail) if n["id"]!="HV.00" else ""}
 <main id="main" tabindex="-1">
 <div class="{layout_cls}">
@@ -468,6 +469,7 @@ def build_sitemap():
     lines = ['<?xml version="1.0" encoding="UTF-8"?>','<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
     for n in urls:
         lines.append(f'  <url><loc>{n["canonical_url"]}</loc><lastmod>{n["last_updated_date"]}</lastmod></url>')
+    lines.append('  <url><loc>' + BASE + 'research/diabetes-across-the-world/</loc><lastmod>2026-12-25</lastmod></url>')
     lines.append('</urlset>')
     (ROOT/"sitemap.xml").write_text("\n".join(lines)+"\n")
 

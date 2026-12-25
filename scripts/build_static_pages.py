@@ -194,6 +194,10 @@ def evidence():
         toc=[("tiers","Evidence tiers"),("outcome-specific","Outcome-specific assessment"),("types-of-findings","Types of findings"),("relationships","Qualifying relationships"),("safety","Safety"),("language","Responsible language"),("disclaimer","Educational disclaimer")]))
 
 def research():
+    import build_research_articles
+    return build_research_articles.build_all()
+
+def research_library_legacy():
     n = BY["RESEARCH"]; rel = B.path_of(n)
     title = "Research Library | Human Vitality"
     desc = "Research infrastructure of Human Vitality: scientific papers, abstracts, summaries and outcome-specific evidence assessments. Under development."
