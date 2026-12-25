@@ -445,8 +445,8 @@ for _p in (_art, _snap_p, _chart, _atlas, ROOT/'research/index.html'):
     if not _p.exists(): errors.append(f'research: missing {_p.relative_to(ROOT)}')
 if _art.exists() and _snap_p.exists():
     _h = _art.read_text(encoding='utf-8')
-    if not re.search(r'<h1>Diabetes Across the World</h1>\s*<figure class="hv-poster research-lead">\s*<a [^>]*>\s*<img [^>]*diabetes-prevalence-flags-2024\.png', _h):
-        errors.append('research article: lead chart is not immediately below <h1>Diabetes Across the World</h1>')
+    if not re.search(r'<h1>Diabetes Across the World</h1>\s*<div class="research-charts">\s*<figure class="hv-poster research-lead" id="chart-top15">\s*<a [^>]*>\s*<img [^>]*diabetes-prevalence-top15-2024\.png', _h):
+        errors.append('research article: Global Top 15 lead chart is not immediately below <h1>Diabetes Across the World</h1>')
     _intro = ("Diabetes is a global health challenge, but its prevalence varies considerably across countries. "
               "Absolute patient counts are strongly influenced by population size and therefore provide limited insight into comparative prevalence. "
               "This article presents standardized diabetes prevalence through a comparative country chart and an interactive world map, "
@@ -490,6 +490,63 @@ if _art.exists() and _snap_p.exists():
         _b = _chart.read_bytes()
         _w = int.from_bytes(_b[16:20], 'big'); _hh = int.from_bytes(_b[20:24], 'big')
         if _w < 1080 or _hh < 1920: errors.append(f'chart: resolution too low {_w}x{_hh}')
+
+
+    # ---- Upgrade: two stacked charts, 11.1% benchmark, interpretation ----
+    _top_png = _rd/'diabetes-prevalence-top15-2024.png'
+    if not _top_png.exists(): errors.append('research: missing diabetes-prevalence-top15-2024.png')
+    _man_p = _rd/'data/chart-manifest.json'
+    if not _man_p.exists():
+        errors.append('research: missing data/chart-manifest.json')
+    else:
+        _man = json.loads(_man_p.read_text(encoding='utf-8'))
+        _avail = sorted([c for c in _snap['countries'] if c['value'] is not None], key=lambda c: (-c['value'], c['name']))
+        _cut = _avail[14]['value']
+        _exp, _rk, _pv = [], 0, None
+        for _i, _c in enumerate(_avail, 1):
+            if _c['value'] != _pv: _rk, _pv = _i, _c['value']
+            if _c['value'] >= _cut: _exp.append((_rk, _c['iso3'], _c['value']))
+        _got = [(r['rank'], r['iso3'], r['value']) for r in _man['top15']['rows']]
+        if _got != _exp: errors.append(f'top 15 chart manifest does not match snapshot calculation: {_got} vs {_exp}')
+        _ties = [r for r in _man['top15']['rows'] if r['tied']]
+        if sorted(r['iso3'] for r in _ties) != ['KIR', 'QAT'] or any(r['rank'] != 5 for r in _ties):
+            errors.append('top 15 tie handling: expected Kiribati and Qatar tied at rank 5')
+        _sel_rows = sorted([(_labels.get(i, _by[i]['name']), _by[i]['value']) for i in _sel])
+        _man_sel = sorted((r['name'], r['value']) for r in _man['selected15']['rows'])
+        if _man_sel != _sel_rows: errors.append('selected chart manifest does not match snapshot')
+        if _man.get('benchmark', {}).get('value') != 11.1: errors.append('chart manifest: benchmark is not 11.1')
+        for _key, _png in (('top15', _top_png), ('selected15', _chart)):
+            if _png.exists():
+                _b = _png.read_bytes()
+                if (int.from_bytes(_b[16:20], 'big'), int.from_bytes(_b[20:24], 'big')) != (_man[_key]['width'], _man[_key]['height']):
+                    errors.append(f'{_png.name}: dimensions differ from chart manifest')
+    for _rk, _iso3, _v in [(r['rank'], r['iso3'], r['value']) for r in (json.loads(_man_p.read_text(encoding='utf-8'))['top15']['rows'] if _man_p.exists() else [])]:
+        pass
+    _i1, _i2 = _h.find('id="chart-top15"'), _h.find('id="chart-selected"')
+    if not (0 < _i1 < _i2 < _h.find('<p class="lede">')): errors.append('research article: charts are not stacked in order before the introduction')
+    if 'class="research-charts"' not in _h or '.research-charts{display:block}' not in _h or '.research-lead{display:block' not in _h:
+        errors.append('research article: vertical stacking CSS missing')
+    if re.search(r'\.research-(charts|lead)[^{]*\{[^}]*(grid|flex)', _h): errors.append('research article: chart container uses grid/flex')
+    for _png in ('diabetes-prevalence-top15-2024.png', 'diabetes-prevalence-flags-2024.png'):
+        if f'<a href="{_png}" download>Download PNG</a>' not in _h: errors.append(f'research article: Download PNG link missing for {_png}')
+    if 'og:image" content="' + BASE + 'research/diabetes-across-the-world/diabetes-prevalence-top15-2024.png"' not in _h:
+        errors.append('research article: og:image is not the Global Top 15 lead chart')
+    if 'twitter:image" content="' + BASE + 'research/diabetes-across-the-world/diabetes-prevalence-top15-2024.png"' not in _h:
+        errors.append('research article: twitter:image is not the Global Top 15 lead chart')
+    for _m in re.finditer(r'<img [^>]*src="(diabetes-prevalence-[^"]+\.png)"[^>]*alt="([^"]*)"', _h):
+        if '11.1%' not in _m.group(2): errors.append(f'research article: alt text of {_m.group(1)} lacks the 11.1% benchmark')
+    _ii, _im = _h.find('id="interpretation"'), _h.find('id="map-heading"')
+    if not (0 < _h.find('<p class="lede">') < _ii < _im): errors.append('research article: Interpretation of Findings missing or not between introduction and map')
+    for _need in ['Pakistan has the highest value in the dataset (31.4%)', 'Egypt (22.4%)', 'India (10.5%)', 'global benchmark of 11.1%']:
+        if _need not in _h: errors.append(f'interpretation: missing {_need}')
+    if 'https://diabetesatlas.org/data-by-location/global/' not in _h: errors.append('methodology: IDF global estimates link missing')
+    if 'utm_' in _h: errors.append('research article: utm parameter in a link')
+    if 'WLD aggregate computes 10.8%' not in _h: errors.append('methodology: WLD 10.8% transparency note missing')
+    if '11.1%' not in _h: errors.append('research article: 11.1% benchmark missing')
+    if _atlas.exists():
+        _a2 = _atlas.read_text(encoding='utf-8')
+        for _need in ['BENCHMARK=11.1', 'above global benchmark (11.1%)', 'below global benchmark (11.1%)']:
+            if _need not in _a2: errors.append(f'atlas: missing {_need}')
 
 for w in warnings: print('WARN', w)
 for e in errors: print('ERROR', e)

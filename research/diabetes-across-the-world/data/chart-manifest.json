@@ -1,0 +1,232 @@
+{
+ "snapshot": "data/diabetes-prevalence-2024.json",
+ "benchmark": {
+  "value": 11.1,
+  "label": "Global benchmark: 11.1% (IDF 2024)",
+  "source": "https://diabetesatlas.org/data-by-location/global/"
+ },
+ "top15": {
+  "file": "diabetes-prevalence-top15-2024.png",
+  "width": 1600,
+  "height": 2472,
+  "rows": [
+   {
+    "rank": 1,
+    "tied": false,
+    "iso3": "PAK",
+    "name": "Pakistan",
+    "value": 31.4
+   },
+   {
+    "rank": 2,
+    "tied": false,
+    "iso3": "MHL",
+    "name": "Marshall Islands",
+    "value": 25.7
+   },
+   {
+    "rank": 3,
+    "tied": false,
+    "iso3": "KWT",
+    "name": "Kuwait",
+    "value": 25.6
+   },
+   {
+    "rank": 4,
+    "tied": false,
+    "iso3": "WSM",
+    "name": "Samoa",
+    "value": 25.4
+   },
+   {
+    "rank": 5,
+    "tied": true,
+    "iso3": "KIR",
+    "name": "Kiribati",
+    "value": 24.6
+   },
+   {
+    "rank": 5,
+    "tied": true,
+    "iso3": "QAT",
+    "name": "Qatar",
+    "value": 24.6
+   },
+   {
+    "rank": 7,
+    "tied": false,
+    "iso3": "SAU",
+    "name": "Saudi Arabia",
+    "value": 23.1
+   },
+   {
+    "rank": 8,
+    "tied": false,
+    "iso3": "PYF",
+    "name": "French Polynesia",
+    "value": 22.8
+   },
+   {
+    "rank": 9,
+    "tied": false,
+    "iso3": "EGY",
+    "name": "Egypt",
+    "value": 22.4
+   },
+   {
+    "rank": 10,
+    "tied": false,
+    "iso3": "BHR",
+    "name": "Bahrain",
+    "value": 22.1
+   },
+   {
+    "rank": 11,
+    "tied": false,
+    "iso3": "NCL",
+    "name": "New Caledonia",
+    "value": 22
+   },
+   {
+    "rank": 12,
+    "tied": false,
+    "iso3": "NRU",
+    "name": "Nauru",
+    "value": 21.8
+   },
+   {
+    "rank": 13,
+    "tied": false,
+    "iso3": "MYS",
+    "name": "Malaysia",
+    "value": 21.1
+   },
+   {
+    "rank": 14,
+    "tied": false,
+    "iso3": "ARE",
+    "name": "United Arab Emirates",
+    "value": 20.7
+   },
+   {
+    "rank": 15,
+    "tied": false,
+    "iso3": "JOR",
+    "name": "Jordan",
+    "value": 20.5
+   }
+  ]
+ },
+ "selected15": {
+  "file": "diabetes-prevalence-flags-2024.png",
+  "width": 1600,
+  "height": 2472,
+  "rows": [
+   {
+    "rank": 1,
+    "tied": false,
+    "iso3": "PAK",
+    "name": "Pakistan",
+    "value": 31.4
+   },
+   {
+    "rank": 2,
+    "tied": false,
+    "iso3": "EGY",
+    "name": "Egypt",
+    "value": 22.4
+   },
+   {
+    "rank": 3,
+    "tied": false,
+    "iso3": "TUR",
+    "name": "Türkiye",
+    "value": 16.5
+   },
+   {
+    "rank": 4,
+    "tied": false,
+    "iso3": "MEX",
+    "name": "Mexico",
+    "value": 16.4
+   },
+   {
+    "rank": 5,
+    "tied": false,
+    "iso3": "USA",
+    "name": "USA",
+    "value": 13.7
+   },
+   {
+    "rank": 6,
+    "tied": false,
+    "iso3": "BGD",
+    "name": "Bangladesh",
+    "value": 13.2
+   },
+   {
+    "rank": 7,
+    "tied": false,
+    "iso3": "CHN",
+    "name": "China",
+    "value": 11.9
+   },
+   {
+    "rank": 8,
+    "tied": false,
+    "iso3": "IDN",
+    "name": "Indonesia",
+    "value": 11.3
+   },
+   {
+    "rank": 9,
+    "tied": false,
+    "iso3": "BRA",
+    "name": "Brazil",
+    "value": 10.6
+   },
+   {
+    "rank": 10,
+    "tied": false,
+    "iso3": "IND",
+    "name": "India",
+    "value": 10.5
+   },
+   {
+    "rank": 11,
+    "tied": false,
+    "iso3": "THA",
+    "name": "Thailand",
+    "value": 10.2
+   },
+   {
+    "rank": 12,
+    "tied": false,
+    "iso3": "IRN",
+    "name": "Iran",
+    "value": 9
+   },
+   {
+    "rank": 13,
+    "tied": false,
+    "iso3": "JPN",
+    "name": "Japan",
+    "value": 8.1
+   },
+   {
+    "rank": 14,
+    "tied": false,
+    "iso3": "DEU",
+    "name": "Germany",
+    "value": 7.8
+   },
+   {
+    "rank": 15,
+    "tied": false,
+    "iso3": "RUS",
+    "name": "Russia",
+    "value": 5.9
+   }
+  ]
+ }
+}

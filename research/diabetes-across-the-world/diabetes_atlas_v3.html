@@ -19,10 +19,12 @@ const SNAPSHOT='data/diabetes-prevalence-2024.json';
 function color(v){return colors[Math.min(5,Math.floor(v/5))]}
 $('legend').innerHTML=colors.map((c,i)=>'<span><i style="background:'+c+'" aria-hidden="true"></i>'+(i===5?'25+':i*5+'\u2013<'+(i+1)*5)+'%</span>').join('')+'<span><i style="background:#d4d8dd;border:1px solid #94a3b8" aria-hidden="true"></i>No data (missing)</span>';
 function fmt(v){return v.toFixed(1)+'%'}
+const BENCHMARK=11.1;
+function bench(v){const d=Math.round((v-BENCHMARK)*10)/10;const a=Math.abs(d).toFixed(1);const pp=a==='1.0'?'percentage point':'percentage points';if(d>0)return ' \u00b7 +'+a+' '+pp+' above global benchmark (11.1%)';if(d<0)return ' \u00b7 \u2212'+a+' '+pp+' below global benchmark (11.1%)';return ' \u00b7 equal to global benchmark (11.1%)'}
 function choose(code,name){
   selected=code||'';
   const r=byCode.get(code);
-  if(r){$('info').textContent=r.name+' \u2014 '+(r.value!=null?fmt(r.value)+' (2024, age-standardized, adults 20\u201379)':'No data available (missing, not zero)')+(r.value!=null&&r.rank?' \u00b7 Rank '+r.rank+' of '+rankedCount:'')}
+  if(r){$('info').textContent=r.name+' \u2014 '+(r.value!=null?fmt(r.value)+' (2024, age-standardized, adults 20\u201379)':'No data available (missing, not zero)')+(r.value!=null&&r.rank?' \u00b7 Rank '+r.rank+' of '+rankedCount:'')+(r.value!=null?bench(r.value):'')}
   else{$('info').textContent=(name||'This area')+' \u2014 No data available (missing, not zero)'}
   paths.forEach(p=>p.classList.toggle('selected',!!code&&p.dataset.code===code));
   if(code&&byCode.has(code))$('country').value=code; else if(!code)$('country').value='';

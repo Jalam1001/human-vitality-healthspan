@@ -14,7 +14,8 @@ ART_REL = "research/diabetes-across-the-world/"
 ART = ROOT / ART_REL
 BASE = B.BASE
 CHART = "diabetes-prevalence-flags-2024.png"
-CHART_URL = BASE + ART_REL + CHART
+TOP = "diabetes-prevalence-top15-2024.png"
+CHART_URL = BASE + ART_REL + TOP
 INTRO = ("Diabetes is a global health challenge, but its prevalence varies considerably across countries. "
          "Absolute patient counts are strongly influenced by population size and therefore provide limited insight into comparative prevalence. "
          "This article presents standardized diabetes prevalence through a comparative country chart and an interactive world map, "
@@ -68,32 +69,67 @@ def research_index():
 </ul>'''
     html = B.page(rel, n, title, desc, body, ["HV.00", "RESEARCH"], toc=[("articles", "Articles"), ("planned", "Research Library (planned)")])
     html = html.replace('<meta name="twitter:card" content="summary">', '<meta name="twitter:card" content="summary_large_image">')
-    html = html.replace('<meta property="og:locale"', f'<meta property="og:image" content="{CHART_URL}">\n<meta property="og:image:alt" content="Bar chart of age-standardized diabetes prevalence in 2024 for 15 selected countries, with national flags">\n<meta name="twitter:image" content="{CHART_URL}">\n<meta property="og:locale"', 1)
+    html = html.replace('<meta property="og:locale"', f'<meta property="og:image" content="{CHART_URL}">\n<meta property="og:image:alt" content="Bar chart of the global top 15 countries and territories by age-standardized diabetes prevalence in 2024, with flags and the 11.1% IDF global benchmark">\n<meta name="twitter:image" content="{CHART_URL}">\n<meta property="og:locale"', 1)
     html = html.replace('<span aria-current="page">Research Library</span>', '<span aria-current="page">Research Articles &amp; Interactive Data</span>')
     html = html.replace('"name": "Research Library"', '"name": "Research Articles &amp; Interactive Data"')
     B.write(rel, html)
 
+def png_size(name):
+    b = (ART / name).read_bytes()
+    return int.from_bytes(b[16:20], "big"), int.from_bytes(b[20:24], "big")
+
+def top_rows(snap):
+    avail = sorted([c for c in snap["countries"] if c["value"] is not None], key=lambda c: (-c["value"], c["name"]))
+    cutoff = avail[14]["value"]
+    rows, rank, prev = [], 0, None
+    for i, c in enumerate(avail, 1):
+        if c["value"] != prev:
+            rank, prev = i, c["value"]
+        if c["value"] >= cutoff:
+            rows.append((rank, c["name"], c["value"]))
+    counts = {}
+    for r in rows:
+        counts[r[0]] = counts.get(r[0], 0) + 1
+    return [(rk, nm, v, counts[rk] > 1) for rk, nm, v in rows]
+
 def article():
     snap = snapshot()
     rows = chart_rows(snap)
+    top = top_rows(snap)
+    tw, th = png_size(TOP)
+    sw, sh = png_size(CHART)
     rel = ART_REL + "index.html"
     url = BASE + ART_REL
     n = node("RESEARCH.DIABETES.2024", "Diabetes Across the World", "", url, "RESEARCH")
     title = "Diabetes Across the World | Human Vitality"
-    desc = "Age-standardized diabetes prevalence among adults aged 20–79 in 2024, from the IDF Diabetes Atlas via the World Bank, shown as a flag bar chart and an interactive world map."
-    alt = ("Bar chart titled Diabetes Across the World: age-standardized diabetes prevalence, adults aged 20–79, 2024, for the same 15 selected countries. "
-           + "; ".join(f"{name} {v:.1f}%" for name, v in rows) + ". Source: World Bank SH.STA.DIAB.ZS and IDF Diabetes Atlas.")
+    desc = "Age-standardized diabetes prevalence among adults aged 20–79 in 2024, from the IDF Diabetes Atlas via the World Bank: the global top 15 and 15 selected countries, with the 11.1% IDF global benchmark, and an interactive world map."
+    alt_top = ("Bar chart titled Diabetes Across the World: global top 15 countries and territories by age-standardized diabetes prevalence, adults aged 20–79, 2024. "
+               + "; ".join(f"{rk}{' (tie)' if tied else ''}. {name} {v:.1f}%" for rk, name, v, tied in top)
+               + ". Kiribati and Qatar are tied at 24.6%. Dashed line: global benchmark 11.1% (IDF 2024). Source: World Bank SH.STA.DIAB.ZS and IDF Diabetes Atlas.")
+    alt_sel = ("Bar chart titled Diabetes Across the World: age-standardized diabetes prevalence, adults aged 20–79, 2024, for 15 selected major countries. "
+               + "; ".join(f"{name} {v:.1f}%" for name, v in rows)
+               + ". Dashed line: global benchmark 11.1% (IDF 2024). Source: World Bank SH.STA.DIAB.ZS and IDF Diabetes Atlas.")
+    table_top = "".join(f"<tr><td>{rk}{' =' if tied else ''}</td><td>{B.E(name)}</td><td>{v:.1f}%</td></tr>" for rk, name, v, tied in top)
     table = "".join(f"<tr><td>{B.E(name)}</td><td>{v:.1f}%</td></tr>" for name, v in rows)
     c = snap["counts"]
     body = f'''<h1>Diabetes Across the World</h1>
-<figure class="hv-poster research-lead"><a href="{CHART}" target="_blank" rel="noopener" aria-label="Open the chart Diabetes Across the World full size in a new tab"><img src="{CHART}" width="1728" height="3072" alt="{B.E(alt)}" decoding="async"></a><figcaption>Age-standardized diabetes prevalence, adults aged 20–79, 2024: the same 15 selected countries, re-ranked by verified prevalence (not a global top-15 ranking). <a href="{CHART}" target="_blank" rel="noopener">Tap or click the chart to enlarge it</a> · <a href="{CHART}" download>Download PNG</a></figcaption></figure>
+<div class="research-charts">
+<figure class="hv-poster research-lead" id="chart-top15"><a href="{TOP}" target="_blank" rel="noopener" aria-label="Open the Global Top 15 chart full size in a new tab"><img src="{TOP}" width="{tw}" height="{th}" alt="{B.E(alt_top)}" decoding="async"></a><figcaption>Global Top 15: age-standardized diabetes prevalence, adults aged 20–79, 2024. Kiribati and Qatar are tied at 24.6% (rank 5). Dashed line: global benchmark 11.1% (IDF 2024). <a href="{TOP}" target="_blank" rel="noopener">Tap or click the chart to enlarge it</a> · <a href="{TOP}" download>Download PNG</a></figcaption></figure>
+<figure class="hv-poster research-lead" id="chart-selected"><a href="{CHART}" target="_blank" rel="noopener" aria-label="Open the Selected Major Countries chart full size in a new tab"><img src="{CHART}" width="{sw}" height="{sh}" alt="{B.E(alt_sel)}" decoding="async" loading="lazy"></a><figcaption>Selected Major Countries: the same 15 countries, re-ranked by verified prevalence (not a global top-15 ranking). Dashed line: global benchmark 11.1% (IDF 2024). <a href="{CHART}" target="_blank" rel="noopener">Tap or click the chart to enlarge it</a> · <a href="{CHART}" download>Download PNG</a></figcaption></figure>
+</div>
 <p class="lede">{INTRO}</p>
 <p class="meta-line">By {B.AUTHOR} · Published <time datetime="2026-12-25">December 25, 2026</time> · <a href="../">Research Articles &amp; Interactive Data</a></p>
+<section aria-labelledby="interpretation">
+<h2 id="interpretation">Interpretation of Findings</h2>
+<p>Age-standardized diabetes prevalence among adults aged 20–79 in 2024 differs widely between countries. Pakistan has the highest value in the dataset (31.4%), followed by several Pacific Island economies and countries in the Middle East and North Africa, including Egypt (22.4%). India (10.5%) is slightly below the IDF 2024 global benchmark of 11.1%.</p>
+<p>These figures describe observed geographic differences. Possible contributing factors include urbanization, shifts in diet and physical activity, population-level metabolic and genetic factors, and variation in national survey coverage or diagnostic methods; the differences shown here do not by themselves establish causes.</p>
+</section>
 <section aria-labelledby="map-heading">
 <h2 id="map-heading">Interactive world map</h2>
 <div class="atlas-embed"><iframe src="diabetes_atlas_v3.html" title="Global Diabetes Atlas 3.0: interactive world map of age-standardized diabetes prevalence, adults aged 20–79, 2024" loading="lazy"></iframe></div>
 <p><a href="diabetes_atlas_v3.html" target="_blank" rel="noopener">Open the map on its own page</a> · <a href="data/diabetes-prevalence-2024.json">Download the verified data (JSON)</a></p>
-<details class="chart-table"><summary>Chart values (same data as the map)</summary><div class="table-wrap"><table><thead><tr><th scope="col">Country</th><th scope="col">Prevalence, 2024</th></tr></thead><tbody>{table}</tbody></table></div></details>
+<details class="chart-table"><summary>Global Top 15 values (same data as the map)</summary><div class="table-wrap"><table><thead><tr><th scope="col">Rank</th><th scope="col">Country or territory</th><th scope="col">Prevalence, 2024</th></tr></thead><tbody>{table_top}</tbody></table></div></details>
+<details class="chart-table"><summary>Selected Major Countries values (same data as the map)</summary><div class="table-wrap"><table><thead><tr><th scope="col">Country</th><th scope="col">Prevalence, 2024</th></tr></thead><tbody>{table}</tbody></table></div></details>
 </section>
 <section aria-labelledby="methods">
 <h2 id="methods">Data Sources and Methodology</h2>
@@ -103,20 +139,20 @@ def article():
 <dt>Population age range</dt><dd>Adults aged 20–79 years.</dd>
 <dt>Definition of diabetes prevalence</dt><dd>The percentage of people aged 20–79 years who have type 1 or type 2 diabetes, diagnosed or undiagnosed, as estimated by the IDF Diabetes Atlas.</dd>
 <dt>Age-standardization methodology</dt><dd>Values are age-standardized (the IDF calls this the age-adjusted comparative prevalence): each country’s prevalence is adjusted to the age structure of the world standard population, so countries can be compared without differences caused by age structure. They are not percentages of the total population of all ages.</dd>
+<dt>Global benchmark</dt><dd>The charts and the map compare countries with the IDF 2024 global benchmark of 11.1% (<a href="https://diabetesatlas.org/data-by-location/global/">IDF global estimates</a>). IDF’s official 2024 global age-standardized benchmark is 11.1% (589 million adults aged 20–79), while the World Bank’s WLD aggregate computes 10.8% using its own country population weights.</dd>
 <dt>Missing-data treatment</dt><dd>Countries and economies without a published 2024 value are recorded as missing (<code>null</code>), shown in gray on the map and reported as “No data available”. They are never shown as zero, estimated or ranked. Regional and income-group aggregates are excluded from the country data and rankings. Coverage: {c["countries_and_economies"]} countries and economies, {c["with_value"]} with a 2024 value and {c["missing"]} missing.</dd>
 <dt>Date of data retrieval</dt><dd>December 25, 2026 (World Bank dataset last updated {snap["world_bank_last_updated"]}).</dd>
 </dl>
-<p>Sources: <a href="https://diabetesatlas.org/">IDF Diabetes Atlas</a> · <a href="https://data.worldbank.org/indicator/SH.STA.DIAB.ZS">World Bank indicator SH.STA.DIAB.ZS</a> · <a href="https://api.worldbank.org/v2/country/all/indicator/SH.STA.DIAB.ZS?format=json&amp;date=2024&amp;per_page=400">World Bank API (2024)</a> · <a href="data/diabetes-prevalence-2024.json">Verified JSON snapshot</a>. The chart and the map both use this snapshot, so they show identical values. Map boundaries: Natural Earth (public domain).</p>
+<p>Sources: <a href="https://diabetesatlas.org/">IDF Diabetes Atlas</a> · <a href="https://diabetesatlas.org/data-by-location/global/">IDF global estimates</a> · <a href="https://data.worldbank.org/indicator/SH.STA.DIAB.ZS">World Bank indicator SH.STA.DIAB.ZS</a> · <a href="https://api.worldbank.org/v2/country/all/indicator/SH.STA.DIAB.ZS?format=json&amp;date=2024&amp;per_page=400">World Bank API (2024)</a> · <a href="data/diabetes-prevalence-2024.json">Verified JSON snapshot</a>. Both charts and the map use this snapshot, so they show identical values. Map boundaries: Natural Earth (public domain).</p>
 </section>'''
-    html = B.page(rel, n, title, desc, body, ["HV.00", "RESEARCH"], toc=[("map-heading", "Interactive world map"), ("methods", "Data Sources and Methodology")], og_type="article")
+    html = B.page(rel, n, title, desc, body, ["HV.00", "RESEARCH"], toc=[("interpretation", "Interpretation of Findings"), ("map-heading", "Interactive world map"), ("methods", "Data Sources and Methodology")], og_type="article")
     import re as _re
     html = _re.sub(r'<nav class="breadcrumbs".*?</nav>', '<nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="../../">Home</a></li><li><a href="../">Research Articles &amp; Interactive Data</a></li><li><span aria-current="page">Diabetes Across the World</span></li></ol></nav>', html, count=1, flags=_re.S)
-    html = html.replace('<a href="../research/">Research Library</a></li></ol></nav>', '<a href="../">Research Articles &amp; Interactive Data</a></li><li><span aria-current="page">Diabetes Across the World</span></li></ol></nav>')
-    # breadcrumbs generated from trail ids; fix manually if needed
-    html = social(html, title, desc, url, CHART_URL, alt, 1728, 3072)
+    html = social(html, title, desc, url, CHART_URL, alt_top, tw, th)
     css = '''<style>
-.research-lead{margin:1rem 0 1.25rem;text-align:center}
-.research-lead img{width:100%;max-width:540px;height:auto;border-radius:10px}
+.research-charts{display:block}
+.research-lead{display:block;margin:1rem 0 1.5rem;text-align:center}
+.research-lead img{width:100%;max-width:560px;height:auto;border-radius:10px}
 .atlas-embed{width:100%;border:1px solid #d5dbe5;border-radius:12px;overflow:hidden;background:#f1f5f9}
 .atlas-embed iframe{display:block;width:100%;height:min(92vh,980px);min-height:640px;border:0}
 dl.methods dt{font-weight:700;margin-top:.6rem}

@@ -4,6 +4,23 @@ All notable changes to Human Vitality are documented here.
 
 ## [Unreleased] — 2026-12-25
 
+Diabetes Across the World: approved layout upgrade (version remains 0.3.2).
+
+### Added
+- Lead chart `research/diabetes-across-the-world/diabetes-prevalence-top15-2024.png` (1600×2472): Global Top 15 calculated from the verified snapshot, with flags. Kiribati and Qatar tie at 24.6% and share rank 5, marked “5=”.
+- `data/chart-manifest.json`, written by `scripts/make_diabetes_chart.py`, records the rows, ranks, ties, benchmark and dimensions of both charts.
+- Interpretation of Findings section between the introduction and the interactive map.
+- IDF 2024 global benchmark of 11.1%: dashed reference line on both charts, comparison in the map’s country information panel, and a methodology note with the clean link https://diabetesatlas.org/data-by-location/global/ (IDF 11.1%, 589 million adults; World Bank WLD aggregate 10.8%).
+
+### Changed
+- The selected-countries chart `diabetes-prevalence-flags-2024.png` keeps its filename and is re-rendered at 1600×2472 with tighter vertical framing and the benchmark line. It is displayed directly below the lead chart, stacked vertically.
+- Each chart has its own Download PNG link.
+- Open Graph and Twitter images now use the Global Top 15 lead chart, with its dimensions and alt text.
+- `scripts/validate.py` checks both charts against the snapshot, tie handling, vertical stacking, download links, the benchmark and the interpretation section.
+- The verified snapshot `data/diabetes-prevalence-2024.json` is unchanged.
+
+## [Unreleased] — 2026-12-25
+
 Research Articles & Interactive Data: first article, "Diabetes Across the World" (version remains 0.3.2).
 
 ### Added
