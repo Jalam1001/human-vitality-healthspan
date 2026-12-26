@@ -14,6 +14,7 @@ Research established as a third major area alongside Mental Performance and Phys
 ### Changed
 - Main navigation label shortened from "Research Articles & Interactive Data" to "Research" on every page, matching the short labels of the other major areas. The destination research/ is unchanged, and there is still one Research link in the main navigation.
 - research/index.html now presents the three projects as one consistent card grid generated from the registry: Diabetes Across the World, Virtual Light Panel and Virtual Sound Laboratory, each with its representative image, the project description and a direct link. The two laboratories open in a new tab (target="_blank" rel="noopener noreferrer") and their independent sites are not copied. This replaces the separate Articles list and Interactive Research Laboratories section, so the projects are not listed twice. The planned Research Library section is unchanged.
+- Stylesheet: homepage area cards and long code identifiers no longer force horizontal scrolling on phones when the text size is enlarged.
 - scripts/validate.py checks the registry, the three cards, images, links, the homepage Research entry, and a single Research link in the main navigation of every page.
 
 ## [Unreleased] — 2026-12-26 (b)
