@@ -59,6 +59,12 @@ def research_index():
 <ul class="index-list">
 <li><a href="diabetes-across-the-world/"><strong>Diabetes Across the World</strong></a> — Age-standardized diabetes prevalence among adults aged 20–79 in 2024, shown as a country bar chart with national flags and an interactive world map. Published December 25, 2026.</li>
 </ul>
+<h2 id="laboratories">Interactive Research Laboratories</h2>
+<p>Browser-based scientific instruments for studying how light and sound interact with human physiology. They run on ordinary phones, tablets and computers, with no account and no stored personal data. Research and education tools, not medical devices.</p>
+<ul class="card-grid lab-grid">
+<li class="card lab-card"><a class="lab-shot" href="https://jalam1001.github.io/virtual-light-panel/" rel="noopener"><img src="../media/images/research/virtual-light-panel.png" width="1800" height="1125" loading="lazy" alt="Virtual Light Panel v0.5.2: the Light Panel tab with daylight, blue-enriched, sunrise, evening amber, green and red modes, colour temperature and intensity controls, and a colour preview"></a><h3><a href="https://jalam1001.github.io/virtual-light-panel/" rel="noopener">Virtual Light Panel</a></h3><p>A software-defined optical instrument that turns a phone, tablet, laptop or monitor into a programmable visible-light panel for health-related lighting research, with lighting modes, protocols, calibration and a knowledge base.</p><p><a href="https://github.com/Jalam1001/virtual-light-panel" rel="noopener">Repository</a></p></li>
+<li class="card lab-card"><a class="lab-shot" href="https://jalam1001.github.io/virtual-sound-lab/" rel="noopener"><img src="../media/images/research/virtual-sound-lab.png" width="1800" height="1125" loading="lazy" alt="Virtual Sound Laboratory v0.1.0: the Entrainment module with its Diagnostics, Entrainment, Musical Affinity and Therapeutics tabs and a link to the Dual-Frequency Laboratory experiment"></a><h3><a href="https://jalam1001.github.io/virtual-sound-lab/" rel="noopener">Virtual Sound Laboratory</a></h3><p>An open web laboratory on sound, human physiology, health and vitality: hearing-range assessment, beat frequencies and neural entrainment with a dual-frequency monaural/binaural experiment, with musical affinity and therapeutics modules in development.</p><p><a href="https://github.com/Jalam1001/virtual-sound-lab" rel="noopener">Repository</a></p></li>
+</ul>
 <h2 id="planned">Research Library (planned)</h2>
 <p>The Research Library will hold scientific papers, abstracts, plain-language summaries and evidence assessments that support specific claims in the capability modules and supporting knowledge nodes.</p>
 <ul>
@@ -67,11 +73,13 @@ def research_index():
 <li>Evidence is assessed per outcome using the <a href="../navigation/evidence-framework.html">evidence framework</a>.</li>
 <li>Modules link to research through <code>is_supported_by_research</code> relationships.</li>
 </ul>'''
-    html = B.page(rel, n, title, desc, body, ["HV.00", "RESEARCH"], toc=[("articles", "Articles"), ("planned", "Research Library (planned)")])
+    html = B.page(rel, n, title, desc, body, ["HV.00", "RESEARCH"], toc=[("articles", "Articles"), ("laboratories", "Interactive Research Laboratories"), ("planned", "Research Library (planned)")])
     html = html.replace('<meta name="twitter:card" content="summary">', '<meta name="twitter:card" content="summary_large_image">')
     html = html.replace('<meta property="og:locale"', f'<meta property="og:image" content="{CHART_URL}">\n<meta property="og:image:alt" content="Bar chart of the global top 15 countries and territories by age-standardized diabetes prevalence in 2024, with flags and the 11.1% IDF global benchmark">\n<meta name="twitter:image" content="{CHART_URL}">\n<meta property="og:locale"', 1)
     html = html.replace('<span aria-current="page">Research Library</span>', '<span aria-current="page">Research Articles &amp; Interactive Data</span>')
     html = html.replace('"name": "Research Library"', '"name": "Research Articles &amp; Interactive Data"')
+    lab_css = '<style>.lab-card{display:flex;flex-direction:column;padding:0;overflow:hidden}.lab-card .lab-shot{display:block;border-bottom:1px solid var(--line)}.lab-card img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:top}.lab-card h3,.lab-card p{padding:0 1rem}.lab-card h3{margin-top:.8rem}.lab-card p:last-child{margin-bottom:.9rem}</style>\n'
+    html = html.replace('</head>', lab_css + '</head>', 1)
     B.write(rel, html)
 
 def png_size(name):
