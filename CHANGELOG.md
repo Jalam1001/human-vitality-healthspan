@@ -2,6 +2,13 @@
 
 All notable changes to Human Vitality are documented here.
 
+## [Unreleased] — 2026-12-26 (b)
+
+Research Articles & Interactive Data: Virtual Sound Laboratory card updated for E.02 v0.2 (version remains 0.3.2).
+
+### Changed
+- Refreshed media/images/research/virtual-sound-lab.png to show E.02 — Acoustic Frequency and Entrainment Laboratory v0.2; card description and alt text now mention single tones and sweeps, monaural and binaural beats and isochronic pulsed tones.
+
 ## [Unreleased] — 2026-12-26
 
 Research Articles & Interactive Data: Interactive Research Laboratories (version remains 0.3.2).
