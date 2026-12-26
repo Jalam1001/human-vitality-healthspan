@@ -19,10 +19,11 @@ def home():
 <p class="meta-line">By {B.AUTHOR} · Created <time datetime="{n["created_date"]}">{B.fmt_date(n["created_date"])}</time> · Last updated <time datetime="{n["last_updated_date"]}">{B.fmt_date(n["last_updated_date"])}</time></p>
 
 <section aria-labelledby="explore">
-<h2 id="explore">Explore the two primary branches</h2>
-<div class="entry-points">
+<h2 id="explore">Explore the three major areas</h2>
+<div class="entry-points three-areas">
   <a class="entry mental" href="mental/"><span class="eyebrow" style="color:#e3e4f7">Primary branch 1</span><h3>Mental Performance</h3><p>Ten functional objectives: memory, attention, learning, reasoning, mental energy, stress regulation, sleep, mood, neurological function and cognitive longevity.</p><span class="cta">Enter Mental Performance →</span></a>
   <a class="entry physical" href="physical/"><span class="eyebrow" style="color:#dcf1ec">Primary branch 2</span><h3>Physical Performance</h3><p>Strength, power, muscle and bone, endurance, mobility, balance, metabolism, recovery and functional independence.</p><span class="cta">Enter Physical Performance →</span></a>
+  <a class="entry research" href="research/"><span class="eyebrow" style="color:#f6efe4">Major area 3</span><h3>Research</h3><p>Research articles, interactive data and experimental laboratories, including Diabetes Across the World, the Virtual Light Panel and the Virtual Sound Laboratory.</p><span class="cta">Enter Research →</span></a>
 </div>
 <nav aria-label="Navigation tools"><p class="eyebrow">Navigation tools</p>
 <ul class="utilities"><li><a href="navigation/">Master Index</a></li><li><a href="navigation/knowledge-map.html">Knowledge Map</a></li><li><a href="navigation/search.html">Search</a></li></ul></nav>
@@ -86,7 +87,7 @@ def home():
 </ul>
 </aside>
 <p class="disclaimer">Educational resource only; not a substitute for individualized medical diagnosis or treatment.</p>'''
-    toc = [("explore","Explore the two primary branches"),("who-definition","WHO definition of health"),("functional-definition","Our functional definition of health"),
+    toc = [("explore","Explore the three major areas"),("who-definition","WHO definition of health"),("functional-definition","Our functional definition of health"),
            ("complex-system","The body as a complex dynamic system"),("mental-physical","Mental and physical performance"),("aging","Aging, lifespan and healthspan"),
            ("vitality","Vitality, resilience and adaptive capacity"),("measuring","Measuring, preserving and improving performance"),("navigating","How to navigate")]
     B.write("index.html", B.page(rel, n, title, desc, body, ["HV.00"], toc=toc))

@@ -482,8 +482,10 @@ if _art.exists() and _snap_p.exists():
                     errors.append(f'{_p.relative_to(ROOT)}: rejected video-derived value {_r}%')
     for _p in sorted(ROOT.rglob('*.html')):
         if 'templates' in _p.parts or _p.name == 'diabetes_atlas_v3.html': continue
-        if 'Research Articles &amp; Interactive Data</a></li>' not in _p.read_text(encoding='utf-8'):
-            errors.append(f'{_p.relative_to(ROOT)}: main navigation lacks Research Articles & Interactive Data')
+        if '>Research</a></li>' not in _p.read_text(encoding='utf-8') or 'href=' not in _p.read_text(encoding='utf-8'):
+            errors.append(f'{_p.relative_to(ROOT)}: main navigation lacks Research')
+        elif _p.read_text(encoding='utf-8').count('>Research</a></li>') != 1:
+            errors.append(f'{_p.relative_to(ROOT)}: duplicate Research link in navigation')
     if BASE + 'research/diabetes-across-the-world/' not in (ROOT/'sitemap.xml').read_text():
         errors.append('sitemap: research article missing')
     if _chart.exists():
@@ -547,6 +549,61 @@ if _art.exists() and _snap_p.exists():
         _a2 = _atlas.read_text(encoding='utf-8')
         for _need in ['BENCHMARK=11.1', 'above global benchmark (11.1%)', 'below global benchmark (11.1%)']:
             if _need not in _a2: errors.append(f'atlas: missing {_need}')
+
+
+# ---- Research section: three projects, homepage entry, card images ----
+import struct as _struct
+_reg_p = ROOT/'data/research_projects.json'
+if not _reg_p.exists():
+    errors.append('research: missing data/research_projects.json')
+else:
+    _reg = json.loads(_reg_p.read_text(encoding='utf-8'))['projects']
+    _expect = [
+        ('Diabetes Across the World', 'Global diabetes prevalence, geographical distribution, statistical analysis and interactive data visualizations.', 'diabetes-across-the-world/', False, 'assets/diabetes-across-the-world-card.png'),
+        ('Virtual Light Panel', 'Scientific knowledge and interactive experimental tools investigating the relationship between light, human physiology and health.', 'https://jalam1001.github.io/virtual-light-panel/', True, 'assets/virtual-light-panel-card.png'),
+        ('Virtual Sound Laboratory', 'Scientific knowledge and interactive experiments investigating human hearing, neural entrainment, musical affinity and the therapeutic potential of acoustic stimulation.', 'https://jalam1001.github.io/virtual-sound-lab/', True, 'assets/virtual-sound-lab-card.png'),
+    ]
+    if len(_reg) < 3: errors.append('research registry: fewer than 3 projects')
+    for _i, (_title, _desc, _href, _ext, _img) in enumerate(_expect):
+        if _i >= len(_reg): break
+        _pr = _reg[_i]
+        if _pr.get('title') != _title: errors.append(f'research registry: project {_i+1} title')
+        if _pr.get('description') != _desc: errors.append(f'research registry: {_title} description')
+        if _pr.get('href') != _href: errors.append(f'research registry: {_title} link')
+        if bool(_pr.get('external')) != _ext: errors.append(f'research registry: {_title} external flag')
+        if _pr.get('image') != _img: errors.append(f'research registry: {_title} image')
+    _ri = (ROOT/'research/index.html').read_text(encoding='utf-8')
+    if 'noindex' in _ri: errors.append('research index: noindex')
+    if BASE + 'research/' not in (ROOT/'sitemap.xml').read_text(): errors.append('sitemap: research index missing')
+    for _title, _desc, _href, _ext, _img in _expect:
+        if _title not in _ri: errors.append(f'research index: missing {_title}')
+        if _desc not in _ri: errors.append(f'research index: missing description for {_title}')
+        if f'href="{_href}"' not in _ri: errors.append(f'research index: missing link {_href}')
+        if f'src="{_img}"' not in _ri: errors.append(f'research index: missing image {_img}')
+        _ip = ROOT/'research'/ _img
+        if not _ip.exists():
+            errors.append(f'research: missing {_img}')
+        else:
+            _b = _ip.read_bytes()
+            _w = int.from_bytes(_b[16:20], 'big'); _h = int.from_bytes(_b[20:24], 'big')
+            if (_w, _h) != (1200, 675): errors.append(f'{_img}: expected 1200x675, got {_w}x{_h}')
+        if _ext:
+            if f'href="{_href}" target="_blank" rel="noopener noreferrer"' not in _ri:
+                errors.append(f'research index: {_title} external link missing target=_blank rel=noopener noreferrer')
+    if _ri.count('loading="lazy"') < 3: errors.append('research index: project images should use loading=lazy')
+    if 'Interactive Research Laboratories' in _ri: errors.append('research index: duplicate laboratories section remains')
+    _home = (ROOT/'index.html').read_text(encoding='utf-8')
+    if 'class="entry research" href="research/"' not in _home: errors.append('homepage: Research major area missing')
+    if 'class="entry mental" href="mental/"' not in _home or 'class="entry physical" href="physical/"' not in _home:
+        errors.append('homepage: Mental or Physical entry missing')
+    for _p in sorted(ROOT.rglob('*.html')):
+        if 'templates' in _p.parts or _p.name == 'diabetes_atlas_v3.html': continue
+        _nav = _p.read_text(encoding='utf-8')
+        _m = re.search(r'<nav class="primary-nav".*?</nav>', _nav, re.S)
+        if not _m or '>Research</a>' not in _m.group(0):
+            errors.append(f'{_p.relative_to(ROOT)}: primary navigation lacks Research')
+        elif _m.group(0).count('>Research</a>') != 1:
+            errors.append(f'{_p.relative_to(ROOT)}: duplicate Research in primary navigation')
 
 for w in warnings: print('WARN', w)
 for e in errors: print('ERROR', e)

@@ -63,7 +63,7 @@ def header(rel, current_id):
         <li><a class="home-link" href="{r}"{cur("HV.00")}>Home</a></li>
         <li><a class="branch-mental-link" href="{r}mental/"{cur("MENTAL") if current_id=="MENTAL" else ""}>Mental Performance</a></li>
         <li><a class="branch-physical-link" href="{r}physical/"{cur("PHYSICAL") if current_id=="PHYSICAL" else ""}>Physical Performance</a></li>
-        <li><a class="utility" href="{r}research/"{cur("RESEARCH")}>Research Articles &amp; Interactive Data</a></li>
+        <li><a class="utility" href="{r}research/"{cur("RESEARCH")}>Research</a></li>
         <li class="sep" aria-hidden="true"></li>
         <li><a class="utility" href="{r}navigation/"{cur("NAV.INDEX")}>Master Index</a></li>
         <li><a class="utility" href="{r}navigation/knowledge-map.html"{cur("NAV.MAP")}>Knowledge Map</a></li>

@@ -118,6 +118,8 @@ p{margin:.6rem 0 1rem}
 .entry .cta{display:inline-block;margin-top:.6rem;font-weight:600;text-decoration:underline}
 .entry.mental{background:var(--mental)}
 .entry.physical{background:var(--physical)}
+.entry.research{background:var(--support)}
+@media (min-width:64rem){.entry-points.three-areas{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .entry:hover{filter:brightness(1.08)}
 .utilities{display:flex;flex-wrap:wrap;gap:.5rem;list-style:none;padding:0;margin:.6rem 0 1rem}
 .utilities a{display:inline-block;padding:.45rem .85rem;border:1px solid #8b95a6;border-radius:999px;background:#fff;text-decoration:none;color:var(--brand);font-size:.95rem}

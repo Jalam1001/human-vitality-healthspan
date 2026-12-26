@@ -2,6 +2,20 @@
 
 All notable changes to Human Vitality are documented here.
 
+## [Unreleased] — 2026-12-26 (c)
+
+Research established as a third major area alongside Mental Performance and Physical Performance (version remains 0.3.2).
+
+### Added
+- Homepage entry card for Research, linking to research/, beside the unchanged Mental Performance and Physical Performance cards. The section heading and its contents entry now read "Explore the three major areas".
+- data/research_projects.json, an extensible registry of research projects. A future investigation or laboratory is added by appending an entry.
+- Card images research/assets/diabetes-across-the-world-card.png, research/assets/virtual-light-panel-card.png and research/assets/virtual-sound-lab-card.png (1200×675).
+
+### Changed
+- Main navigation label shortened from "Research Articles & Interactive Data" to "Research" on every page, matching the short labels of the other major areas. The destination research/ is unchanged, and there is still one Research link in the main navigation.
+- research/index.html now presents the three projects as one consistent card grid generated from the registry: Diabetes Across the World, Virtual Light Panel and Virtual Sound Laboratory, each with its representative image, the project description and a direct link. The two laboratories open in a new tab (target="_blank" rel="noopener noreferrer") and their independent sites are not copied. This replaces the separate Articles list and Interactive Research Laboratories section, so the projects are not listed twice. The planned Research Library section is unchanged.
+- scripts/validate.py checks the registry, the three cards, images, links, the homepage Research entry, and a single Research link in the main navigation of every page.
+
 ## [Unreleased] — 2026-12-26 (b)
 
 Research Articles & Interactive Data: Virtual Sound Laboratory card updated for E.02 v0.2 (version remains 0.3.2).

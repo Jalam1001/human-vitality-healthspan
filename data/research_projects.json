@@ -1,0 +1,44 @@
+{
+  "section": {
+    "title": "Research Projects",
+    "intro": "Scientific investigations and interactive experimental laboratories. New projects can be added by appending an entry to data/research_projects.json."
+  },
+  "projects": [
+    {
+      "id": "diabetes-across-the-world",
+      "title": "Diabetes Across the World",
+      "description": "Global diabetes prevalence, geographical distribution, statistical analysis and interactive data visualizations.",
+      "href": "diabetes-across-the-world/",
+      "external": false,
+      "image": "assets/diabetes-across-the-world-card.png",
+      "width": 1200,
+      "height": 675,
+      "alt": "Diabetes Across the World: the 2024 Global Top 15 chart of age-standardized diabetes prevalence beside the interactive world map",
+      "cta": "Open Diabetes Across the World"
+    },
+    {
+      "id": "virtual-light-panel",
+      "title": "Virtual Light Panel",
+      "description": "Scientific knowledge and interactive experimental tools investigating the relationship between light, human physiology and health.",
+      "href": "https://jalam1001.github.io/virtual-light-panel/",
+      "external": true,
+      "image": "assets/virtual-light-panel-card.png",
+      "width": 1200,
+      "height": 675,
+      "alt": "Virtual Light Panel interface: lighting modes, colour temperature and intensity controls, and a colour preview",
+      "cta": "Open Virtual Light Panel"
+    },
+    {
+      "id": "virtual-sound-lab",
+      "title": "Virtual Sound Laboratory",
+      "description": "Scientific knowledge and interactive experiments investigating human hearing, neural entrainment, musical affinity and the therapeutic potential of acoustic stimulation.",
+      "href": "https://jalam1001.github.io/virtual-sound-lab/",
+      "external": true,
+      "image": "assets/virtual-sound-lab-card.png",
+      "width": 1200,
+      "height": 675,
+      "alt": "Virtual Sound Laboratory interface: the Entrainment module and experiment E.02, the Acoustic Frequency and Entrainment Laboratory",
+      "cta": "Open Virtual Sound Laboratory"
+    }
+  ]
+}
