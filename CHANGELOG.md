@@ -2,6 +2,15 @@
 
 All notable changes to Human Vitality are documented here.
 
+## [Unreleased] — 2026-12-28
+
+Cross-site links: Virtual Light Panel, Virtual Sound Laboratory and Pocket Sound Lab linked from the homepage and Applications (version remains 0.3.2).
+
+### Added
+- Homepage: a "Related projects" section after Supporting infrastructure, linking the Virtual Light Panel, the Virtual Sound Laboratory and Pocket Sound Lab.
+- Applications and Resources: three entries in the existing card style, A.06 Virtual Light Panel, A.07 Virtual Sound Laboratory and A.08 Pocket Sound Lab, added to data/nodes.json. The five existing application entries are unchanged. The Master Index and the Knowledge Map text index list the new entries as well, because both are generated from the same metadata.
+- scripts/build_static_pages.py: an application card without related modules no longer shows an empty "Relevant to:" line.
+
 ## [Unreleased] — 2026-12-26 (c)
 
 Research established as a third major area alongside Mental Performance and Physical Performance (version remains 0.3.2).

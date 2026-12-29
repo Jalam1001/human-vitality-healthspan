@@ -2783,6 +2783,87 @@
       "resource_kind": "interactive application"
     },
     {
+      "id": "A.06",
+      "title": "Virtual Light Panel",
+      "description": "Existing software-defined optical instrument that turns a phone, tablet or monitor into a programmable light panel for research.",
+      "node_type": "application",
+      "parent_node": "APPLICATIONS",
+      "canonical_url": "https://jalam1001.github.io/virtual-light-panel/",
+      "publication_status": "published_external",
+      "indexable": false,
+      "created_date": "2026-12-28",
+      "last_updated_date": "2026-12-28",
+      "keywords": [],
+      "tags": [
+        "applications",
+        "existing application"
+      ],
+      "related_nodes": [],
+      "relationship_types": [
+        "is_component_of"
+      ],
+      "research_references": [],
+      "evidence_assessments": [],
+      "associated_media_and_applications": [],
+      "external": true,
+      "repository_url": "https://github.com/Jalam1001/virtual-light-panel",
+      "resource_kind": "interactive application"
+    },
+    {
+      "id": "A.07",
+      "title": "Virtual Sound Laboratory",
+      "description": "Existing open, browser-based scientific laboratory on sound, human physiology, health and vitality.",
+      "node_type": "application",
+      "parent_node": "APPLICATIONS",
+      "canonical_url": "https://jalam1001.github.io/virtual-sound-lab/",
+      "publication_status": "published_external",
+      "indexable": false,
+      "created_date": "2026-12-28",
+      "last_updated_date": "2026-12-28",
+      "keywords": [],
+      "tags": [
+        "applications",
+        "existing application"
+      ],
+      "related_nodes": [],
+      "relationship_types": [
+        "is_component_of"
+      ],
+      "research_references": [],
+      "evidence_assessments": [],
+      "associated_media_and_applications": [],
+      "external": true,
+      "repository_url": "https://github.com/Jalam1001/virtual-sound-lab",
+      "resource_kind": "interactive application"
+    },
+    {
+      "id": "A.08",
+      "title": "Pocket Sound Lab",
+      "description": "Existing offline scientific sound analysis and research laboratory for the phone or browser.",
+      "node_type": "application",
+      "parent_node": "APPLICATIONS",
+      "canonical_url": "https://jalam1001.github.io/pocket-sound-lab/",
+      "publication_status": "published_external",
+      "indexable": false,
+      "created_date": "2026-12-28",
+      "last_updated_date": "2026-12-28",
+      "keywords": [],
+      "tags": [
+        "applications",
+        "existing application"
+      ],
+      "related_nodes": [],
+      "relationship_types": [
+        "is_component_of"
+      ],
+      "research_references": [],
+      "evidence_assessments": [],
+      "associated_media_and_applications": [],
+      "external": true,
+      "repository_url": "https://github.com/Jalam1001/pocket-sound-lab",
+      "resource_kind": "interactive application"
+    },
+    {
       "id": "NAV.INDEX",
       "title": "Master Index",
       "description": "Complete index of every knowledge node in the system.",

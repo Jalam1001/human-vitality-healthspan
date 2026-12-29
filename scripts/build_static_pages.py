@@ -86,6 +86,15 @@ def home():
 <li><a href="navigation/evidence-framework.html">Evidence Framework</a> — how evidence is classified and qualified.</li>
 </ul>
 </aside>
+<aside class="secondary-infra" aria-labelledby="related-projects">
+<h2 id="related-projects">Related projects</h2>
+<p>Interactive laboratories by the project owner, linked and reused rather than recreated:</p>
+<ul>
+<li><a class="ext" rel="noopener" href="https://jalam1001.github.io/virtual-light-panel/">Virtual Light Panel</a> — a software-defined optical instrument and programmable light panel for research.</li>
+<li><a class="ext" rel="noopener" href="https://jalam1001.github.io/virtual-sound-lab/">Virtual Sound Laboratory</a> — an open, browser-based scientific laboratory on sound, human physiology, health and vitality.</li>
+<li><a class="ext" rel="noopener" href="https://jalam1001.github.io/pocket-sound-lab/">Pocket Sound Lab</a> — an offline scientific sound analysis and research laboratory for the phone or browser.</li>
+</ul>
+</aside>
 <p class="disclaimer">Educational resource only; not a substitute for individualized medical diagnosis or treatment.</p>'''
     toc = [("explore","Explore the three major areas"),("who-definition","WHO definition of health"),("functional-definition","Our functional definition of health"),
            ("complex-system","The body as a complex dynamic system"),("mental-physical","Mental and physical performance"),("aging","Aging, lifespan and healthspan"),
@@ -225,7 +234,7 @@ def applications():
     items = []
     for a in apps:
         rel_to = ", ".join(f'<a href="{B.link(rel,BY[x])}"><span class="node-id">{x}</span>{E(BY[x]["title"])}</a>' for x in a["related_nodes"])
-        items.append(f'<li class="card"><h3><a class="ext" rel="noopener" href="{a["canonical_url"]}"><span class="node-id">{a["id"]}</span>{E(a["title"])}</a></h3><p>{E(a["description"])}</p><p>Type: {E(a.get("resource_kind",""))} · <a href="{a["repository_url"]}" rel="noopener">Repository</a></p><p>Relevant to: {rel_to}</p></li>')
+        items.append(f'<li class="card"><h3><a class="ext" rel="noopener" href="{a["canonical_url"]}"><span class="node-id">{a["id"]}</span>{E(a["title"])}</a></h3><p>{E(a["description"])}</p><p>Type: {E(a.get("resource_kind",""))} · <a href="{a["repository_url"]}" rel="noopener">Repository</a></p>{f"<p>Relevant to: {rel_to}</p>" if rel_to else ""}</li>')
     body = f'''<p class="eyebrow">Supporting infrastructure</p>
 <h1>Applications and Resources</h1>
 {B.meta_line(n)}
